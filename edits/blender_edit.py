@@ -574,7 +574,13 @@ def material_llanta(m):
         mix.inputs[6].default_value = (0.025, 0.025, 0.027, 1)
     mix.inputs[7].default_value = (*PLAN.get("polvo", (0.30, 0.25, 0.19)), 1)   # polvo del lugar (café-gris)
     L_(mix.outputs[2], bc)
-    print("LLANTA", m.name, "normal map:", p.inputs["Normal"].is_linked)
+    if not p.inputs["Normal"].is_linked and mix.inputs[6].is_linked:
+        # letras del costado en relieve: la textura de color (letras claras sobre hule oscuro) se usa como altura
+        tex_out = mix.inputs[6].links[0].from_socket
+        bw = _n(nt, "ShaderNodeRGBToBW"); L_(tex_out, bw.inputs["Color"])
+        bump = _n(nt, "ShaderNodeBump", i_Strength=0.6, i_Distance=0.002); L_(bw.outputs["Val"], bump.inputs["Height"])
+        L_(bump.outputs["Normal"], p.inputs["Normal"])
+    print("LLANTA", m.name, "relieve/normal:", p.inputs["Normal"].is_linked)
     rpol = _n(nt, "ShaderNodeMath", operation="MAXIMUM"); L_(rg.outputs["Result"], rpol.inputs[0])
     rp2 = _n(nt, "ShaderNodeMath", operation="MULTIPLY"); rp2.inputs[1].default_value = 0.95; L_(pol.outputs[0], rp2.inputs[0])
     L_(rp2.outputs[0], rpol.inputs[1])
