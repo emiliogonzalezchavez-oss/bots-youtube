@@ -228,7 +228,7 @@ formula = {"duracion_s": dur, "frames": int(sum(s["frames"] for s in shots)), "d
            "flashes": sum("flash" in s["fx"] for s in shots), "loop": shots[0]["name"] == shots[-1]["name"], "color": COLOR}
 plan = {"fps": FPS, "music": A.mp3, "start": round(mejor["t0"], 4), "duracion": dur, "tempo": round(tempo, 1),
         "drop": formula["drop_t"], "escenario": A.esc, "color": COLOR, "formato": A.formato, "gancho": hook,
-        "exposure": 0.0 if A.esc == "estudio" else 0.0, "hdri_rot": rnd.randint(0, 359), "superres": 1.2,
+        "exposure": 0.0 if A.esc == "estudio" else 0.0, "hdri_rot": rnd.randint(0, 359), "superres": 1.0,   # 1.2x subía el render a ~5 h por edit (11 min por frame): no cabe
         "shots": shots, "formula": formula, "musica_analisis": info,
         "livery": A.livery or rnd.choice(["guards_red", "miami_blue", "verde_python", "amarillo", "morado", "naranja"])}
 json.dump(plan, open(A.out, "w"), indent=1)
