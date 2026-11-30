@@ -32,6 +32,9 @@ Regla del dueño: si un modelo no es lo bastante bueno para verse real, NO se us
   (palabras de coche + "edit" o ≥1.2 cortes/s, ≤70 s). YouTube bloquea descargas desde GitHub → se baja en la PC (.bat).
 - Detector de cortes calibrado con nuestros edits (cortes reales del plan): AdaptiveDetector 2.6 solo veía 21% de los cortes
   cuando las tomas se parecen; 1.4 ve 97%. Los 1,933 edits se midieron con 2.6: la regla de cortes/s y beat hay que volver a medirla.
+- IA gratis en Actions (nov 2026): GitHub Models está RETIRADO (30-jul-2026, responde "OK" texto plano); Gemini gratis NO tiene
+  búsqueda en Google (grounding = 429) y Gemini 2.5 se apagó (16-oct-2026). Ni Sabías verifica el dato con cita literal de Wikipedia.
+  Antes de usar cualquier API, buscar si sigue viva (no fiarse de lo que uno "sabe").
 - Subidas: NADA se sube a ningún canal sin que el dueño apruebe el edit. El uploader de Clipazo (bot-youtube) está desactivado.
 - Antes de usar un coche nuevo: investigar cómo se ve modificado/deportivo y llenar `estilos` en modelos.json.
 - Revisar SIEMPRE de cerca: faros/calaveras (micas = vidrio transparente, solo brillan LEDs/DRL, direccionales y reversa
