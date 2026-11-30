@@ -182,5 +182,13 @@
   "pagina": "https://ncs.io/aiwa",
   "licencia": "NCS (uso libre y monetizable con crédito)",
   "genero": "phonk"
+ },
+ {
+  "nombre": "Emin Nilsen, Kamran747 - BANDIDO FUNK",
+  "slug": "bandidofunk",
+  "mp3": "https://ncs.io/api/download/bandidofunk",
+  "pagina": "https://ncs.io/bandidofunk",
+  "licencia": "NCS (uso libre y monetizable con crédito)",
+  "genero": "phonk"
  }
 ]

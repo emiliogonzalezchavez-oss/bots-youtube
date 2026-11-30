@@ -1382,12 +1382,12 @@ elif t == "calavera_on":  # gancho: calavera encendiéndose + push-in
 elif t == "rueda_lenta":  # gancho: rin girando lento + push-in
     toma((RUEDA[0] + 1.5, -Y - 1.3, 0.38), (RUEDA[0] + 0.7, -Y - 0.95, 0.34), RUEDA, RUEDA, (60, 75), 2.8)
 elif t == "emblema":      # emblema/nariz del coche, deslizamiento corto
-    NAR = (F - 0.05, 0.0, Z * 0.5)
-    toma((F + 1.3, -0.7, NAR[2] + 0.12), (F + 1.0, 0.45, NAR[2] + 0.05), NAR, NAR, (95, 100), 2.4)
+    NAR = (F - 0.02, 0.0, Z * 0.36)   # nariz/emblema a la altura de la defensa (se lee el nombre)
+    toma((F + 1.9, -0.55, NAR[2] + 0.05), (F + 1.5, 0.35, NAR[2] + 0.02), NAR, NAR, (70, 75), 4.0)
 elif t == "linea":        # línea de la carrocería: barrido cercano a lo largo del costado
-    toma((F - 0.6, -Y - 0.9, Z * 0.62), (B + 1.4, -Y - 0.75, Z * 0.66), (F - 1.4, -Y, Z * 0.55), (B + 0.6, -Y, Z * 0.58), (60, 60), 2.8)
+    toma((F - 0.2, -Y - 1.9, Z * 0.6), (B + 1.6, -Y - 1.7, Z * 0.64), (F - 1.6, -Y, Z * 0.5), (B + 0.9, -Y, Z * 0.52), (50, 50), 5.6)
 elif t == "reveal34":     # EL DROP: coche completo 3/4 frontal bajo, push-in con arco (la mejor toma)
-    toma((F + 4.6, -Y - 3.4, 0.42), (F + 3.2, -Y - 2.0, 0.5), (0.35, 0, 0.6), (0.45, 0, 0.62), (28, 32), 4)
+    toma((F + 3.1, -Y - 2.5, 0.42), (F + 2.2, -Y - 1.6, 0.48), (0.5, 0, 0.6), (0.6, 0, 0.6), (30, 33), 4)
 elif t == "orbita90":     # órbita de 90° de 3/4 frontal a 3/4 trasero
     orbita(L * 1.15, 0.65, -40, -130, (0, 0, 0.6), 30, 4)
 elif t == "cenital_gira": # cenital girando 60°
@@ -1399,8 +1399,10 @@ else:                     # hero 3/4 frontal (still de revisión de modelo)
 sacudida(SHOT.get("sacudida", 0.0))
 # profundidad de campo de foto real
 FM = PLAN.get("fstop_mult", 0.75)
-if t in ("faro", "calavera", "rueda", "rueda_gira", "faro_on", "calavera_on", "rueda_lenta", "popup", "emblema", "linea"):
+if t in ("faro", "rueda", "rueda_gira", "faro_on", "rueda_lenta", "popup"):
     cd.dof.aperture_fstop = max(1.4, cd.dof.aperture_fstop * 0.7)
+elif t in ("calavera", "calavera_on", "emblema", "linea"):   # detalle que debe leerse: foco más profundo
+    cd.dof.aperture_fstop = max(2.8, cd.dof.aperture_fstop)
 else:
     foco = empty("Foco", (FARO[0], FARO[1] - 0.1, FARO[2]) if t not in ("trasera",) else (B + 0.5, -Y * 0.95, 0.6))
     if t in ("perfil", "manejo_lado"):
