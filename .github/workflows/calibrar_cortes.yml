@@ -1,0 +1,15 @@
+name: Calibrar detector de cortes
+on:
+  workflow_dispatch:
+    inputs:
+      carpetas: { description: "carpetas de renders con edit.mp4 y plan.json", required: true }
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          pip install -q scenedetect opencv-python-headless numpy
+          git fetch -q origin renders; A=""
+          for d in ${{ inputs.carpetas }}; do git show origin/renders:$d/edit.mp4 > /tmp/$d.mp4; git show origin/renders:$d/plan.json > /tmp/$d.json; A="$A /tmp/$d.mp4 /tmp/$d.json"; done
+          python3 edits/analisis/calibrar_cortes.py $A
