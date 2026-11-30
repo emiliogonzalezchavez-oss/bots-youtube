@@ -16,17 +16,20 @@ on:
         description: "URL del mp3 (vacío = la canción NCS de edits/musica.json con el mejor drop para la fórmula)"
         default: ""
       segundos:
-        description: "Duración del edit (fórmula: 16-45 s)"
-        default: "20"
+        description: "Duración objetivo (15-18 s; se ajusta a compases completos)"
+        default: "16"
       escenario:
-        description: "estudio | exterior | vacío = al azar"
+        description: "estudio | exterior | vacío = alterna con el último video"
         default: ""
       color:
-        description: "neutro | calido | mono | vacío = neutro/cálido al azar (teal baja las vistas)"
+        description: "neutro | calido | vacío = al azar"
         default: ""
       livery:
-        description: "vacío = una de las versiones modificadas de ese coche (modelos.json estilos); o gt3_blanco | guards_red | miami_blue | gulf | negro_oro | verde_python | amarillo | rojo_blanco | morado | naranja | vacío = al azar"
+        description: "vacío = un estilo modificado del coche que no repita el color del último video"
         default: ""
+      formato:
+        description: "normal | transformacion (de serie a tuneado en el drop) | dia_noche (solo exterior)"
+        default: "normal"
 
 permissions:
   contents: write
@@ -49,55 +52,82 @@ jobs:
       - run: pip install -q librosa scenedetect opencv-python-headless
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
       - id: e
-        name: Elegir coche
+        name: Elegir coche (fandom primero, nunca el mismo coche ni el mismo color que el último video)
         run: |
-          M="${{ inputs.modelo }}"
-          [ -z "$M" ] && M=$(python3 -c "import json,random;print(random.choice([x['uid'] for x in json.load(open('edits/modelos.json')) if x.get('aprobado')]))")
-          if [ "${{ github.event_name }}" != "workflow_dispatch" ]; then P=false; S=true; else P="${{ inputs.preview }}"; S=false; fi
-          echo "Coche: $M  preview=$P  subir=$S"
-          echo "MODELO=$M" >> $GITHUB_ENV; echo "PREV=$P" >> $GITHUB_ENV
-          echo "modelo=$M" >> $GITHUB_OUTPUT; echo "preview=$P" >> $GITHUB_OUTPUT; echo "subir=$S" >> $GITHUB_OUTPUT
+          python3 - "${{ inputs.modelo }}" "${{ inputs.livery }}" "${{ inputs.escenario }}" <<'PY' >> $GITHUB_ENV
+          import json, random, sys, os
+          M = [x for x in json.load(open("edits/modelos.json")) if x.get("aprobado")]
+          H = json.load(open("edits/historial.json")) if os.path.exists("edits/historial.json") else []
+          ult = H[-1] if H else {}
+          FAM = {"guards_red": "rojo", "rojo_blanco": "rojo", "miami_blue": "azul", "gulf": "azul", "verde_python": "verde", "amarillo": "amarillo",
+                 "morado": "morado", "morado_oro": "morado", "naranja": "naranja", "naranja_bronce": "naranja", "negro_oro": "negro", "negro_mate": "negro",
+                 "gt3_blanco": "blanco", "panda": "blanco", "blanco_bronce": "blanco", "oro": "oro"}
+          uid, liv, esc = sys.argv[1], sys.argv[2], sys.argv[3]
+          if not uid:
+              cand = [x for x in M if x["uid"] != ult.get("modelo")]
+              peso = [1.0 / x.get("prioridad", 4) ** 1.5 for x in cand]
+              uid = random.choices(cand, weights=peso)[0]["uid"]
+          m = next(x for x in M if x["uid"] == uid)
+          if not liv:
+              est = [e for e in (m.get("estilos") or ["guards_red"]) if FAM.get(e) != ult.get("color")] or m.get("estilos") or ["guards_red"]
+              liv = random.choice(est)
+          if not esc:
+              esc = "exterior" if ult.get("escenario") == "estudio" else "estudio"
+          print(f"MODELO={uid}\nLIV={liv}\nCOLORFAM={FAM.get(liv, liv)}\nESC={esc}\nLOC={m.get('locacion', 'touge')}\nPOPUPS={1 if m.get('popups') else 0}\nEVITAR={','.join(m.get('evitar', []))}")
+          PY
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ]; then P=false; else P="${{ inputs.preview }}"; fi
+          echo "PREV=$P" >> $GITHUB_ENV
+          cat $GITHUB_ENV | tail -8
+          M=$(grep '^MODELO=' $GITHUB_ENV | tail -1 | cut -d= -f2)
+          echo "modelo=$M" >> $GITHUB_OUTPUT; echo "preview=$P" >> $GITHUB_OUTPUT; echo "subir=false" >> $GITHUB_OUTPUT
       - id: p
         run: |
-          SEG="${{ inputs.segundos || '20' }}"
+          SEG="${{ inputs.segundos || '16' }}"
           URL="${{ inputs.musica }}"
           if [ -n "$URL" ]; then
-            curl -sfL -A "Mozilla/5.0" "$URL" -o musica.mp3
-          else   # canciones NCS (uso libre y monetizable): se queda la del drop más fuerte que deje construir antes
+            curl -sfL -A "Mozilla/5.0" "$URL" -o musica.mp3; echo '{"nombre": "manual", "mp3": "'"$URL"'"}' > musica_info.json
+          else   # phonk de NCS (libre y monetizable con crédito): 130-160 BPM, drop a 3-5 s, sin intro lenta, no saturada, no usada en los últimos 10
             python - "$SEG" <<'PY'
           import json, subprocess, sys, os
+          H = json.load(open("edits/historial.json")) if os.path.exists("edits/historial.json") else []
+          usadas = {h.get("cancion") for h in H[-10:]}
           mejor = None
           for i, m in enumerate(json.load(open("edits/musica.json"))):
+              if m["nombre"] in usadas:
+                  print("usada hace poco:", m["nombre"]); continue
               f = f"c{i}.mp3"
               if subprocess.run(["curl", "-sfL", "-A", "Mozilla/5.0", m["mp3"], "-o", f]).returncode or os.path.getsize(f) < 500000:
                   print("no bajó", m["nombre"]); continue
-              r = subprocess.run([sys.executable, "edits/plan.py", "--puntaje", f, sys.argv[1]], capture_output=True, text=True)
+              r = subprocess.run([sys.executable, "edits/plan.py", "--puntaje", f, "--seg", sys.argv[1]], capture_output=True, text=True)
               if r.returncode:
-                  print("no sirve", m["nombre"], r.stdout[-200:], r.stderr[-200:]); continue
+                  print("error", m["nombre"], r.stderr[-300:]); continue
               p = json.loads(r.stdout.strip().splitlines()[-1]); print(m["nombre"], p)
-              if mejor is None or p["puntaje"] > mejor[0]:
+              if p.get("valida") and (mejor is None or p["puntaje"] > mejor[0]):
                   mejor = (p["puntaje"], f, m)
-          assert mejor, "ninguna canción sirve"
-          os.replace(mejor[1], "musica.mp3"); open("musica_url.txt", "w").write(mejor[2]["mp3"])
-          json.dump(mejor[2], open("musica_info.json", "w"), ensure_ascii=False)
+          assert mejor, "ninguna canción cumple las reglas (130-160 BPM, drop 3-5 s, inicio con energía, sin saturar)"
+          os.replace(mejor[1], "musica.mp3"); json.dump(mejor[2], open("musica_info.json", "w"), ensure_ascii=False)
           print("ELEGIDA:", mejor[2]["nombre"])
           PY
           fi
           test -s musica.mp3 || { echo "No bajó ninguna canción"; exit 1; }
-          [ -s musica_url.txt ] || echo "$URL" > musica_url.txt
-          echo "Música: $URL"
-          LIV="${{ inputs.livery }}"
-          [ -z "$LIV" ] && LIV=$(python3 -c "import json,random;m={x['uid']:x for x in json.load(open('edits/modelos.json'))};print(random.choice(m.get('$MODELO',{}).get('estilos') or ['gt3_blanco']))")
-          echo "Livery: $LIV"
-          python edits/plan.py musica.mp3 plan.json "$SEG" "${{ inputs.escenario || 'estudio' }}" "${{ inputs.color }}" "$LIV"
-          python edits/verificar_formula.py plan.json   # mide el plan con el mismo analizador de los 1,933 edits
-          python -c "import json,os;p=json.load(open('plan.json'));p['modelo_uid']='$MODELO';p['musica_url']=open('musica_url.txt').read().strip();p['musica_info']=json.load(open('musica_info.json')) if os.path.exists('musica_info.json') else {};json.dump(p,open('plan.json','w'),indent=1)"
+          python edits/plan.py musica.mp3 plan.json --seg "$SEG" --esc "$ESC" --color "${{ inputs.color }}" --livery "$LIV" \
+            --formato "${{ inputs.formato || 'normal' }}" --popups "$POPUPS" --evitar "$EVITAR" --hist edits/historial.json
+          python - <<'PY'
+          import json, os
+          p = json.load(open("plan.json"))
+          p["modelo_uid"] = os.environ["MODELO"]; p["musica_info"] = json.load(open("musica_info.json")); p["musica_url"] = p["musica_info"].get("mp3")
+          p["locacion"] = os.environ["LOC"]; p["color_familia"] = os.environ["COLORFAM"]
+          p["polvo"] = {"touge": (0.30, 0.26, 0.20), "desierto": (0.42, 0.34, 0.24), "tokio": (0.20, 0.19, 0.18), "costa": (0.38, 0.35, 0.30)}.get(os.environ["LOC"], (0.30, 0.25, 0.19))
+          F = p["formula"]
+          assert 15 <= F["duracion_s"] <= 18 and F["toma_min_s"] >= 0.4 and F["error_corte_frames"] <= 1 and 0.5 <= F["gancho_s"] <= 1.0 and F["loop"], F
+          json.dump(p, open("plan.json", "w"), indent=1)
+          PY
           python - <<'PY' >> $GITHUB_OUTPUT
           import json, os
           shots = json.load(open("plan.json"))["shots"]
           if os.environ["PREV"] == "true":
               m = [{"toma": i, "rango": ""} for i in range(len(shots))]
-          else:  # cada toma en pedazos de 12 frames -> hasta 20 servidores en paralelo
+          else:  # cada toma en pedazos de 12 frames -> muchos servidores en paralelo
               m = [{"toma": i, "rango": f"{a}-{min(a + 11, s['frames'])}"} for i, s in enumerate(shots) for a in range(1, s["frames"] + 1, 12)]
           print("tomas=" + json.dumps(m))
           PY
@@ -110,10 +140,23 @@ jobs:
           LL=$(bash edits/bajar_modelo.sh 07ffafa14c0348738edff992999511f9 m/llanta || true); echo "llanta real: $LL"   # [FREE] Sport Tire Pack - by SDC (CC BY)
           [ -n "$LL" ] && [ -s "$LL" ] && python -c "import json;p=json.load(open('plan.json'));p['llanta_archivo']='$LL';json.dump(p,open('plan.json','w'),indent=1)"
           if grep -q '"escenario": "exterior"' plan.json; then
-            H=$(python -c "import random;print(random.choice(['wide_street_01','wide_street_02','driving_school','derelict_overpass','canary_wharf','docklands_02','empty_warehouse_01','autoshop_01','shanghai_bund','hansaplatz','rooftop_night']))")
-            echo "Cielo: $H"
-            curl -sfL "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/${H}_4k.hdr" -o m/cielo.hdr
-            python -c "import json;p=json.load(open('plan.json'));p['hdri']='m/cielo.hdr';p['hdri_nombre']='$H';json.dump(p,open('plan.json','w'),indent=1)"
+            python3 - <<'PY'
+          import json, random, subprocess, os
+          p = json.load(open("plan.json"))
+          LUG = {"touge": {"dia": ["camdeboo_road", "evening_road_01"], "noche": ["narrow_moonlit_road"]},
+                 "tokio": {"dia": ["highway_bridge_sunset", "learner_park"], "noche": ["rooftop_night", "street_lamp"]},
+                 "desierto": {"dia": ["goegap_road", "camdeboo_road"], "noche": ["rogland_moonlit_night"]},
+                 "costa": {"dia": ["cape_hill", "beach_parking"], "noche": ["blue_lagoon_night"]}}[p.get("locacion", "touge")]
+          def bajar(n, dst):
+              r = subprocess.run(["curl", "-sfL", f"https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/{n}_4k.hdr", "-o", dst])
+              assert r.returncode == 0 and os.path.getsize(dst) > 1e6, f"no bajó el HDRI {n}"
+          if p.get("formato") == "dia_noche":
+              d, n = random.choice(LUG["dia"]), random.choice(LUG["noche"])
+              bajar(d, "m/dia.hdr"); bajar(n, "m/noche.hdr"); p.update(hdri_dia="m/dia.hdr", hdri_noche="m/noche.hdr", hdri_nombre=f"{d} -> {n}")
+          else:
+              n = random.choice(LUG["dia"] + LUG["noche"]); bajar(n, "m/cielo.hdr"); p.update(hdri="m/cielo.hdr", hdri_nombre=n)
+          print("Locación:", p["hdri_nombre"]); json.dump(p, open("plan.json", "w"), indent=1)
+          PY
           else
             bash edits/bajar_estudio.sh m/estudio.hdr && python -c "import json;p=json.load(open('plan.json'));p['hdri_estudio']='m/estudio.hdr';json.dump(p,open('plan.json','w'),indent=1)" || true
           fi
@@ -164,7 +207,7 @@ jobs:
         with: { path: arte, pattern: "toma-*", merge-multiple: true }
       - uses: actions/download-artifact@v4
         with: { path: arte, name: plan }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && pip install -q numpy
       - name: Montar
         run: |
           mkdir -p out
@@ -173,7 +216,21 @@ jobs:
             ffmpeg -y -loglevel error -pattern_type glob -i 'arte/still_*.jpg' -vf "scale=360:-1,tile=6x4" -frames:v 1 out/preview.jpg
             cp arte/still_*.jpg out/   # cada toma a resolución completa, para revisarla de cerca
           else
-            (cd arte && mkdir -p tomas && mv toma_*.mp4 tomas/ && bash ../edits/montar.sh plan.json tomas ../out/edit.mp4)
+            (cd arte && mkdir -p tomas && mv toma_*.mp4 tomas/ && bash ../edits/montar.sh plan.json tomas ../out/edit.mp4) 2>&1 | tee out/montaje.log
+            cp arte/exposicion.json out/ 2>/dev/null || true
+            grep -q "VERIFICACION OK" out/montaje.log || touch out/FALLO_VERIFICACION
+            if [ ! -e out/FALLO_VERIFICACION ]; then   # historial para no repetir canción/coche/color/secuencia
+              python3 - <<'PY'
+          import json, os, datetime
+          p = json.load(open("out/plan.json")); h = json.load(open("edits/historial.json")) if os.path.exists("edits/historial.json") else []
+          h.append({"fecha": datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M"), "modelo": p.get("modelo_uid"), "livery": p.get("livery"),
+                    "color": p.get("color_familia"), "cancion": (p.get("musica_info") or {}).get("nombre"), "gancho": p.get("gancho"),
+                    "tomas": [s["name"] for s in p["shots"]], "escenario": p.get("escenario"), "formato": p.get("formato"), "lugar": p.get("hdri_nombre")})
+          json.dump(h[-50:], open("edits/historial.json", "w"), indent=1, ensure_ascii=False)
+          PY
+              git config user.name "github-actions"; git config user.email "actions@github.com"
+              git add edits/historial.json && git commit -qm "historial: edit $(date -u +%Y%m%d-%H%M)" && (git push -q origin HEAD:main || (git pull -q --rebase origin main && git push -q origin HEAD:main)) || echo "no se pudo guardar el historial"
+            fi
           fi
           ls -la out
       - uses: actions/upload-artifact@v4
@@ -185,3 +242,4 @@ jobs:
           D=$(date -u +%Y%m%d-%H%M); mkdir -p "$D"; cp out/* "$D"/
           git add "$D"; git commit -qm "render $D"; git push -q origin renders
           echo "Guardado en renders/$D"
+          [ -e out/FALLO_VERIFICACION ] && { echo "::error::El edit NO pasó la verificación (ver montaje.log)"; exit 1; } || true

@@ -147,7 +147,7 @@ mn, mx = bbox_robusto(objs)
 _ll = [o for o in meshes(objs) if any(k in (o.name + " " + " ".join(s.material.name for s in o.material_slots if s.material)).lower()
                                       for k in ("tire", "tyre", "rubber", "llanta", "neum", "reifen", "wheel"))]
 _zl = min((o.matrix_world @ v.co).z for o in _ll for v in o.data.vertices) if _ll else bbox(objs)[0].z
-car.location.z -= _zl + 0.03
+car.location.z -= _zl + 0.015   # 1.5 cm de aplastado en el contacto
 print(f"APOYO llantas={len(_ll)} z_llanta={_zl:.3f} z_min_total={bbox(objs)[0].z:.3f}")
 bpy.context.view_layer.update()
 MANEJO_SHOT = SHOT["name"].startswith("manejo") or SHOT["name"] == "rueda_gira"
@@ -310,6 +310,7 @@ def _es_cola_emisor(m):
     nm = m.name.lower()
     return bool(p) and any(k in nm for k in K_COLA) and not any(k in nm for k in K_COVER + K_NUNCA + K_APAGADA) and not _transp(p)
 
+LUCES = []   # (socket de emisión, fuerza normal): se animan al encender/apagar
 HAY_EMISOR_COLA = any(_es_cola_emisor(m) for m in bpy.data.materials)
 
 def luz_mat(m, p, nm):
@@ -351,6 +352,8 @@ def luz_mat(m, p, nm):
         p.inputs["Roughness"].default_value = min(p.inputs["Roughness"].default_value, 0.05)
         p.inputs["Metallic"].default_value = 0.0
         p.inputs["IOR"].default_value = 1.5
+    if es.default_value > 0:
+        LUCES.append((es, es.default_value))
     print(f"LUZFIX {m.name}: emis={es.default_value} cover={cover} drl={drl}")
 
 # Pintura con laca (clearcoat) y luces del coche encendidas
@@ -390,7 +393,13 @@ LIVERIES = {
     "blanco_bronce": dict(pintura=(0.80, 0.81, 0.82), metal=0.0, rin=(0.42, 0.26, 0.07), rin_metal=1.0, caliper=(0.6, 0.01, 0.01), franjas="ninguna", techo=False),
     "naranja":      dict(pintura=(0.90, 0.13, 0.0), metal=0.1, rin=(0.08, 0.08, 0.09), rin_metal=1.0, caliper=(0.01, 0.01, 0.01), franjas="lateral", franja=(0.01, 0.01, 0.01), techo=True),
 }
-LIV = PLAN.get("livery") or ""
+try:
+    MODELOS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "modelos.json")))
+except Exception:
+    MODELOS = []
+LIV = SHOT.get("livery", PLAN.get("livery")) or ""
+if LIV == "serie":   # formato transformación: antes del drop el coche de fábrica
+    LIV = ""
 OVR = {}
 try:
     OVR = next((x.get("mats", {}) for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "modelos.json"))) if x["uid"] == A.uid), {})
@@ -544,7 +553,7 @@ def material_llanta(m):
     geo = _n(nt, "ShaderNodeNewGeometry"); sn = _n(nt, "ShaderNodeSeparateXYZ"); L_(geo.outputs["Normal"], sn.inputs[0])
     ay = _n(nt, "ShaderNodeMath", operation="ABSOLUTE"); L_(sn.outputs["Y"], ay.inputs[0])
     cost = _n(nt, "ShaderNodeMapRange", i_From_Min=0.55, i_From_Max=0.85, i_To_Min=0.0, i_To_Max=1.0); L_(ay.outputs[0], cost.inputs["Value"])
-    rg = _n(nt, "ShaderNodeMapRange", i_From_Min=0.0, i_From_Max=1.0, i_To_Min=0.85, i_To_Max=0.5); L_(cost.outputs["Result"], rg.inputs["Value"])
+    rg = _n(nt, "ShaderNodeMapRange", i_From_Min=0.0, i_From_Max=1.0, i_To_Min=0.8, i_To_Max=0.5); L_(cost.outputs["Result"], rg.inputs["Value"])
     # polvo: cavidades (AO + pointiness) y parte baja, cortado con ruido; color café-gris
     ao = _n(nt, "ShaderNodeAmbientOcclusion", samples=8, i_Distance=0.025)
     inv = _n(nt, "ShaderNodeMath", operation="SUBTRACT"); inv.inputs[0].default_value = 1.0; L_(ao.outputs["AO"], inv.inputs[1])
@@ -563,8 +572,9 @@ def material_llanta(m):
         L_(bc.links[0].from_socket, mix.inputs[6])
     else:
         mix.inputs[6].default_value = (0.025, 0.025, 0.027, 1)
-    mix.inputs[7].default_value = (0.30, 0.25, 0.19, 1)
+    mix.inputs[7].default_value = (*PLAN.get("polvo", (0.30, 0.25, 0.19)), 1)   # polvo del lugar (café-gris)
     L_(mix.outputs[2], bc)
+    print("LLANTA", m.name, "normal map:", p.inputs["Normal"].is_linked)
     rpol = _n(nt, "ShaderNodeMath", operation="MAXIMUM"); L_(rg.outputs["Result"], rpol.inputs[0])
     rp2 = _n(nt, "ShaderNodeMath", operation="MULTIPLY"); rp2.inputs[1].default_value = 0.95; L_(pol.outputs[0], rp2.inputs[0])
     L_(rp2.outputs[0], rpol.inputs[1])
@@ -725,10 +735,11 @@ world.use_nodes = True
 wn, wl = world.node_tree.nodes, world.node_tree.links
 wn.clear()
 out = wn.new("ShaderNodeOutputWorld")
-if ESC == "exterior" and PLAN.get("hdri") and os.path.exists(PLAN["hdri"]):
+HDRI = PLAN.get("hdri_" + SHOT["momento"]) if SHOT.get("momento") else PLAN.get("hdri")
+if ESC == "exterior" and HDRI and os.path.exists(HDRI):
     tcw = wn.new("ShaderNodeTexCoord"); mp_ = wn.new("ShaderNodeMapping")
     mp_.inputs["Rotation"].default_value[2] = math.radians(PLAN.get("hdri_rot", 0))
-    env = wn.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(PLAN["hdri"])
+    env = wn.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(HDRI)
     bgw = wn.new("ShaderNodeBackground"); bgw.inputs["Strength"].default_value = PLAN.get("hdri_fuerza", 1.0)
     wl.new(tcw.outputs["Generated"], mp_.inputs["Vector"]); wl.new(mp_.outputs["Vector"], env.inputs["Vector"])
     wl.new(env.outputs["Color"], bgw.inputs["Color"]); wl.new(bgw.outputs["Background"], out.inputs["Surface"])
@@ -935,6 +946,11 @@ softbox("TiraIzq", (L * 0.55, W * 2.2, 1.6), 0.5, 3.2, 420, (0, 0, 0.7))
 softbox("TiraDer", (-L * 0.55, -W * 2.2, 1.6), 0.5, 3.2, 420, (0, 0, 0.7))
 softbox("Contra", (-L * 1.6, 0, 3.0), 3.0, 1.2, 380, (0, 0, 0.6))
 softbox("Frente", (L * 1.7, -W * 0.8, 2.6), 1.6, 0.9, 160, (0, 0, 0.6))   # alto: su reflejo no se cuela bajo el coche
+# rim light: dos tiras detrás a los lados que dibujan la silueta contra el fondo negro (separa coche y fondo)
+softbox("RimIzq", (-L * 0.75, W * 1.9, 1.5), 0.35, 2.4, 300, (0.2, 0, 0.75))
+softbox("RimDer", (-L * 0.75, -W * 1.9, 1.5), 0.35, 2.4, 300, (0.2, 0, 0.75))
+if SHOT["name"] in ("frente", "reveal34", "emblema", "faro", "faro_on", "popup"):   # el frente nunca casi negro
+    softbox("RellenoFrente", (L * 1.4, -W * 0.3, 0.9), 1.4, 0.6, 140, (L * 0.4, 0, 0.5))
 
 # ------------------------------------------------------------------ ruedas que giran (tomas "manejando")
 def txt(o):
@@ -1025,6 +1041,12 @@ def ruedas_reales():
             color_fijo(p, col, 0.0, 0.3); p.inputs["Coat Weight"].default_value = 0.8; p.inputs["Coat Roughness"].default_value = 0.08
         elif any(k in nm for k in ("brake_disc", "disc", "rotor")) and "light" not in nm:
             color_fijo(p, (0.32, 0.31, 0.30), 1.0, 0.32)
+            # disco ranurado: ranuras finas en diagonal (bump)
+            nt_ = m.node_tree; wv = nt_.nodes.new("ShaderNodeTexWave"); wv.wave_type = "BANDS"; wv.bands_direction = "DIAGONAL"
+            wv.inputs["Scale"].default_value = 18.0; wv.inputs["Distortion"].default_value = 0.0
+            tcd = nt_.nodes.new("ShaderNodeTexCoord"); nt_.links.new(tcd.outputs["Object"], wv.inputs["Vector"])
+            bu = nt_.nodes.new("ShaderNodeBump"); bu.inputs["Strength"].default_value = 0.35
+            nt_.links.new(wv.outputs["Fac"], bu.inputs["Height"]); nt_.links.new(bu.outputs["Normal"], p.inputs["Normal"])
     print("RUEDAS reales:", len(gs), "pasarruedas")
 
 
@@ -1131,6 +1153,110 @@ def tiras_en_movimiento(vel):
             kp.interpolation = "LINEAR"
 
 
+def girar_lento(rps):
+    """giro lento y suave de las 4 ruedas (rps vueltas por segundo; negativo = al revés, para el loop)"""
+    ang = 2 * math.pi * rps * (N - 1) / FPS
+    for o in RUEDAS:
+        a, b = bbox([o]); c = (a + b) / 2
+        piv = empty(o.name + "_giro", parent=car)
+        piv.matrix_world = Matrix.Translation(c)
+        bpy.context.view_layer.update()
+        _reparent(o, piv)
+        piv.rotation_euler.y = 0; piv.keyframe_insert("rotation_euler", frame=1)
+        piv.rotation_euler.y = ang; piv.keyframe_insert("rotation_euler", frame=N)
+        for fc in piv.animation_data.action.fcurves:
+            for kp in fc.keyframe_points:
+                kp.interpolation = "LINEAR"
+
+
+def sin_blur_ruedas():
+    """el motion blur "derretía" los rines: las ruedas (y todo lo que cuelga de ellas) nunca llevan blur"""
+    n = 0
+    for o in bpy.data.objects:
+        nm = (o.name + " " + " ".join(sl.material.name for sl in getattr(o, "material_slots", []) if sl.material)).lower()
+        if o in RUEDAS or any(k in nm for k in ("wheel", "tire", "tyre", "rim", "rueda", "llanta", "caliper", "disc", "rotor", "brake", "_giro")):
+            try:
+                o.cycles.use_motion_blur = False; n += 1
+            except Exception:
+                pass
+    print("SIN BLUR en ruedas:", n)
+
+
+def animar_luces(modo):
+    """enciende: 0 -> parpadeo -> 100% en 8 frames; apaga: lo inverso en los últimos 8; apagadas: todo en 0 (de día)"""
+    if modo in ("on", None) or not LUCES:
+        return
+    curva = [(1, 0.0), (3, 0.55), (4, 0.12), (6, 0.85), (8, 1.0)]
+    for sk, base in LUCES:
+        if modo == "apagadas":
+            sk.default_value = 0.0; continue
+        for fr, v in curva:
+            f_ = fr if modo == "enciende" else N - fr + 1
+            sk.default_value = base * v; sk.keyframe_insert("default_value", frame=max(1, min(N, f_)))
+    print("LUCES", modo, len(LUCES))
+
+
+def barrido_luz():
+    """una tira de luz recorre la carrocería (solo se ve en los reflejos): movimiento del sujeto sin mover el coche"""
+    mt = bpy.data.materials.new("Barrido"); mt.use_nodes = True
+    pb = mt.node_tree.nodes["Principled BSDF"]
+    pb.inputs["Base Color"].default_value = (0, 0, 0, 1)
+    pb.inputs["Emission Color"].default_value = (1, 0.97, 0.92, 1); pb.inputs["Emission Strength"].default_value = 14
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, H + 1.6))
+    o = bpy.context.object; o.name = "BarridoLuz"; o.scale = (0.25, W * 3.0, 1)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    o.data.materials.append(mt); o.visible_camera = False; o.visible_diffuse = False; o.visible_shadow = False
+    a_, b_ = (F + 1.0, B - 1.0) if not SHOT.get("invertir") else (B - 1.0, F + 1.0)
+    o.location.x = a_; o.keyframe_insert("location", index=0, frame=1)
+    o.location.x = b_; o.keyframe_insert("location", index=0, frame=N)
+
+
+def niebla():
+    """niebla ligera que se mueve alrededor del coche (volumen de baja densidad)"""
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.6))
+    o = bpy.context.object; o.name = "Niebla"; o.scale = (L * 2.2, W * 4.0, 1.2)
+    mt = bpy.data.materials.new("Niebla"); mt.use_nodes = True; nt_ = mt.node_tree
+    nt_.nodes.remove(nt_.nodes["Principled BSDF"])
+    vol = nt_.nodes.new("ShaderNodeVolumePrincipled"); vol.inputs["Density"].default_value = 0.0
+    nz_ = nt_.nodes.new("ShaderNodeTexNoise"); nz_.inputs["Scale"].default_value = 0.8; nz_.inputs["Detail"].default_value = 3
+    mp2 = nt_.nodes.new("ShaderNodeMapping"); tc2 = nt_.nodes.new("ShaderNodeTexCoord")
+    mr2 = nt_.nodes.new("ShaderNodeMapRange"); mr2.inputs["From Min"].default_value = 0.45; mr2.inputs["To Max"].default_value = 0.035
+    sep2 = nt_.nodes.new("ShaderNodeSeparateXYZ"); alt = nt_.nodes.new("ShaderNodeMapRange")
+    alt.inputs["From Min"].default_value = 0.1; alt.inputs["From Max"].default_value = 1.1; alt.inputs["To Min"].default_value = 1; alt.inputs["To Max"].default_value = 0
+    mul = nt_.nodes.new("ShaderNodeMath"); mul.operation = "MULTIPLY"
+    L2 = nt_.links.new
+    L2(tc2.outputs["Object"], mp2.inputs["Vector"]); L2(mp2.outputs["Vector"], nz_.inputs["Vector"]); L2(nz_.outputs["Fac"], mr2.inputs["Value"])
+    L2(tc2.outputs["Object"], sep2.inputs[0]); L2(sep2.outputs["Z"], alt.inputs["Value"])
+    L2(mr2.outputs["Result"], mul.inputs[0]); L2(alt.outputs["Result"], mul.inputs[1]); L2(mul.outputs[0], vol.inputs["Density"])
+    L2(vol.outputs["Volume"], nt_.nodes["Material Output"].inputs["Volume"])
+    mp2.inputs["Location"].default_value[0] = 0; mp2.inputs["Location"].keyframe_insert("default_value", frame=1)
+    mp2.inputs["Location"].default_value[0] = 0.25 * N / FPS; mp2.inputs["Location"].keyframe_insert("default_value", frame=N)
+    o.data.materials.append(mt)
+
+
+POPUP = next((x.get("popups") for x in MODELOS if x["uid"] == A.uid), None)
+
+
+def animar_popups(modo):
+    """faros pop-up (AE86, RX-7, NSX, Miata NA): las piezas del faro giran sobre su bisagra trasera"""
+    if not POPUP:
+        return
+    piezas = [o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith(POPUP["prefijo"])]
+    if not piezas:
+        print("POPUPS: no encontré piezas", POPUP["prefijo"]); return
+    a, b = bbox(piezas)
+    piv = empty("Bisagra", parent=car)
+    piv.matrix_world = Matrix.Translation(Vector((a.x, 0, b.z)))   # bisagra: arriba y atrás de la pieza
+    bpy.context.view_layer.update()
+    for o in piezas:
+        _reparent(o, piv)
+    cerrado = math.radians(POPUP.get("angulo", 45)) * POPUP.get("signo", 1)
+    ini, fin = (cerrado, 0.0) if modo == "sube" else (0.0, cerrado)
+    piv.rotation_euler.y = ini; piv.keyframe_insert("rotation_euler", frame=1)
+    piv.rotation_euler.y = fin; piv.keyframe_insert("rotation_euler", frame=min(N, 14))
+    print("POPUPS", modo, len(piezas))
+
+
 # ------------------------------------------------------------------ cámara y tomas
 cd = bpy.data.cameras.new("Cam"); cam = link(bpy.data.objects.new("Cam", cd)); sc.camera = cam
 cd.sensor_width = 36
@@ -1160,6 +1286,10 @@ def toma(c0, c1, m0, m1, lens=(85, 85), f=2.8, ease=True):
     while k > 1.0 and dentro(lerp(c0, c1, k)):   # nunca meter la cámara dentro del coche (sale negro)
         k -= 0.05
     c1 = lerp(c0, c1, k)
+    if SHOT.get("invertir"):     # misma toma en sentido contrario (variar dirección / loop que regresa al frame 0)
+        c0, c1, m0, m1, lens = c1, c0, m1, m0, (lens[1], lens[0])
+    if ESC == "exterior" and t in ABIERTAS_EXT:   # la cámara a la altura de la foto del HDRI (si no, el coche "flota")
+        c0 = (c0[0], c0[1], max(c0[2], 0.95)); c1 = (c1[0], c1[1], max(c1[2], 0.95))
     dz = PLAN.get("mira_dz", 0.0)   # mover el punto de mira (p.ej. banner: el coche sube en el cuadro sin estirar nada)
     m0 = (m0[0], m0[1], m0[2] + dz); m1 = (m1[0], m1[1], m1[2] + dz)
     for fr, cl, ml in ((1, c0, m0), (N, c1, m1)):
@@ -1185,8 +1315,15 @@ def sacudida(amp):
         m = fc.modifiers.new("NOISE"); m.scale = 9 + 3 * i; m.strength = amp * (0.6 if i == 2 else 1); m.phase = 7 * i + A.shot * 3
 
 
+ABIERTAS_EXT = ("reveal34", "frente34", "perfil", "trasera", "frente", "orbita90", "barrido")
+
+
 def orbita(r, z, a0, a1, mira_, lens, f):
     """recorrido circular alrededor del coche (de a0 a a1 grados), con keyframes intermedios"""
+    if SHOT.get("invertir"):
+        a0, a1 = a1, a0
+    if ESC == "exterior":
+        z = max(z, 0.95)
     k = 6
     for j in range(k + 1):
         a = math.radians(a0 + (a1 - a0) * TOMA_FX * j / k)
@@ -1199,11 +1336,19 @@ t = SHOT["name"]
 VEL = SHOT.get("vel", 22.0)
 manejo = t.startswith("manejo") or t == "rueda_gira"
 ruedas_reales()
-if manejo and ESC == "estudio":
-    girar_ruedas(VEL)
-    tiras_en_movimiento(VEL)
-elif not manejo:
+RPS = SHOT.get("rueda_rps", 0.0)
+if RPS:
+    girar_lento(RPS)            # 0.3-0.5 vueltas/s y SIN motion blur en las ruedas
+else:
     dirigir_ruedas(PLAN.get("direccion", -16))
+sin_blur_ruedas()
+animar_luces(SHOT.get("luces", "on"))
+if SHOT.get("barrido_luz"):
+    barrido_luz()
+if SHOT.get("niebla"):
+    niebla()
+if t == "popup" or (t in ("faro_on",) and SHOT.get("luces") in ("enciende", "apaga") and POPUP):
+    animar_popups("sube" if SHOT.get("luces") != "apaga" else "baja")
 if t == "trasera":        # 3/4 trasero bajo, sube, calaveras encendidas
     toma((B - 3.2, -Y - 2.6, 0.45), (B - 2.8, -Y - 2.2, 1.1), (B + 0.4, -Y * 0.4, 0.6), (B + 0.5, -Y * 0.3, 0.75), (55, 60), 3.5)
 elif t == "faro":         # detalle del faro, deslizamiento
@@ -1230,6 +1375,23 @@ elif t == "manejo_lado":  # lado bajo, "manejando": ruedas giran y los reflejos 
     toma((RUEDA[0] + 1.0, -Y - 2.5, 0.42), (RUEDA[0] + 0.1, -Y - 2.3, 0.48), (RUEDA[0] - 0.4, 0, 0.45), (RUEDA[0] - 0.6, 0, 0.48), (35, 37), 3.5)
 elif t == "manejo_frente":  # frente bajo "manejando"
     toma((F + 3.2, -Y - 1.2, 0.35), (F + 2.8, -Y - 0.6, 0.4), (F - 0.8, 0, 0.5), (F - 0.8, 0, 0.5), (32, 35), 3.5)
+elif t in ("faro_on", "popup"):   # gancho: faro de cerca encendiéndose + push-in
+    toma((F + 1.6, -Y - 1.1, FARO[2] + 0.1), (F + 0.95, -Y - 0.75, FARO[2] + 0.06), FARO, FARO, (70, 85), 2.8)
+elif t == "calavera_on":  # gancho: calavera encendiéndose + push-in
+    toma((B - 1.5, -Y - 1.1, CALAVERA[2] + 0.12), (B - 0.95, -Y - 0.7, CALAVERA[2] + 0.06), CALAVERA, CALAVERA, (70, 85), 2.8)
+elif t == "rueda_lenta":  # gancho: rin girando lento + push-in
+    toma((RUEDA[0] + 1.5, -Y - 1.3, 0.38), (RUEDA[0] + 0.7, -Y - 0.95, 0.34), RUEDA, RUEDA, (60, 75), 2.8)
+elif t == "emblema":      # emblema/nariz del coche, deslizamiento corto
+    NAR = (F - 0.05, 0.0, Z * 0.5)
+    toma((F + 1.3, -0.7, NAR[2] + 0.12), (F + 1.0, 0.45, NAR[2] + 0.05), NAR, NAR, (95, 100), 2.4)
+elif t == "linea":        # línea de la carrocería: barrido cercano a lo largo del costado
+    toma((F - 0.6, -Y - 0.9, Z * 0.62), (B + 1.4, -Y - 0.75, Z * 0.66), (F - 1.4, -Y, Z * 0.55), (B + 0.6, -Y, Z * 0.58), (60, 60), 2.8)
+elif t == "reveal34":     # EL DROP: coche completo 3/4 frontal bajo, push-in con arco (la mejor toma)
+    toma((F + 4.6, -Y - 3.4, 0.42), (F + 3.2, -Y - 2.0, 0.5), (0.35, 0, 0.6), (0.45, 0, 0.62), (28, 32), 4)
+elif t == "orbita90":     # órbita de 90° de 3/4 frontal a 3/4 trasero
+    orbita(L * 1.15, 0.65, -40, -130, (0, 0, 0.6), 30, 4)
+elif t == "cenital_gira": # cenital girando 60°
+    orbita(0.9, H + 6.2, -90, -30, (0, 0, 0.3), 38, 5.6)
 elif t == "rueda_gira":   # rin girando de cerca
     toma((RUEDA[0] + 0.9, -Y - 1.4, 0.3), (RUEDA[0] + 0.2, -Y - 1.5, 0.35), RUEDA, RUEDA, (70, 75), 2.8)
 else:                     # hero 3/4 frontal (still de revisión de modelo)
@@ -1237,7 +1399,7 @@ else:                     # hero 3/4 frontal (still de revisión de modelo)
 sacudida(SHOT.get("sacudida", 0.0))
 # profundidad de campo de foto real
 FM = PLAN.get("fstop_mult", 0.75)
-if t in ("faro", "calavera", "rueda", "rueda_gira"):
+if t in ("faro", "calavera", "rueda", "rueda_gira", "faro_on", "calavera_on", "rueda_lenta", "popup", "emblema", "linea"):
     cd.dof.aperture_fstop = max(1.4, cd.dof.aperture_fstop * 0.7)
 else:
     foco = empty("Foco", (FARO[0], FARO[1] - 0.1, FARO[2]) if t not in ("trasera",) else (B + 0.5, -Y * 0.95, 0.6))
@@ -1265,7 +1427,7 @@ sc.cycles.max_bounces = 8; sc.cycles.glossy_bounces = 4; sc.cycles.transmission_
 sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
 sc.cycles.blur_glossy = 0.5
 r.use_persistent_data = True
-r.use_motion_blur = True; r.motion_blur_shutter = 0.6 if manejo else 0.35
+r.use_motion_blur = True; r.motion_blur_shutter = 0.3   # solo se nota en la cámara: las ruedas no llevan blur
 r.resolution_x, r.resolution_y, r.resolution_percentage = *PLAN.get("res", (1080, 1920)), int(100 * PLAN.get("superres", 1))
 if A.tira:   # franja horizontal k de n (Blender mide el borde desde abajo)
     k_, n_ = (int(x) for x in A.tira.split("/"))
@@ -1274,13 +1436,13 @@ if A.tira:   # franja horizontal k de n (Blender mide el borde desde abajo)
     r.border_min_y, r.border_max_y = 1 - (k_ + 1) / n_, 1 - k_ / n_
 vs = sc.view_settings
 vs.view_transform = "AgX"
-for look in (("AgX - Punchy", "Punchy") if LIV else ()) + ("AgX - Medium High Contrast", "Medium High Contrast", "AgX - Base Contrast"):
+for look in (("AgX - Punchy", "Punchy") if PLAN.get("livery") else ()) + ("AgX - Medium High Contrast", "Medium High Contrast", "AgX - Base Contrast"):
     try:
         vs.look = look
         break
     except TypeError:
         pass
-vs.exposure = SHOT.get("exposure", PLAN.get("exposure", -0.5 if ESC == "estudio" else 0.0))   # -0.5: la pintura no se lava a crema
+vs.exposure = SHOT.get("exposure", PLAN.get("exposure", 0.0))   # antes -0.5: los edits salían oscuros (38-45/255)
 
 os.makedirs(A.out, exist_ok=True)
 if A.still:

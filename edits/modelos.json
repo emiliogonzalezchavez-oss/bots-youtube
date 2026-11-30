@@ -20,7 +20,17 @@
    "rin": [
     "silver"
    ]
-  }
+  },
+  "locacion": "costa",
+  "prioridad": 4,
+  "titulo": "Porsche 911",
+  "tags": [
+   "porsche",
+   "911",
+   "gt3",
+   "caredit",
+   "shorts"
+  ]
  },
  {
   "uid": "8568d9d14a994b9cae59499f0dbed21e",
@@ -37,7 +47,17 @@
    "morado",
    "blanco_bronce"
   ],
-  "estilos_fuente": "930: Guards Red (debutó en el 930), Fuchs negros, restomods morados tipo Galpin slantnose"
+  "estilos_fuente": "930: Guards Red (debutó en el 930), Fuchs negros, restomods morados tipo Galpin slantnose",
+  "locacion": "costa",
+  "prioridad": 3,
+  "titulo": "Porsche 930 Turbo",
+  "tags": [
+   "porsche",
+   "930",
+   "turbo",
+   "caredit",
+   "shorts"
+  ]
  },
  {
   "uid": "b2303a552b444e5b8637fdf5169b41cb",
@@ -54,7 +74,18 @@
    "blanco_bronce",
    "verde_python"
   ],
-  "estilos_fuente": "Kenmeri: estilo carrera Grupo C con franjas, rines vintage bronce/gunmetal"
+  "estilos_fuente": "Kenmeri: estilo carrera Grupo C con franjas, rines vintage bronce/gunmetal",
+  "locacion": "touge",
+  "prioridad": 3,
+  "titulo": "Datsun 240K",
+  "tags": [
+   "datsun",
+   "jdm",
+   "skyline",
+   "caredit",
+   "shorts"
+  ],
+  "jdm": true
  },
  {
   "uid": "2b509d1bce104224b147c81757f6f43a",
@@ -71,7 +102,17 @@
    "verde_python",
    "negro_oro"
   ],
-  "estilos_fuente": "C7: amarillo tipo C7.R con franjas, rojo con franjas, widebody verde antifreeze"
+  "estilos_fuente": "C7: amarillo tipo C7.R con franjas, rojo con franjas, widebody verde antifreeze",
+  "locacion": "desierto",
+  "prioridad": 4,
+  "titulo": "Corvette C7",
+  "tags": [
+   "corvette",
+   "c7",
+   "v8",
+   "caredit",
+   "shorts"
+  ]
  },
  {
   "uid": "b53782a00cc240a191d5d7d005af1423",
@@ -98,7 +139,18 @@
    "gt3_blanco",
    "negro_oro"
   ],
-  "estilos_fuente": "GR Supra (A90/MK5) con kit: naranja, dorado con rines dorados, blanco con rines negros, negro con dorado"
+  "estilos_fuente": "GR Supra (A90/MK5) con kit: naranja, dorado con rines dorados, blanco con rines negros, negro con dorado",
+  "locacion": "tokio",
+  "prioridad": 2,
+  "titulo": "Toyota GR Supra",
+  "tags": [
+   "supra",
+   "jdm",
+   "toyota",
+   "caredit",
+   "shorts"
+  ],
+  "jdm": true
  },
  {
   "uid": "a5737bf3cc9b4179a6e5ebe173ff70d9",
@@ -124,7 +176,23 @@
    "rin": [
     "RimMaterial"
    ]
-  }
+  },
+  "locacion": "touge",
+  "prioridad": 1,
+  "popups": {
+   "prefijo": "Headlights_",
+   "angulo": 45,
+   "signo": 1
+  },
+  "titulo": "AE86 Trueno",
+  "tags": [
+   "ae86",
+   "jdm",
+   "initiald",
+   "caredit",
+   "shorts"
+  ],
+  "jdm": true
  },
  {
   "uid": "9b13e93711db460b99749ae95aea9764",
@@ -141,7 +209,21 @@
    "gt3_blanco",
    "guards_red"
   ],
-  "estilos_fuente": "RWB: Stella Artois negro mate, morado con dorado, blanco"
+  "estilos_fuente": "RWB: Stella Artois negro mate, morado con dorado, blanco",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "evitar": [
+   "calavera",
+   "calavera_on"
+  ],
+  "titulo": "Porsche 911 RWB",
+  "tags": [
+   "rwb",
+   "porsche",
+   "stance",
+   "caredit",
+   "shorts"
+  ]
  },
  {
   "uid": "e738eae819c34d19a31dd066c45e0f3d",

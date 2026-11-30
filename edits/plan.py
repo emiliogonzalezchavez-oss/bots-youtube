@@ -1,46 +1,56 @@
-"""Plan del edit con la FÓRMULA medida en 1,933 edits de coches (463 puros, edits/analisis/):
-- el DROP cae tarde: ~40% del video y nunca antes de 7 s (5x más vistas que drop antes de 4 s)
-- antes del drop: construcción lenta, tomas de ~2 s, cámara tranquila
-- ritmo total 0.5-1 corte/s (tomas de 1-2 s), SIN ráfagas de micro-tomas (2.7x más viral)
-- CERO flashes (2x más viral)
-- cortes en el beat solo 30-50% (más de 60% se ve robótico: 5x menos vistas); el corte del drop sí cae exacto
-- duración 16-45 s (por defecto 20 s)
-- sin color frío/teal (3x menos vistas): neutro o cálido
-- sin loop perfecto: el final no repite el inicio
-Uso: python plan.py musica.mp3 plan.json [segundos] [escenario] [color] [livery]
-     python plan.py --puntaje musica.mp3 [segundos]   -> imprime qué tan buena es la canción para la fórmula
+"""Plan del edit (estructura pedida por el dueño, 30-nov-2026):
+- 15-18 s, música phonk/drift house 130-160 BPM; el fragmento EMPIEZA en el beat 1 de un compás y TERMINA al final
+  de un compás (sin fade): al repetir, el loop cae en el beat 1.
+- Drop entre los segundos 3 y 5 del fragmento, en el beat 1 de un compás (salto de graves más fuerte).
+- 0-~0.8 s (2 beats): gancho = detalle con algo encendiéndose/moviéndose + push-in (nunca estático, nunca blanco/negro).
+- Build-up: 3-4 detalles de ~2 beats (faro, rin, emblema, calavera, línea), sin enseñar el coche completo.
+- Drop: reveal del coche completo 3/4 frontal bajo (la mejor toma), flash de 3 frames con fade + punch.
+- Después: alternar abierta/detalle cada 1-2 beats (mínimo 0.4 s), 1-2 tomas especiales (órbita 90°, cenital girando).
+- Último ~0.8 s: la misma toma del gancho AL REVÉS (la cámara regresa a la pose del frame 0 y las luces se apagan):
+  el último frame = frame 0 -> loop sin salto.
+- Todos los cortes en un beat (±1 frame a 30 fps). Nunca dos abiertas ni dos detalles iguales seguidos; dirección variada.
+Uso: python plan.py musica.mp3 plan.json [--seg 16] [--esc estudio] [--color neutro] [--livery x] [--formato normal]
+                                          [--popups 0] [--evitar a,b] [--hist edits/historial.json]
+     python plan.py --puntaje musica.mp3 [--seg 16]   -> JSON con puntaje y si la canción cumple las reglas
 """
-import json, random, sys
+import argparse, json, os, random, sys
 import librosa
 import numpy as np
 
-PUNTAJE = sys.argv[1] == "--puntaje"
-args = sys.argv[2:] if PUNTAJE else sys.argv[1:]
-mp3 = args[0]
-out = None if PUNTAJE else args[1]
-rest = args[1:] if PUNTAJE else args[2:]
-DUR = float(rest[0]) if len(rest) > 0 and rest[0] else 20.0
-ESC = rest[1] if len(rest) > 1 and rest[1] else "estudio"
-COLOR = rest[2] if len(rest) > 2 and rest[2] else random.choice(["neutro", "calido"])
-if COLOR == "teal":   # la fórmula: el color frío baja las vistas
-    COLOR = "neutro"
+ap = argparse.ArgumentParser()
+ap.add_argument("--puntaje", action="store_true")
+ap.add_argument("mp3")
+ap.add_argument("out", nargs="?")
+ap.add_argument("--seg", type=float, default=16.0)
+ap.add_argument("--esc", default="estudio")
+ap.add_argument("--color", default="")
+ap.add_argument("--livery", default="")
+ap.add_argument("--formato", default="normal", help="normal | transformacion | dia_noche")
+ap.add_argument("--popups", type=int, default=0)
+ap.add_argument("--evitar", default="")
+ap.add_argument("--hist", default="")
+ap.add_argument("--semilla", type=int, default=None)
+A = ap.parse_args()
 FPS = 30
-DROP_FRAC = 0.40
-DROP_MIN = 7.0
-rnd = random.Random()
+DMIN, DMAX = 15.0, 18.0
+rnd = random.Random(A.semilla)
+COLOR = A.color if A.color in ("neutro", "calido") else rnd.choice(["neutro", "calido"])   # nunca mono/teal
 
-y, sr = librosa.load(mp3, sr=22050, mono=True)
+# ------------------------------------------------------------------ análisis de la canción
+y, sr = librosa.load(A.mp3, sr=22050, mono=True)
 dur_total = len(y) / sr
-tempo, beats = librosa.beat.beat_track(y=y, sr=sr, units="time")
-tempo = float(np.atleast_1d(tempo)[0])
-beats = np.array(beats, dtype=float)
-rms = librosa.feature.rms(y=y)[0]
-t_rms = librosa.times_like(rms, sr=sr)
+tempo, beats = librosa.beat.beat_track(y=y, sr=sr, units="time", tightness=120)
+tempo = float(np.atleast_1d(tempo)[0]); beats = np.array(beats, dtype=float)
+if tempo < 100 and len(beats) > 1:          # el detector agarró medio tempo: se meten los beats intermedios
+    beats = np.sort(np.concatenate([beats, (beats[:-1] + beats[1:]) / 2])); tempo *= 2
+elif tempo > 200:
+    beats = beats[::2]; tempo /= 2
+BPM_OK = 129.0 <= tempo <= 161.0           # 130-160 con el margen de error del detector
+bl = 60.0 / tempo
+rms = librosa.feature.rms(y=y)[0]; t_rms = librosa.times_like(rms, sr=sr)
 S = np.abs(librosa.stft(y, n_fft=2048, hop_length=512))
 graves = S[librosa.fft_frequencies(sr=sr, n_fft=2048) < 150].sum(axis=0)
 t_g = librosa.times_like(graves, sr=sr, hop_length=512)
-bl0 = 60 / max(tempo, 60)
-VENT = 4 * bl0
 
 
 def media(arr, t, a, b):
@@ -48,125 +58,179 @@ def media(arr, t, a, b):
     return float(arr[m].mean()) if m.any() else 0.0
 
 
-# rejilla de puntos de corte: cada beat (en el beat) y la mitad entre beats (fuera del beat)
-grid, en_beat = [], []
-for i, b in enumerate(beats):
-    grid.append(float(b)); en_beat.append(True)
-    if i + 1 < len(beats):
-        grid.append(float((b + beats[i + 1]) / 2)); en_beat.append(False)
-grid = np.array(grid)
-DROP_AT = max(DROP_MIN, DROP_FRAC * DUR)
+# beat 1 de cada compás (4/4): la fase con más golpe de graves
+fuerza = np.array([media(graves, t_g, b - 0.05, b + 0.1) for b in beats])
+fase = int(np.argmax([fuerza[p::4].mean() if len(fuerza[p::4]) else 0 for p in range(4)]))
+downs = [i for i in range(len(beats)) if i % 4 == fase]
 
-# DROP: el beat con el salto de graves más grande que deje construir ~DROP_AT s antes y tenga energía después
+# saturación de la canción original (muestras pegadas al máximo)
+y_raw, sr_raw = librosa.load(A.mp3, sr=None, mono=False)
+y_raw = np.atleast_2d(y_raw)
+
 mejor = None
-for b in beats:
-    ini, fin = b - DROP_AT, b - DROP_AT + DUR
-    if ini < 0.3 or fin > dur_total - 0.3:
-        continue
-    antes = media(graves, t_g, b - VENT, b) + 1e-6
-    salto = media(graves, t_g, b, b + VENT) / antes
-    energia_despues = media(rms, t_rms, b, b + (DUR - DROP_AT))
-    energia_antes = media(rms, t_rms, ini, b) + 1e-6
-    p = salto * energia_despues * min(energia_despues / energia_antes, 3.0)
-    if mejor is None or p > mejor[0]:
-        mejor = (p, float(b), salto, energia_despues / energia_antes)
+for d in downs:                              # candidato a drop
+    for nb_pre in (2, 3):
+        i0 = d - 4 * nb_pre
+        if i0 < 0:
+            continue
+        t0, td = beats[i0], beats[d]
+        if not (3.0 <= td - t0 <= 5.0):
+            continue
+        # compases totales para quedar en 15-18 s (lo más cerca de --seg)
+        opciones = [nb for nb in range(6, 16) if i0 + 4 * nb < len(beats) and DMIN <= beats[i0 + 4 * nb] - t0 <= DMAX]
+        if not opciones:
+            continue
+        nb = min(opciones, key=lambda n: abs(beats[i0 + 4 * n] - t0 - A.seg))
+        t_end = beats[i0 + 4 * nb]
+        antes = media(graves, t_g, td - 4 * bl, td) + 1e-6
+        salto = media(graves, t_g, td, td + 4 * bl) / antes
+        e_desp = media(rms, t_rms, td, t_end)
+        e_ini = media(rms, t_rms, t0, t0 + 1.0)
+        inicio_ok = e_ini >= 0.45 * e_desp          # nada de intro lenta: el fragmento empieza con energía
+        p = salto * e_desp * (1.0 if inicio_ok else 0.3)
+        if mejor is None or p > mejor["p"]:
+            mejor = dict(p=p, i0=i0, d=d, nb=nb, t0=float(t0), td=float(td), t_end=float(t_end), salto=salto, inicio_ok=inicio_ok)
+
 if mejor is None:
-    sys.exit(f"La canción ({dur_total:.0f} s) no deja poner el drop a {DROP_AT:.0f} s con {DUR:.0f} s de edit")
-puntaje, t_drop, salto, contraste = mejor
-if PUNTAJE:
-    print(json.dumps({"puntaje": round(puntaje, 4), "drop_s": round(t_drop, 2), "salto_graves": round(salto, 2),
-                      "contraste": round(contraste, 2), "tempo": round(tempo, 1)}))
-    sys.exit()
+    res = {"valida": False, "motivo": "no hay drop en beat 1 a 3-5 s con 15-18 s de compases completos", "tempo": round(tempo, 1)}
+    if A.puntaje:
+        print(json.dumps(res)); sys.exit()
+    sys.exit(res["motivo"])
 
-i_drop = int(np.argmin(np.abs(grid - t_drop)))
-paso = float(np.median(np.diff(grid)))          # medio beat
-n_pre = int(round(DROP_AT / paso))
-i0 = i_drop - n_pre
-t0 = float(grid[i0])
-t_fin = t0 + DUR
+a, b = int(mejor["t0"] * sr_raw), int(mejor["t_end"] * sr_raw)
+frag = y_raw[:, a:b]
+clip_pct = float((np.abs(frag) >= 0.999).mean() * 100)
+SATURADA = clip_pct > 0.05
+valida = BPM_OK and mejor["inicio_ok"] and not SATURADA and mejor["salto"] >= 1.3
+info = {"valida": valida, "puntaje": round(mejor["p"], 4), "tempo": round(tempo, 1), "bpm_ok": BPM_OK,
+        "inicio": round(mejor["t0"], 3), "drop_s": round(mejor["td"] - mejor["t0"], 2), "duracion": round(mejor["t_end"] - mejor["t0"], 3),
+        "salto_graves": round(mejor["salto"], 2), "inicio_con_energia": mejor["inicio_ok"], "saturada": SATURADA, "clip_pct": round(clip_pct, 4)}
+if A.puntaje:
+    print(json.dumps(info)); sys.exit()
 
-DETALLE = ["faro", "rueda", "calavera", "perfil"]
-if ESC == "estudio":
-    DROP_SHOT = "manejo_frente"
-    POST = ["manejo_lado", "frente34", "rueda_gira", "empuje", "perfil", "frente", "cenital", "barrido", "calavera", "faro"]
-else:
-    DROP_SHOT = "frente"
-    POST = ["frente34", "rueda", "empuje", "perfil", "cenital", "barrido", "calavera", "faro"]
-FINAL = "trasera"
+# ------------------------------------------------------------------ estructura en beats
+i0, d, nb = mejor["i0"], mejor["d"], mejor["nb"]
+T = [float(beats[i0 + k] - mejor["t0"]) for k in range(4 * nb + 1)]   # tiempo de cada beat dentro del fragmento
+NB = 4 * nb
+drop_b = d - i0
+HOOK_B, REVEAL_B, FINAL_B = 2, 4, 2
+pre = drop_b - HOOK_B                       # beats de build-up
+build = [2] * (pre // 2)
+if pre % 2:
+    build[-1] += 1
+while len(build) > 4:                       # 3-4 detalles de ~2 beats
+    build[-2] += build[-1]; build.pop()
+uno_ok = bl >= 0.4                          # 1 beat solo si dura >= 0.4 s
+post_b = NB - drop_b - REVEAL_B - FINAL_B
+
+hist = []
+if A.hist and os.path.exists(A.hist):
+    try:
+        hist = json.load(open(A.hist))
+    except Exception:
+        hist = []
+ult = hist[-1] if hist else {}
+evitar = {x for x in A.evitar.split(",") if x}
+
+HOOKS = ["faro_on", "calavera_on", "rueda_lenta"] + (["popup"] if A.popups else [])
+DETALLES = ["faro", "rueda", "emblema", "calavera", "linea"]
+ABIERTAS = ["frente34", "perfil", "trasera", "frente"]
+ESPECIALES = ["orbita90", "cenital_gira"]
+DET_POST = DETALLES + ["rueda_gira"]
+DESLIZA = {"faro", "calavera", "rueda", "emblema", "linea", "perfil", "trasera", "rueda_gira", "faro_on", "calavera_on", "rueda_lenta"}
+EXPO = {"faro": 0.35, "faro_on": 0.35, "calavera": 0.35, "calavera_on": 0.35, "emblema": 0.3, "frente": 0.4, "popup": 0.3,
+        "linea": 0.2, "rueda": 0.15, "rueda_gira": 0.15, "rueda_lenta": 0.15}   # el resto 0.1 (antes -0.5: +0.6 a +0.9 stops)
 
 
 def armar():
-    """Elige los puntos de corte en la rejilla. Antes del drop: tomas de ~2 s; después: ~1-1.5 s.
-    Repite hasta que 30-50% de los cortes caigan en el beat (el del drop siempre en el beat)."""
-    for _ in range(4000):
-        cortes = []
-        i = i0
-        # construcción: tomas largas que terminan EXACTO en el drop
-        while True:
-            k = rnd.choice([7, 8, 9])                       # ~2 s
-            if i + k >= i_drop - 4:
-                cortes.append(i_drop); i = i_drop; break
-            i += k; cortes.append(i)
-        # después del drop: más rápido pero sin ráfagas; la toma del drop dura más (es la que luce el coche)
-        primero = True
-        while True:
-            k = rnd.choice([5, 6, 7]) if primero else rnd.choice([3, 4, 5, 6])   # ~0.8-1.6 s
-            primero = False
-            t_sig = grid[i + k] if i + k < len(grid) else 1e9
-            if t_sig >= t_fin - 1.2:                        # la toma final dura al menos 1.2 s
-                break
-            i += k; cortes.append(i)
-        tiempos = [grid[c] - t0 for c in cortes]
-        n_cortes = len(cortes)
-        cps = n_cortes / DUR
-        on = np.mean([en_beat[c] for c in cortes])
-        largos = np.diff([0.0] + tiempos + [DUR])
-        if 0.30 <= on <= 0.50 and 0.5 <= cps <= 1.0 and largos.min() >= 0.7 and largos[-1] >= 1.2:
-            return cortes, tiempos, float(on), cps
-    raise SystemExit("no encontré una combinación de cortes que cumpla la fórmula")
+    hooks = [h for h in HOOKS if h not in evitar and h != ult.get("gancho")] or HOOKS
+    hook = rnd.choice(hooks)
+    base_hook = {"faro_on": "faro", "calavera_on": "calavera", "rueda_lenta": "rueda", "popup": "faro"}[hook]
+    dets = [x for x in DETALLES if x not in evitar and x != base_hook]
+    rnd.shuffle(dets)
+    seq = [(hook, HOOK_B)] + [(dets[k % len(dets)], n) for k, n in enumerate(build)] + [("reveal34", REVEAL_B)]
+    # después del drop: alternar abierta / detalle; 1-2 especiales; tomas de 1-2 beats (3 las especiales)
+    resto, abierta, esp = post_b, False, [e for e in ESPECIALES if e not in evitar]   # tras el reveal (abierta) va un detalle
+    rnd.shuffle(esp); esp = esp[:rnd.choice([1, 2])] if esp else []
+    abiertas = [x for x in ABIERTAS if x not in evitar]; dpost = [x for x in DET_POST if x not in evitar]
+    rnd.shuffle(abiertas); rnd.shuffle(dpost)
+    ia = idt = 0
+    post = []
+    while resto > 0:
+        if abierta and esp and resto >= 5 and rnd.random() < 0.5:
+            nm, n = esp.pop(), 3
+        elif abierta:
+            nm, n = abiertas[ia % len(abiertas)], rnd.choice([2, 2, 1] if uno_ok else [2]); ia += 1
+        else:
+            nm, n = dpost[idt % len(dpost)], rnd.choice([2, 1, 1] if uno_ok else [2]); idt += 1
+        n = min(n, resto)
+        if resto - n == 1 and not uno_ok:
+            n = resto
+        post.append((nm, n)); resto -= n; abierta = not abierta
+    while esp:   # si no salió ninguna especial, reemplaza una abierta de 2+ beats
+        for k, (nm, n) in enumerate(post):
+            if nm in ABIERTAS and n >= 2:
+                post[k] = (esp.pop(), n); break
+        else:
+            break
+    seq += post + [(hook, FINAL_B)]
+    return hook, seq
 
 
-cortes, tiempos, frac_beat, cps = armar()
-bordes = [0.0] + tiempos + [DUR]
-frames = [round(b * FPS) for b in bordes]
-shots = []
-n_pre_shots = cortes.index(i_drop) + 1                # tomas antes del drop (la siguiente empieza EN el drop)
-pre = rnd.sample(DETALLE, k=min(len(DETALLE), n_pre_shots))
-while len(pre) < n_pre_shots:
-    pre.append(rnd.choice(DETALLE))
-post = POST[:]
-rnd.shuffle(post)
-EXPO = {"calavera": -0.5, "perfil": -0.3, "faro": -0.3, "rueda": -0.15, "rueda_gira": -0.15}   # el resto (coche completo): -0.15
+for _ in range(200):
+    hook, seq = armar()
+    nombres = [s for s, _ in seq]
+    ab = set(ABIERTAS) | set(ESPECIALES) | {"reveal34"}
+    malos = any(nombres[k] == nombres[k + 1] or (nombres[k] in ab and nombres[k + 1] in ab) for k in range(len(nombres) - 1))
+    if not malos and nombres != ult.get("tomas"):
+        break
 
+# beats -> frames (cada corte en el frame más cercano a su beat: error <= medio frame)
+shots, k = [], 0
+direccion = False
+for j, (nm, n) in enumerate(seq):
+    a_t, b_t = T[k], T[k + n]
+    fa, fb = round(a_t * FPS), round(b_t * FPS)
+    k += n
+    final = j == len(seq) - 1
+    pre_drop = j <= len(build)
+    s = {"name": nm, "frames": fb - fa, "fx": [], "exposure": EXPO.get(nm, 0.1) if A.esc == "estudio" else 0.0,
+         "mov": 1.0 if j == 0 or final else (1.25 if pre_drop else 1.6), "sacudida": 0.004 if pre_drop else 0.012}
+    if nm in DESLIZA and j not in (0,) and not final:
+        direccion = not direccion
+        s["invertir"] = direccion                      # alterna izquierda/derecha entre tomas seguidas
+    if j == 0:
+        s["luces"] = "enciende"; s["barrido_luz"] = True
+        if nm == "rueda_lenta":
+            s["rueda_rps"] = 0.4
+    if final:                                          # loop: misma toma del gancho al revés, termina en la pose del frame 0
+        s["invertir"] = True; s["luces"] = "apaga"; s["barrido_luz"] = True
+        if nm == "rueda_lenta":
+            s["rueda_rps"] = -0.4
+    if nm == "rueda_gira":
+        s["rueda_rps"] = 0.45
+    if nm == "reveal34":
+        s["fx"] = ["flash", "punch"]; s["barrido_luz"] = True
+    if A.formato == "transformacion" and pre_drop:
+        s["livery"] = "serie"
+    if A.formato == "dia_noche":
+        s["momento"] = "dia" if pre_drop else "noche"
+        if pre_drop and j != 0:
+            s["luces"] = "apagadas"
+    shots.append(s)
 
-def expo(nm):
-    return EXPO.get(nm, -0.15) if ESC == "estudio" else 0.0
-
-
-for j in range(len(bordes) - 1):
-    fr = frames[j + 1] - frames[j]
-    if j < n_pre_shots:                                  # construcción: cámara tranquila
-        shots.append({"name": pre[j], "frames": fr, "fx": [], "mov": 0.9, "sacudida": 0.004, "vel": 18.0, "exposure": expo(pre[j])})
-    elif j == n_pre_shots:                               # EL DROP: corte exacto + golpe de zoom (sin flash)
-        shots.append({"name": DROP_SHOT, "frames": fr, "fx": ["punch"], "mov": 1.6, "sacudida": 0.02, "vel": 26.0, "exposure": expo(DROP_SHOT)})
-    elif j == len(bordes) - 2:                           # final distinto del inicio (sin loop perfecto)
-        shots.append({"name": FINAL, "frames": fr, "fx": [], "mov": 1.1, "sacudida": 0.008, "vel": 22.0, "exposure": expo(FINAL)})
-    else:
-        nm = post.pop() if post else rnd.choice(POST)
-        if shots and nm == shots[-1]["name"]:
-            nm = post.pop() if post else rnd.choice([x for x in POST if x != nm])
-        shots.append({"name": nm, "frames": fr, "fx": [], "mov": 1.5, "sacudida": 0.015, "vel": 24.0, "exposure": expo(nm)})
-
-formula = {"duracion_s": DUR, "drop_t": round(t_drop - t0, 2), "drop_pct": round((t_drop - t0) / DUR, 3),
-           "cortes": len(cortes), "cortes_por_seg": round(cps, 3), "cortes_en_beat": round(frac_beat, 3),
-           "toma_min_s": round(min(np.diff(bordes)), 2), "toma_max_s": round(max(np.diff(bordes)), 2),
-           "flashes": sum("flash" in s["fx"] for s in shots), "color": COLOR,
-           "loop": shots[0]["name"] == shots[-1]["name"], "tempo": round(tempo, 1)}
-plan = {"fps": FPS, "music": mp3, "start": round(t0, 3), "tempo": round(tempo, 1), "drop": formula["drop_t"],
-        "escenario": ESC, "color": COLOR, "exposure": -0.5 if ESC == "estudio" else 0.0,
-        "hdri_rot": rnd.randint(0, 359), "shots": shots, "formula": formula,
-        "livery": (rest[3] if len(rest) > 3 and rest[3] else
-                   rnd.choice(["gt3_blanco", "guards_red", "miami_blue", "gulf", "negro_oro", "verde_python", "amarillo", "rojo_blanco", "morado", "naranja"]))}
-json.dump(plan, open(out, "w"), indent=1)
+dur = round(T[-1], 3)
+bordes = np.cumsum([0] + [s["frames"] for s in shots]) / FPS
+err = max(abs(bordes[i] - T[sum(n for _, n in seq[:i])]) for i in range(len(seq) + 1))
+formula = {"duracion_s": dur, "frames": int(sum(s["frames"] for s in shots)), "drop_t": round(T[drop_b], 3), "tempo": round(tempo, 1),
+           "compases": nb, "cortes": len(shots) - 1, "toma_min_s": round(min(s["frames"] for s in shots) / FPS, 3),
+           "error_corte_frames": round(err * FPS, 2), "gancho_s": round(shots[0]["frames"] / FPS, 3),
+           "flashes": sum("flash" in s["fx"] for s in shots), "loop": shots[0]["name"] == shots[-1]["name"], "color": COLOR}
+plan = {"fps": FPS, "music": A.mp3, "start": round(mejor["t0"], 4), "duracion": dur, "tempo": round(tempo, 1),
+        "drop": formula["drop_t"], "escenario": A.esc, "color": COLOR, "formato": A.formato, "gancho": hook,
+        "exposure": 0.0 if A.esc == "estudio" else 0.0, "hdri_rot": rnd.randint(0, 359), "superres": 1.2,
+        "shots": shots, "formula": formula, "musica_analisis": info,
+        "livery": A.livery or rnd.choice(["guards_red", "miami_blue", "verde_python", "amarillo", "morado", "naranja"])}
+json.dump(plan, open(A.out, "w"), indent=1)
 print(json.dumps(formula))
-print(" | ".join(f"{s['name']}:{s['frames'] / FPS:.2f}s{'*' if s['fx'] else ''}" for s in shots))
+print(" | ".join(f"{s['name']}:{s['frames'] / FPS:.2f}s{'*' if s['fx'] else ''}{'<' if s.get('invertir') else ''}" for s in shots))

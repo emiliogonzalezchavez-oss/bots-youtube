@@ -1,7 +1,186 @@
 [
- {"nombre": "LXNGVX, Warriyo - Mortals (Funk Remix)", "pagina": "https://ncs.io/mortalsfunk", "mp3": "https://ncs.io/api/download/mortalsfunk"},
- {"nombre": "LXNGVX - Royalty Funk", "pagina": "https://ncs.io/royaltyfunk", "mp3": "https://ncs.io/api/download/royaltyfunk"},
- {"nombre": "DR MØB, Chris Linton - Fearless Funk", "pagina": "https://ncs.io/fearlessfunk", "mp3": "https://ncs.io/api/download/fearlessfunk"},
- {"nombre": "CHASHKAKEFIRA - MONTAGEM FAVELA", "pagina": "https://ncs.io/montagemfavela", "mp3": "https://ncs.io/api/download/montagemfavela"},
- {"nombre": "Sayfalse, KPHK, Eluvo - Vem Lenta!", "pagina": "https://ncs.io/vemlenta", "mp3": "https://ncs.io/api/download/vemlenta"}
+ {
+  "nombre": "Syn Cole, Nakama - Feel Good Funk",
+  "slug": "feelgoodfunk",
+  "mp3": "https://ncs.io/api/download/feelgoodfunk",
+  "pagina": "https://ncs.io/feelgoodfunk",
+  "licencia": "NCS (uso libre y monetizable con crédito)",
+  "genero": "phonk"
+ },
+ {
+  "nombre": "crysstales, cape - COM BOTA",
+  "slug": "combota",
+  "mp3": "https://ncs.io/api/download/combota",
+  "pagina": "https://ncs.io/combota",
+  "licencia": "NCS (uso libre y monetizable con crédito)",
+  "genero": "phonk"
+ },
+ {
+  "nombre": "CryJaxx, MVRPHiN, Lucy Malfroy - LA VIDA!",
+  "slug": "lavida",
+  "mp3": "https://ncs.io/api/download/lavida",
+  "pagina": "https://ncs.io/lavida",
+  "licencia": "NCS (uso libre y monetizable con crédito)",
+  "genero": "phonk"
+ },
+ {
+  "nombre": "MXZI, DENO - FAVELA",
+  "slug": "favela",
+  "mp3": "https://ncs.io/api/download/favela",
+  "pagina": "https://ncs.io/favela",
+  "licencia": "NCS (uso libre y monetizable con crédito)",
+  "genero": "phonk"
+ },
+ {
+  "nombre": "crysstales, DJ YHR, HRXSTAL - TAKE THE SKY",
+  "slug": "takethesky",
+  "mp3": "https://ncs.io/api/download/takethesky",
+  "pagina": "https://ncs.io/takethesky",
+  "licencia": "NCS (uso libre y monetizable con crédito)",
+  "genero": "phonk"
+ },
+ {
+  "nombre": "SK3TCH01, X972 - la playa",
+  "slug": "laplaya",
+  "mp3": "https://ncs.io/api/download/laplaya",
+  "pagina": "https://ncs.io/laplaya",
+  "licencia": "NCS (uso libre y monetizable con crédito)",
+  "genero": "phonk"
+ },
+ {
+  "nombre": "DIPIENS, HRXSTAL - INDUSTRY KISS",
+  "slug": "industrykiss",
+  "mp3": "https://ncs.io/api/download/industrykiss",
+  "pagina": "https://ncs.io/industrykiss",
+  "licencia": "NCS (uso libre y monetizable con crédito)",
+  "genero": "phonk"
+ },
+ {
+  "nombre": "GxL - MONTAGEM INDIA",
+  "slug": "montagemindia",
+  "mp3": "https://ncs.io/api/download/montagemindia",
+  "pagina": "https://ncs.io/montagemindia",
+  "licencia": "NCS (uso libre y monetizable con crédito)",
+  "genero": "phonk"
+ },
+ {
+  "nombre": "HXI - Round Around",
+  "slug": "roundaround",
+  "mp3": "https://ncs.io/api/download/roundaround",
+  "pagina": "https://ncs.io/roundaround",
+  "licencia": "NCS (uso libre y monetizable con crédito)",
+  "genero": "phonk"
+ },
+ {
+  "nombre": "MXRCVRY - AYUDA",
+  "slug": "ayuda",
+  "mp3": "https://ncs.io/api/download/ayuda",
+  "pagina": "https://ncs.io/ayuda",
+  "licencia": "NCS (uso libre y monetizable con crédito)",
+  "genero": "phonk"
+ },
+ {
+  "nombre": "CHASHKAKEFIRA - MONTAGEM FAVELA",
+  "slug": "montagemfavela",
+  "mp3": "https://ncs.io/api/download/montagemfavela",
+  "pagina": "https://ncs.io/montagemfavela",
+  "licencia": "NCS (uso libre y monetizable con crédito)",
+  "genero": "phonk"
+ },
+ {
+  "nombre": "DR MØB, Chris Linton - Fearless Funk",
+  "slug": "fearlessfunk",
+  "mp3": "https://ncs.io/api/download/fearlessfunk",
+  "pagina": "https://ncs.io/fearlessfunk",
+  "licencia": "NCS (uso libre y monetizable con crédito)",
+  "genero": "phonk"
+ },
+ {
+  "nombre": "Yarimov, Luuna, Lieless - Sky Verse",
+  "slug": "skyverse",
+  "mp3": "https://ncs.io/api/download/skyverse",
+  "pagina": "https://ncs.io/skyverse",
+  "licencia": "NCS (uso libre y monetizable con crédito)",
+  "genero": "phonk"
+ },
+ {
+  "nombre": "ANIZYZ - The Redeemer",
+  "slug": "theredeemer",
+  "mp3": "https://ncs.io/api/download/theredeemer",
+  "pagina": "https://ncs.io/theredeemer",
+  "licencia": "NCS (uso libre y monetizable con crédito)",
+  "genero": "phonk"
+ },
+ {
+  "nombre": "Sayfalse, KPHK, Eluvo - Vem Lenta!",
+  "slug": "vemlenta",
+  "mp3": "https://ncs.io/api/download/vemlenta",
+  "pagina": "https://ncs.io/vemlenta",
+  "licencia": "NCS (uso libre y monetizable con crédito)",
+  "genero": "phonk"
+ },
+ {
+  "nombre": "MUPP - X2",
+  "slug": "muppx2",
+  "mp3": "https://ncs.io/api/download/muppx2",
+  "pagina": "https://ncs.io/muppx2",
+  "licencia": "NCS (uso libre y monetizable con crédito)",
+  "genero": "phonk"
+ },
+ {
+  "nombre": "MXZI, SK3TCH01, X972 - Montagem Toma",
+  "slug": "montagemtoma",
+  "mp3": "https://ncs.io/api/download/montagemtoma",
+  "pagina": "https://ncs.io/montagemtoma",
+  "licencia": "NCS (uso libre y monetizable con crédito)",
+  "genero": "phonk"
+ },
+ {
+  "nombre": "LXNGVX - Royalty Funk",
+  "slug": "royaltyfunk",
+  "mp3": "https://ncs.io/api/download/royaltyfunk",
+  "pagina": "https://ncs.io/royaltyfunk",
+  "licencia": "NCS (uso libre y monetizable con crédito)",
+  "genero": "phonk"
+ },
+ {
+  "nombre": "THIRST - fellshortofhell",
+  "slug": "fellshortofhell",
+  "mp3": "https://ncs.io/api/download/fellshortofhell",
+  "pagina": "https://ncs.io/fellshortofhell",
+  "licencia": "NCS (uso libre y monetizable con crédito)",
+  "genero": "phonk"
+ },
+ {
+  "nombre": "hiræth, Willix - Intranet Crush",
+  "slug": "intranetcrush",
+  "mp3": "https://ncs.io/api/download/intranetcrush",
+  "pagina": "https://ncs.io/intranetcrush",
+  "licencia": "NCS (uso libre y monetizable con crédito)",
+  "genero": "phonk"
+ },
+ {
+  "nombre": "NXGHT!, SH3RWIN, Scythermane - DANÇA DO VERÃO",
+  "slug": "ddv",
+  "mp3": "https://ncs.io/api/download/ddv",
+  "pagina": "https://ncs.io/ddv",
+  "licencia": "NCS (uso libre y monetizable con crédito)",
+  "genero": "phonk"
+ },
+ {
+  "nombre": "LXNGVX, Warriyo - Mortals (Funk Remix)",
+  "slug": "mortalsfunk",
+  "mp3": "https://ncs.io/api/download/mortalsfunk",
+  "pagina": "https://ncs.io/mortalsfunk",
+  "licencia": "NCS (uso libre y monetizable con crédito)",
+  "genero": "phonk"
+ },
+ {
+  "nombre": "THIRST - AIWA",
+  "slug": "aiwa",
+  "mp3": "https://ncs.io/api/download/aiwa",
+  "pagina": "https://ncs.io/aiwa",
+  "licencia": "NCS (uso libre y monetizable con crédito)",
+  "genero": "phonk"
+ }
 ]
