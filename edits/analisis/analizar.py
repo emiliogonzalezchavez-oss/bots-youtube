@@ -39,7 +39,7 @@ def bajar(vid, d):
 
 def cortes(path):
     from scenedetect import detect, AdaptiveDetector
-    sc = detect(path, AdaptiveDetector(adaptive_threshold=2.6, min_scene_len=3), show_progress=False)
+    sc = detect(path, AdaptiveDetector(adaptive_threshold=1.4, min_scene_len=3), show_progress=False)   # calibrado con cortes reales: 2.6 solo veía 21%, 1.4 ve 97%
     return [float(s[0].seconds) if hasattr(type(s[0]), "seconds") else s[0].get_seconds() for s in sc[1:]]
 
 
