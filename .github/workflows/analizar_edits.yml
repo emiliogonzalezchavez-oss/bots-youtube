@@ -8,8 +8,7 @@ on:
       max_videos: { description: "máximo de videos a analizar en esta corrida", default: "3000" }
       partes: { description: "jobs en paralelo", default: "20" }
       saltar_busqueda: { description: "true = solo analizar los ya encontrados", default: "false" }
-  schedule:
-    - cron: "17 9 * * *"   # sigue juntando miles cada día con la cuota nueva
+  # (cron diario apagado el 30-nov: el análisis ya terminó; correrlo a mano si hace falta)
 permissions: { contents: write }
 concurrency: { group: analizar-edits, cancel-in-progress: false }
 env:

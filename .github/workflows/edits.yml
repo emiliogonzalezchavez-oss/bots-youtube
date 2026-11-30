@@ -1,8 +1,7 @@
 name: Edit de coche (Blender)
 
 on:
-  schedule:
-    - cron: "0 18 * * *"   # edit diario (12:00 hora México): coche aprobado al azar, render completo; bot-youtube lo sube a Clipazo
+  # (render diario apagado el 30-nov: no se renderizan más edits hasta que el dueño apruebe el primero; correrlo a mano)
   push:
     paths: ["edits/disparar.txt"]   # cambiar este archivo = render completo de un coche al azar
   workflow_dispatch:
