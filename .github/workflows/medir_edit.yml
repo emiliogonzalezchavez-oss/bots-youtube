@@ -1,0 +1,20 @@
+name: Medir edit con el analizador
+on:
+  workflow_dispatch:
+    inputs:
+      carpetas: { description: "carpetas de la rama renders separadas por espacio", required: true }
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+          pip install -q scenedetect opencv-python-headless librosa numpy
+          git fetch -q origin renders
+          for d in ${{ inputs.carpetas }}; do
+            git show origin/renders:$d/edit.mp4 > /tmp/$d.mp4
+            echo "{\"$d\": {\"id\": \"$d\", \"vistas\": 0}}" > /tmp/v.json; echo $d > /tmp/ids.txt
+            VIDEO_LOCAL=/tmp/$d.mp4 python3 edits/analisis/analizar.py /tmp/v.json /tmp/ids.txt /tmp/out > /dev/null
+            python3 -c "import json;d=json.load(open('/tmp/out/$d.json'));print('$d', {k:d.get(k) for k in ('duracion_s','cortes','cortes_por_seg','drop_t','drop_pct','cortes_en_beat','corte_en_drop','flashes','temperatura','brillo','loop_similitud','caras_pct')})"
+          done
