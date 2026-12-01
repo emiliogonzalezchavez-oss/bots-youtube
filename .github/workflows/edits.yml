@@ -157,7 +157,9 @@ jobs:
               d, n = random.choice(LUG["dia"]), random.choice(LUG["noche"])
               bajar(d, "m/dia.hdr"); bajar(n, "m/noche.hdr"); p.update(hdri_dia="m/dia.hdr", hdri_noche="m/noche.hdr", hdri_nombre=f"{d} -> {n}")
           else:
-              n = random.choice(LUG["dia"] + LUG["noche"]); bajar(n, "m/cielo.hdr"); p.update(hdri="m/cielo.hdr", hdri_nombre=n)
+              # touge: atardecer o noche; Tokio: de noche; desierto: golden hour; costa: de día
+              pref = {"touge": LUG["dia"] + LUG["noche"], "tokio": LUG["noche"], "desierto": LUG["dia"], "costa": LUG["dia"]}[p.get("locacion", "touge")]
+              n = random.choice(pref); bajar(n, "m/cielo.hdr"); p.update(hdri="m/cielo.hdr", hdri_nombre=n)
           print("Locación:", p["hdri_nombre"]); json.dump(p, open("plan.json", "w"), indent=1)
           PY
           else
