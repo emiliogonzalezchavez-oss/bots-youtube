@@ -192,7 +192,11 @@
    "caredit",
    "shorts"
   ],
-  "jdm": true
+  "jdm": true,
+  "evitar": [
+   "emblema",
+   "frente"
+  ]
  },
  {
   "uid": "9b13e93711db460b99749ae95aea9764",
