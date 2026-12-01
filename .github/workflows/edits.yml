@@ -202,7 +202,7 @@ jobs:
 
   montar:
     needs: [plan, render]
-    if: always() && needs.plan.result == 'success'
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}   # si se cancela no se monta nada
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
