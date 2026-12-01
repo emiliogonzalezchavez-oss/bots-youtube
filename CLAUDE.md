@@ -55,3 +55,6 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
 (Sketchfab 07ffafa14c0348738edff992999511f9, CC BY): también va en el crédito.
 - Llantas: `cambiar_llantas()` reemplaza las llantas del modelo por la del pack (ajuste radial talón→exterior + ancho);
   `ruedas_reales()` pone pasarruedas, calipers de color, disco de acero y los 4 rines iguales.
+- Edits v2 (dic-2026): revisar SIEMPRE la hoja de cada edit aunque pase verificar_edit.py: así salieron tomas casi negras (AE86 panda:
+  emblema/frente), la placa a pantalla completa (toma "emblema", ya quitada) y piso mojado (HDRI beach_parking, quitado).
+  Renders de uno en uno: si hay otro run en fila, el montaje espera detrás de todos sus pedazos (FIFO). retocar.yml re-renderiza solo tomas malas.

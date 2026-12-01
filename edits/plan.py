@@ -133,7 +133,7 @@ ult = hist[-1] if hist else {}
 evitar = {x for x in A.evitar.split(",") if x}
 
 HOOKS = ["faro_on", "calavera_on", "rueda_lenta"] + (["popup"] if A.popups else [])
-DETALLES = ["faro", "rueda", "emblema", "calavera", "linea"]
+DETALLES = ["faro", "rueda", "calavera", "linea"]   # "emblema" fuera: encuadraba la placa (texto) o la nariz negra
 ABIERTAS = ["frente34", "perfil", "trasera", "frente"]
 ESPECIALES = ["orbita90", "cenital_gira"]
 DET_POST = DETALLES + ["rueda_gira"]
