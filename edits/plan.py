@@ -107,8 +107,8 @@ for d in downs:                              # candidato a drop
         ok_e = inicio_ok and sin_fade and loop_ok
         p = salto * e_desp * (1.0 if ok_e else 0.2)
         if mejor is None or p > mejor["p"]:
-            mejor = dict(p=p, i0=i0, d=d, nb=nb, t0=float(t0), td=float(td), t_end=float(t_end), salto=salto, inicio_ok=inicio_ok,
-                         sin_fade=sin_fade, loop_ok=loop_ok, loop_db=round(db_(e_ini, e_fin), 1))
+            mejor = dict(p=float(p), i0=i0, d=d, nb=nb, t0=float(t0), td=float(td), t_end=float(t_end), salto=float(salto),
+                         inicio_ok=bool(inicio_ok), sin_fade=bool(sin_fade), loop_ok=bool(loop_ok), loop_db=float(round(db_(e_ini, e_fin), 1)))
 
 if mejor is None:
     res = {"valida": False, "motivo": "no hay drop en beat 1 a 3-5 s con 15-18 s de compases completos", "tempo": round(tempo, 1)}
@@ -119,9 +119,9 @@ if mejor is None:
 a, b = int(mejor["t0"] * sr_raw), int(mejor["t_end"] * sr_raw)
 frag = y_raw[:, a:b]
 clip_pct = float((np.abs(frag) >= 0.999).mean() * 100)
-SATURADA = clip_pct > 0.3   # <=0.3% (limitado normal de un master de phonk) no se oye tras -14 LUFS; más = distorsión audible
+SATURADA = bool(clip_pct > 0.3)   # <=0.3% (limitado normal de un master de phonk) no se oye tras -14 LUFS; más = distorsión audible
 valida = BPM_OK and mejor["inicio_ok"] and mejor["sin_fade"] and mejor["loop_ok"] and not SATURADA and mejor["salto"] >= 1.3
-info = {"valida": valida, "puntaje": round(mejor["p"], 4), "tempo": round(tempo, 1), "bpm_ok": BPM_OK,
+info = {"valida": bool(valida), "puntaje": round(mejor["p"], 4), "tempo": round(tempo, 1), "bpm_ok": BPM_OK,
         "inicio": round(mejor["t0"], 3), "drop_s": round(mejor["td"] - mejor["t0"], 2), "duracion": round(mejor["t_end"] - mejor["t0"], 3),
         "salto_graves": round(mejor["salto"], 2), "inicio_con_energia": mejor["inicio_ok"], "sin_fade": mejor["sin_fade"],
         "loop_parejo": mejor["loop_ok"], "loop_db": mejor["loop_db"], "saturada": SATURADA, "clip_pct": round(clip_pct, 4)}

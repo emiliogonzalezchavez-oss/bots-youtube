@@ -9,12 +9,26 @@ jobs:
       - uses: actions/setup-python@v6
         with: { python-version: "3.11" }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && pip install -q librosa numpy scipy
+      - uses: actions/cache@v4
+        with: { path: musica_cache, key: "ncs-${{ github.run_id }}", restore-keys: "ncs-" }
       - run: |
           python3 - <<'PY'
-          import json, subprocess, sys, os
+          import json, subprocess, sys, os, time
+          def bajar_ncs(m, i):
+              """caché privada de Actions primero; si no, NCS con una cookie de invitado NUEVA (solo deja ~3 por cookie)"""
+              os.makedirs("musica_cache", exist_ok=True)
+              f = f"musica_cache/{m.get('slug') or i}.mp3"
+              if os.path.exists(f) and os.path.getsize(f) > 500000:
+                  return f
+              for intento in range(3):
+                  cj = f"/tmp/ncs_cj_{i}_{intento}"
+                  if subprocess.run(["curl", "-sfL", "-A", "Mozilla/5.0", "-c", cj, "-b", cj, m["mp3"], "-o", f]).returncode == 0 and os.path.getsize(f) > 500000:
+                      return f
+                  time.sleep(5 * (intento + 1))
+              return None
           for i, m in enumerate(json.load(open("edits/musica.json"))):
-              f = f"c{i}.mp3"
-              if subprocess.run(["curl", "-sfL", "-A", "Mozilla/5.0", "-c", "/tmp/ncs_cj", "-b", "/tmp/ncs_cj", m["mp3"], "-o", f]).returncode: print("no bajó", m["nombre"]); continue
+              f = bajar_ncs(m, i)
+              if not f: print("no bajó", m["nombre"]); continue
               r = subprocess.run([sys.executable, "edits/plan.py", "--puntaje", f, "--seg", "16"], capture_output=True, text=True)
               d = json.loads(r.stdout.strip().splitlines()[-1]) if r.returncode == 0 else {"error": r.stderr[-200:]}
               print(("OK " if d.get("valida") else "-- "), m["nombre"][:40], {k: d.get(k) for k in ("tempo", "drop_s", "salto_graves", "sin_fade", "loop_parejo", "loop_db", "clip_pct", "inicio_con_energia", "error")})

@@ -80,25 +80,42 @@ jobs:
           cat $GITHUB_ENV | tail -8
           M=$(grep '^MODELO=' $GITHUB_ENV | tail -1 | cut -d= -f2)
           echo "modelo=$M" >> $GITHUB_OUTPUT; echo "preview=$P" >> $GITHUB_OUTPUT; echo "subir=false" >> $GITHUB_OUTPUT
+      - uses: actions/cache@v4   # canciones ya bajadas (privado del repo; NCS limita descargas)
+        with: { path: musica_cache, key: "ncs-${{ github.run_id }}", restore-keys: "ncs-" }
       - id: p
         run: |
           SEG="${{ inputs.segundos || '16' }}"
           URL="${{ inputs.musica }}"
           if [ -n "$URL" ]; then
-            curl -sfL -A "Mozilla/5.0" -c /tmp/ncs_cj -b /tmp/ncs_cj "$URL" -o musica.mp3
+            SLUG=$(basename "$URL"); mkdir -p musica_cache
+            if [ -s "musica_cache/$SLUG.mp3" ]; then cp "musica_cache/$SLUG.mp3" musica.mp3; else
+              for n in 1 2 3; do rm -f /tmp/cj; curl -sfL -A "Mozilla/5.0" -c /tmp/cj -b /tmp/cj "$URL" -o musica.mp3 && [ $(stat -c%s musica.mp3) -gt 500000 ] && break; sleep $((n*5)); done
+              cp musica.mp3 "musica_cache/$SLUG.mp3"; fi
             python3 -c "import json,sys;u=sys.argv[1];m=[x for x in json.load(open('edits/musica.json')) if x['mp3']==u];json.dump(m[0] if m else {'nombre':'manual','mp3':u},open('musica_info.json','w'),ensure_ascii=False)" "$URL"
             python edits/plan.py --puntaje musica.mp3 --seg "$SEG" | tee /dev/stderr | python3 -c "import json,sys;d=json.loads(sys.stdin.read().splitlines()[-1]);sys.exit(0 if d.get('valida') else 'la canción elegida no cumple las reglas: '+str(d))"
           else   # phonk de NCS (libre y monetizable con crédito): 130-160 BPM, drop a 3-5 s, sin intro lenta, no saturada, no usada en los últimos 10
             python - "$SEG" <<'PY'
-          import json, subprocess, sys, os
+          import json, subprocess, sys, os, time, shutil
+          def bajar_ncs(m, i):
+              """caché privada de Actions primero; si no, NCS con una cookie de invitado NUEVA (solo deja ~3 por cookie)"""
+              os.makedirs("musica_cache", exist_ok=True)
+              f = f"musica_cache/{m.get('slug') or i}.mp3"
+              if os.path.exists(f) and os.path.getsize(f) > 500000:
+                  return f
+              for intento in range(3):
+                  cj = f"/tmp/ncs_cj_{i}_{intento}"
+                  if subprocess.run(["curl", "-sfL", "-A", "Mozilla/5.0", "-c", cj, "-b", cj, m["mp3"], "-o", f]).returncode == 0 and os.path.getsize(f) > 500000:
+                      return f
+                  time.sleep(5 * (intento + 1))
+              return None
           H = json.load(open("edits/historial.json")) if os.path.exists("edits/historial.json") else []
           usadas = {h.get("cancion") for h in H[-10:]}
           mejor = None
           for i, m in enumerate(json.load(open("edits/musica.json"))):
               if m["nombre"] in usadas:
                   print("usada hace poco:", m["nombre"]); continue
-              f = f"c{i}.mp3"
-              if subprocess.run(["curl", "-sfL", "-A", "Mozilla/5.0", "-c", "/tmp/ncs_cj", "-b", "/tmp/ncs_cj", m["mp3"], "-o", f]).returncode or os.path.getsize(f) < 500000:
+              f = bajar_ncs(m, i)
+              if not f:
                   print("no bajó", m["nombre"]); continue
               r = subprocess.run([sys.executable, "edits/plan.py", "--puntaje", f, "--seg", sys.argv[1]], capture_output=True, text=True)
               if r.returncode:
@@ -110,7 +127,7 @@ jobs:
               if p.get("valida") and (mejor is None or fama > mejor[0]):
                   mejor = (fama, f, m)
           assert mejor, "ninguna canción cumple las reglas (130-160 BPM, drop 3-5 s, inicio con energía, sin saturar)"
-          os.replace(mejor[1], "musica.mp3"); json.dump(mejor[2], open("musica_info.json", "w"), ensure_ascii=False)
+          shutil.copy(mejor[1], "musica.mp3"); json.dump(mejor[2], open("musica_info.json", "w"), ensure_ascii=False)
           print("ELEGIDA:", mejor[2]["nombre"])
           PY
           fi
