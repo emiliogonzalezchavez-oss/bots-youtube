@@ -120,7 +120,7 @@ a, b = int(mejor["t0"] * sr_raw), int(mejor["t_end"] * sr_raw)
 frag = y_raw[:, a:b]
 clip_pct = float((np.abs(frag) >= 0.999).mean() * 100)
 SATURADA = bool(clip_pct > 0.3)   # <=0.3% (limitado normal de un master de phonk) no se oye tras -14 LUFS; más = distorsión audible
-valida = BPM_OK and mejor["inicio_ok"] and mejor["sin_fade"] and mejor["loop_ok"] and not SATURADA and mejor["salto"] >= 1.3
+valida = BPM_OK and mejor["inicio_ok"] and mejor["sin_fade"] and mejor["loop_ok"] and not SATURADA and mejor["salto"] >= 2.0   # drop fuerte (el dueño: SIEMPRE con drop fuerte)
 info = {"valida": bool(valida), "puntaje": round(mejor["p"], 4), "tempo": round(tempo, 1), "bpm_ok": BPM_OK,
         "inicio": round(mejor["t0"], 3), "drop_s": round(mejor["td"] - mejor["t0"], 2), "duracion": round(mejor["t_end"] - mejor["t0"], 3),
         "salto_graves": round(mejor["salto"], 2), "inicio_con_energia": mejor["inicio_ok"], "sin_fade": mejor["sin_fade"],
