@@ -36,8 +36,8 @@ for i, s in enumerate(plan["shots"]):
     W, H = (round(1080 * plan.get("superres", 1) / 2) * 2, round(1920 * plan.get("superres", 1) / 2) * 2)
     if "punch" in s.get("fx", []):   # golpe de zoom: entra al 112% y regresa al 100% en 6 frames
         vf.append(f"zoompan=z='if(lte(on,6),1.12-0.02*on,1)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={fps}")
-    if "flash" in s.get("fx", []):   # flash blanco de 3 frames que se desvanece (nunca de 1 frame)
-        vf.append(f"fade=t=in:st=0:d={3 / fps:.4f}:color=white")
+    if "flash" in s.get("fx", []):   # flash blanco de 4 frames que se desvanece (se lee como flash, no como glitch)
+        vf.append(f"fade=t=in:st=0:d={4 / fps:.4f}:color=white")
     vf.append("format=yuv420p")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"p{i}.txt",
                     "-vf", ",".join(vf), "-r", str(fps), "-c:v", "libx264", "-preset", "medium", "-crf", "12", f"s{i:02d}.mp4"], check=True)

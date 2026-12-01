@@ -34,7 +34,7 @@ flash_ok = set()
 f0 = 0
 for s in plan["shots"]:
     if "flash" in s.get("fx", []):
-        flash_ok |= set(range(f0, f0 + 4))
+        flash_ok |= set(range(f0, f0 + 5))
     f0 += s["frames"]
 blancos = [i for i in range(n) if g[i].mean() > 235 and g[i].std() < 15 and i not in flash_ok]
 negros = [i for i in range(n) if g[i].mean() < 6]
@@ -43,6 +43,28 @@ quieto = float((dif < 0.6).mean() * 100)
 mx_, mn_ = rgb.max(axis=3), rgb.min(axis=3)
 sat = float(((mx_ - mn_) / np.maximum(mx_, 1))[mx_ > 30].mean())
 loop = float(np.abs(g[-1] - g[0]).mean())
+# audio: drop alineado con el reveal, loop con la misma energía, sin fade
+raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", mp4, "-ac", "1", "-ar", "22050", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+au = np.frombuffer(raw, np.float32); SR = 22050; HOP = 110      # 5 ms
+env_ = lambda x: np.sqrt((x[: len(x) // HOP * HOP].reshape(-1, HOP) ** 2).mean(1) + 1e-12)
+Yf = np.fft.rfft(au); Yf[np.fft.rfftfreq(len(au), 1 / SR) > 150] = 0
+eb = env_(np.fft.irfft(Yf, len(au))); ea = env_(au)
+dbm = lambda a, b: 20 * np.log10(ea[int(a / 0.005):max(int(a / 0.005) + 1, int(b / 0.005))].mean() + 1e-9)
+f_rev = None; f0_ = 0
+for s_ in plan["shots"]:
+    if s_["name"] == "reveal34":
+        f_rev = f0_ / fps; break
+    f0_ += s_["frames"]
+drop_err = None
+if f_rev is not None:   # el golpe de graves más fuerte cerca del reveal (ventanas de 0.3 s antes/después)
+    w = 60; m_ = np.convolve(eb, np.ones(w) / w, "same")
+    cand = [(m_[i + w // 2] / (m_[i - w // 2] + 1e-9), i * 0.005) for i in range(w, len(m_) - w)
+            if abs(i * 0.005 - f_rev) <= 1.2]
+    drop_t = max(cand)[1] if cand else f_rev
+    drop_err = round(drop_t - f_rev, 3)
+dur_a = len(ea) * 0.005
+loop_db = round(float(dbm(0, 1.0) - dbm(dur_a - 1.0, dur_a)), 1)
+fade_db = round(float(dbm(dur_a - 1.5, dur_a) - dbm(f_rev or 3.5, (f_rev or 3.5) + 2.0)), 1)
 F = plan.get("formula", {})
 checks = {
     "duracion 15-20 s": (15.0 <= dur <= 20.0, round(dur, 3)),
@@ -58,6 +80,9 @@ checks = {
     "cortes en beat (+-1 frame)": (F.get("error_corte_frames", 0) <= 1.0, F.get("error_corte_frames")),
     "gancho 0.5-1 s": (0.5 <= F.get("gancho_s", 0.7) <= 1.0, F.get("gancho_s")),
     "flash solo en el drop (<=1)": (F.get("flashes", 0) <= 1, F.get("flashes")),
+    "drop de la música = corte del reveal (+-0.12 s)": (drop_err is None or abs(drop_err) <= 0.12, drop_err),
+    "loop de audio parejo (inicio vs final, +-3 dB)": (abs(loop_db) <= 3.0, loop_db),
+    "sin fade: final >= drop -4 dB": (fade_db >= -4.0, fade_db),
 }
 if os.path.exists("exposicion.json"):
     ex = json.load(open("exposicion.json"))

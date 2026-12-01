@@ -311,6 +311,13 @@ def _es_cola_emisor(m):
     return bool(p) and any(k in nm for k in K_COLA) and not any(k in nm for k in K_COVER + K_NUNCA + K_APAGADA) and not _transp(p)
 
 LUCES = []   # (socket de emisión, fuerza normal): se animan al encender/apagar
+for _m in bpy.data.materials:
+    if _m.use_nodes and any(k in _m.name.lower() for k in ("plate", "placa", "licen", "kennz", "matricul", "nummer")):
+        _p = next((n for n in _m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if _p:
+            for _l in list(_p.inputs["Base Color"].links): _m.node_tree.links.remove(_l)
+            _p.inputs["Base Color"].default_value = (0.78, 0.78, 0.74, 1); _p.inputs["Roughness"].default_value = 0.45
+            print("PLACA sin texto:", _m.name)
 HAY_EMISOR_COLA = any(_es_cola_emisor(m) for m in bpy.data.materials)
 
 def luz_mat(m, p, nm):
@@ -354,6 +361,20 @@ def luz_mat(m, p, nm):
         p.inputs["IOR"].default_value = 1.5
     if es.default_value > 0:
         LUCES.append((es, es.default_value))
+    if es.default_value == 0 and any(k in nm for k in ("tail", "calavera", "rear_light", "rearlight", "stop")) and p.inputs["Base Color"].is_linked:
+        # la mica roja viene pintada en la textura (AE86): emite solo donde la textura es roja -> calavera encendida completa
+        nt_ = m.node_tree; src = p.inputs["Base Color"].links[0].from_socket
+        sep = nt_.nodes.new("ShaderNodeSeparateColor"); nt_.links.new(src, sep.inputs[0])
+        gb = nt_.nodes.new("ShaderNodeMath"); gb.operation = "MAXIMUM"
+        nt_.links.new(sep.outputs[1], gb.inputs[0]); nt_.links.new(sep.outputs[2], gb.inputs[1])
+        rojo = nt_.nodes.new("ShaderNodeMath"); rojo.operation = "SUBTRACT"
+        nt_.links.new(sep.outputs[0], rojo.inputs[0]); nt_.links.new(gb.outputs[0], rojo.inputs[1])
+        mr = nt_.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.12; mr.inputs["From Max"].default_value = 0.35
+        mr.inputs["To Max"].default_value = 3.5; nt_.links.new(rojo.outputs[0], mr.inputs["Value"])
+        for l in list(ec.links): nt_.links.remove(l)
+        ec.default_value = (1.0, 0.02, 0.01, 1); nt_.links.new(mr.outputs["Result"], es)
+        LUCES.append((mr.inputs["To Max"], 3.5))
+        print(f"LUZFIX {m.name}: calavera por textura (solo rojo)")
     print(f"LUZFIX {m.name}: emis={es.default_value} cover={cover} drl={drl}")
 
 # Pintura con laca (clearcoat) y luces del coche encendidas
@@ -940,23 +961,26 @@ def tarjeta(name, loc, sx, sy, energy, target, color, tiras=1):
     return pl
 
 
-# Iluminación de estudio de autos: cenital grande + tiras laterales + contraluz + relleno frontal
-PLAN.setdefault("tiras_Cenital", 3)
-PLAN.setdefault("tarjeta_Cenital", 0.4)   # reflejo del techo de luz más tenue: sin parches blancos en cofre/salpicadera
-softbox("Cenital", (0.3, 0, H + 3.2), 2.2, L * 1.25, 1100, (0.3, 0, 0))
-# luz tenue dentro de la cabina: por las ventanas se distingue el volante y los asientos
-_li = bpy.data.lights.new("Cabina", "POINT"); _li.energy = 2 * PLAN.get("luz", 0.6 if PLAN.get("hdri_estudio") else 1.0); _li.shadow_soft_size = 0.6
-_lo = link(bpy.data.objects.new("Cabina", _li)); _lo.location = ((mn.x + mx.x) / 2 - L * 0.08, 0, H * 0.7)
-_lo.visible_glossy = False; _lo.visible_camera = False
-softbox("TiraIzq", (L * 0.55, W * 2.2, 1.6), 0.5, 3.2, 420, (0, 0, 0.7))
-softbox("TiraDer", (-L * 0.55, -W * 2.2, 1.6), 0.5, 3.2, 420, (0, 0, 0.7))
-softbox("Contra", (-L * 1.6, 0, 3.0), 3.0, 1.2, 380, (0, 0, 0.6))
-softbox("Frente", (L * 1.7, -W * 0.8, 2.6), 1.6, 0.9, 160, (0, 0, 0.6))   # alto: su reflejo no se cuela bajo el coche
-# rim light: dos tiras detrás a los lados que dibujan la silueta contra el fondo negro (separa coche y fondo)
-softbox("RimIzq", (-L * 0.75, W * 1.9, 1.5), 0.35, 2.4, 300, (0.2, 0, 0.75))
-softbox("RimDer", (-L * 0.75, -W * 1.9, 1.5), 0.35, 2.4, 300, (0.2, 0, 0.75))
-if SHOT["name"] in ("frente", "reveal34", "emblema", "faro", "faro_on", "popup"):   # el frente nunca casi negro
-    softbox("RellenoFrente", (L * 1.4, -W * 0.3, 0.9), 1.4, 0.6, 140, (L * 0.4, 0, 0.5))
+if ESC == "estudio":   # en locación solo alumbra el HDRI (luz y reflejos del lugar)
+    # Iluminación de estudio de autos: cenital grande + tiras laterales + contraluz + relleno frontal
+    PLAN.setdefault("tiras_Cenital", 3)
+    PLAN.setdefault("tarjeta_Cenital", 0.4)   # reflejo del techo de luz más tenue: sin parches blancos en cofre/salpicadera
+    softbox("Cenital", (0.3, 0, H + 3.2), 2.2, L * 1.25, 1100, (0.3, 0, 0))
+    # luz tenue dentro de la cabina: por las ventanas se distingue el volante y los asientos
+    _li = bpy.data.lights.new("Cabina", "POINT"); _li.energy = 2 * PLAN.get("luz", 0.6 if PLAN.get("hdri_estudio") else 1.0); _li.shadow_soft_size = 0.6
+    _lo = link(bpy.data.objects.new("Cabina", _li)); _lo.location = ((mn.x + mx.x) / 2 - L * 0.08, 0, H * 0.7)
+    _lo.visible_glossy = False; _lo.visible_camera = False
+    softbox("TiraIzq", (L * 0.55, W * 2.2, 1.6), 0.5, 3.2, 420, (0, 0, 0.7))
+    softbox("TiraDer", (-L * 0.55, -W * 2.2, 1.6), 0.5, 3.2, 420, (0, 0, 0.7))
+    softbox("Contra", (-L * 1.6, 0, 3.0), 3.0, 1.2, 380, (0, 0, 0.6))
+    softbox("Frente", (L * 1.7, -W * 0.8, 2.6), 1.6, 0.9, 160, (0, 0, 0.6))   # alto: su reflejo no se cuela bajo el coche
+    # rim light: dos tiras detrás a los lados que dibujan la silueta contra el fondo negro (separa coche y fondo)
+    softbox("RimIzq", (-L * 0.75, W * 1.9, 1.5), 0.35, 2.4, 300, (0.2, 0, 0.75))
+    softbox("RimDer", (-L * 0.75, -W * 1.9, 1.5), 0.35, 2.4, 300, (0.2, 0, 0.75))
+    if SHOT["name"] in ("frente", "reveal34", "emblema", "faro", "faro_on", "popup"):   # el frente nunca casi negro
+        softbox("RellenoFrente", (L * 1.4, -W * 0.3, 0.9), 1.4, 0.6, 140, (L * 0.4, 0, 0.5))
+    if SHOT["name"] == "cenital_gira":   # reflejo de softbox en cofre y techo vistos desde arriba (si no, se ve de juguete)
+        softbox("CenitalRefl", (L * 0.35, -W * 0.9, H + 4.2), 1.8, L * 0.9, 500, (0, 0, 0.3))
 
 # ------------------------------------------------------------------ ruedas que giran (tomas "manejando")
 def txt(o):
@@ -1292,6 +1316,8 @@ def toma(c0, c1, m0, m1, lens=(85, 85), f=2.8, ease=True):
     while k > 1.0 and dentro(lerp(c0, c1, k)):   # nunca meter la cámara dentro del coche (sale negro)
         k -= 0.05
     c1 = lerp(c0, c1, k)
+    if SHOT.get("lado") == "der":   # la misma toma desde el otro costado del coche (otro ángulo)
+        c0, c1, m0, m1 = [(v[0], -v[1], v[2]) for v in (c0, c1, m0, m1)]
     if SHOT.get("invertir"):     # misma toma en sentido contrario (variar dirección / loop que regresa al frame 0)
         c0, c1, m0, m1, lens = c1, c0, m1, m0, (lens[1], lens[0])
     if ESC == "exterior" and t in ABIERTAS_EXT:   # la cámara a la altura de la foto del HDRI (si no, el coche "flota")
@@ -1393,7 +1419,7 @@ elif t == "emblema":      # emblema/nariz del coche, deslizamiento corto
 elif t == "linea":        # línea de la carrocería: barrido cercano a lo largo del costado
     toma((F - 0.2, -Y - 1.9, Z * 0.6), (B + 1.6, -Y - 1.7, Z * 0.64), (F - 1.6, -Y, Z * 0.5), (B + 0.9, -Y, Z * 0.52), (50, 50), 5.6)
 elif t == "reveal34":     # EL DROP: coche completo 3/4 frontal bajo, push-in con arco (la mejor toma)
-    toma((F + 3.1, -Y - 2.5, 0.42), (F + 2.2, -Y - 1.6, 0.48), (0.5, 0, 0.6), (0.6, 0, 0.6), (30, 33), 4)
+    toma((F + 2.3, -Y - 1.85, 0.42), (F + 1.6, -Y - 1.15, 0.47), (0.7, 0, 0.58), (0.8, 0, 0.58), (30, 34), 4)
 elif t == "orbita90":     # órbita de 90° de 3/4 frontal a 3/4 trasero
     orbita(L * 1.15, 0.65, -40, -130, (0, 0, 0.6), 30, 4)
 elif t == "cenital_gira": # cenital girando 60°
@@ -1435,7 +1461,7 @@ sc.cycles.max_bounces = 8; sc.cycles.glossy_bounces = 4; sc.cycles.transmission_
 sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
 sc.cycles.blur_glossy = 0.5
 r.use_persistent_data = True
-r.use_motion_blur = True; r.motion_blur_shutter = 0.3   # solo se nota en la cámara: las ruedas no llevan blur
+r.use_motion_blur = not SHOT.get("rueda_rps"); r.motion_blur_shutter = 0.2   # con ruedas girando: sin blur (ghosting de rayos)
 r.resolution_x, r.resolution_y, r.resolution_percentage = *PLAN.get("res", (1080, 1920)), int(100 * PLAN.get("superres", 1))
 if A.tira:   # franja horizontal k de n (Blender mide el borde desde abajo)
     k_, n_ = (int(x) for x in A.tira.split("/"))

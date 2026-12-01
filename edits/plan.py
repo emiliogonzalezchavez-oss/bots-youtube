@@ -37,7 +37,13 @@ rnd = random.Random(A.semilla)
 COLOR = A.color if A.color in ("neutro", "calido") else rnd.choice(["neutro", "calido"])   # nunca mono/teal
 
 # ------------------------------------------------------------------ análisis de la canción
-y, sr = librosa.load(A.mp3, sr=22050, mono=True)
+import shutil, subprocess, tempfile
+_wav = None
+if shutil.which("ffmpeg"):   # mismo decodificador que montar.sh: el beat cae donde el montaje lo pone (sin desfase de mp3)
+    _wav = tempfile.mktemp(suffix=".wav")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", A.mp3, "-ac", "2", _wav], check=True)
+SRC = _wav or A.mp3
+y, sr = librosa.load(SRC, sr=22050, mono=True)
 dur_total = len(y) / sr
 tempo, beats = librosa.beat.beat_track(y=y, sr=sr, units="time", tightness=120)
 tempo = float(np.atleast_1d(tempo)[0]); beats = np.array(beats, dtype=float)
@@ -64,7 +70,7 @@ fase = int(np.argmax([fuerza[p::4].mean() if len(fuerza[p::4]) else 0 for p in r
 downs = [i for i in range(len(beats)) if i % 4 == fase]
 
 # saturación de la canción original (muestras pegadas al máximo)
-y_raw, sr_raw = librosa.load(A.mp3, sr=None, mono=False)
+y_raw, sr_raw = librosa.load(SRC, sr=None, mono=False)
 y_raw = np.atleast_2d(y_raw)
 
 mejor = None
@@ -84,12 +90,25 @@ for d in downs:                              # candidato a drop
         t_end = beats[i0 + 4 * nb]
         antes = media(graves, t_g, td - 4 * bl, td) + 1e-6
         salto = media(graves, t_g, td, td + 4 * bl) / antes
+        # el golpe real: ningún beat a ±3 debe tener un salto (2 beats antes/después) más fuerte que este
+        sj = lambda b: media(graves, t_g, b, b + 2 * bl) / (media(graves, t_g, b - 2 * bl, b) + 1e-6)
+        vecinos = [sj(beats[k]) for k in range(max(0, d - 3), min(len(beats), d + 4)) if k != d]
+        if vecinos and sj(td) < max(vecinos):
+            continue
         e_desp = media(rms, t_rms, td, t_end)
         e_ini = media(rms, t_rms, t0, t0 + 1.0)
+        e_fin = media(rms, t_rms, t_end - 1.0, t_end)
+        e_drop = media(rms, t_rms, td, td + 4 * bl)
+        compases = [media(rms, t_rms, beats[k], beats[min(k + 4, len(beats) - 1)]) for k in range(d, i0 + 4 * nb, 4)]
+        db_ = lambda a, b: 20 * np.log10((a + 1e-9) / (b + 1e-9))
         inicio_ok = e_ini >= 0.45 * e_desp          # nada de intro lenta: el fragmento empieza con energía
-        p = salto * e_desp * (1.0 if inicio_ok else 0.3)
+        sin_fade = e_fin >= 0.7 * e_drop and min(compases) >= 0.5 * e_drop     # no se apaga ni cae a un bajón
+        loop_ok = abs(db_(e_ini, e_fin)) <= 3.0     # al repetirse no se siente que la energía se cae
+        ok_e = inicio_ok and sin_fade and loop_ok
+        p = salto * e_desp * (1.0 if ok_e else 0.2)
         if mejor is None or p > mejor["p"]:
-            mejor = dict(p=p, i0=i0, d=d, nb=nb, t0=float(t0), td=float(td), t_end=float(t_end), salto=salto, inicio_ok=inicio_ok)
+            mejor = dict(p=p, i0=i0, d=d, nb=nb, t0=float(t0), td=float(td), t_end=float(t_end), salto=salto, inicio_ok=inicio_ok,
+                         sin_fade=sin_fade, loop_ok=loop_ok, loop_db=round(db_(e_ini, e_fin), 1))
 
 if mejor is None:
     res = {"valida": False, "motivo": "no hay drop en beat 1 a 3-5 s con 15-18 s de compases completos", "tempo": round(tempo, 1)}
@@ -101,10 +120,11 @@ a, b = int(mejor["t0"] * sr_raw), int(mejor["t_end"] * sr_raw)
 frag = y_raw[:, a:b]
 clip_pct = float((np.abs(frag) >= 0.999).mean() * 100)
 SATURADA = clip_pct > 0.3   # <=0.3% (limitado normal de un master de phonk) no se oye tras -14 LUFS; más = distorsión audible
-valida = BPM_OK and mejor["inicio_ok"] and not SATURADA and mejor["salto"] >= 1.3
+valida = BPM_OK and mejor["inicio_ok"] and mejor["sin_fade"] and mejor["loop_ok"] and not SATURADA and mejor["salto"] >= 1.3
 info = {"valida": valida, "puntaje": round(mejor["p"], 4), "tempo": round(tempo, 1), "bpm_ok": BPM_OK,
         "inicio": round(mejor["t0"], 3), "drop_s": round(mejor["td"] - mejor["t0"], 2), "duracion": round(mejor["t_end"] - mejor["t0"], 3),
-        "salto_graves": round(mejor["salto"], 2), "inicio_con_energia": mejor["inicio_ok"], "saturada": SATURADA, "clip_pct": round(clip_pct, 4)}
+        "salto_graves": round(mejor["salto"], 2), "inicio_con_energia": mejor["inicio_ok"], "sin_fade": mejor["sin_fade"],
+        "loop_parejo": mejor["loop_ok"], "loop_db": mejor["loop_db"], "saturada": SATURADA, "clip_pct": round(clip_pct, 4)}
 if A.puntaje:
     print(json.dumps(info)); sys.exit()
 
@@ -135,7 +155,7 @@ evitar = {x for x in A.evitar.split(",") if x}
 HOOKS = ["faro_on", "calavera_on", "rueda_lenta"] + (["popup"] if A.popups else [])
 DETALLES = ["faro", "rueda", "calavera", "linea"]   # "emblema" fuera: encuadraba la placa (texto) o la nariz negra
 ABIERTAS = ["frente34", "perfil", "trasera", "frente"]
-ESPECIALES = ["orbita90", "cenital_gira"]
+ESPECIALES = ["orbita90", "cenital_gira"] if A.esc == "estudio" else ["orbita90"]   # cenital con HDRI: piso estirado, coche flotando
 DET_POST = DETALLES + ["rueda_gira"]
 DESLIZA = {"faro", "calavera", "rueda", "emblema", "linea", "perfil", "trasera", "rueda_gira", "faro_on", "calavera_on", "rueda_lenta"}
 EXPO = {"faro": 0.35, "faro_on": 0.35, "calavera": 0.35, "calavera_on": 0.35, "emblema": 0.3, "frente": 0.4, "popup": 0.3,
@@ -144,7 +164,7 @@ EXPO = {"faro": 0.35, "faro_on": 0.35, "calavera": 0.35, "calavera_on": 0.35, "e
 
 def armar():
     hooks = [h for h in HOOKS if h not in evitar and h != ult.get("gancho")] or HOOKS
-    hook = rnd.choice(hooks)
+    hook = "popup" if A.popups else rnd.choice(hooks)   # los pop-ups subiendo y encendiéndose son el mejor gancho
     base_hook = {"faro_on": "faro", "calavera_on": "calavera", "rueda_lenta": "rueda", "popup": "faro"}[hook]
     dets = [x for x in DETALLES if x not in evitar and x != base_hook]
     rnd.shuffle(dets)
@@ -160,9 +180,9 @@ def armar():
         if abierta and esp and resto >= 5 and rnd.random() < 0.5:
             nm, n = esp.pop(), 3
         elif abierta:
-            nm, n = abiertas[ia % len(abiertas)], rnd.choice([2, 2, 1] if uno_ok else [2]); ia += 1
+            nm, n = abiertas[ia % len(abiertas)], rnd.choice([2, 2, 2, 1] if uno_ok else [2]); ia += 1   # cada ~2 beats
         else:
-            nm, n = dpost[idt % len(dpost)], rnd.choice([2, 1, 1] if uno_ok else [2]); idt += 1
+            nm, n = dpost[idt % len(dpost)], rnd.choice([2, 2, 1] if uno_ok else [2]); idt += 1
         n = min(n, resto)
         if resto - n == 1 and not uno_ok:
             n = resto
@@ -180,10 +200,17 @@ def armar():
 for _ in range(200):
     hook, seq = armar()
     nombres = [s for s, _ in seq]
+    from collections import Counter
+    base = {"faro_on": "faro", "popup": "faro", "calavera_on": "calavera", "rueda_lenta": "rueda", "rueda_gira": "rueda"}
+    cuenta = Counter(base.get(n, n) for n in nombres[:-1])     # el último es el loop (repite el gancho a propósito)
+    if any(v > 3 for k, v in cuenta.items() if k in ("faro", "calavera", "rueda", "linea")):   # máx 3 y cada vez otro ángulo
+        continue
     ab = set(ABIERTAS) | set(ESPECIALES) | {"reveal34"}
     malos = any(nombres[k] == nombres[k + 1] or (nombres[k] in ab and nombres[k + 1] in ab) for k in range(len(nombres) - 1))
     if not malos and nombres != ult.get("tomas"):
         break
+else:
+    sys.exit("no salió una secuencia sin repetir detalles (máx 3 por tipo)")
 
 # beats -> frames (cada corte en el frame más cercano a su beat: error <= medio frame)
 shots, k = [], 0
@@ -195,7 +222,13 @@ for j, (nm, n) in enumerate(seq):
     final = j == len(seq) - 1
     pre_drop = j <= len(build)
     s = {"name": nm, "frames": fb - fa, "fx": [], "exposure": EXPO.get(nm, 0.1) if A.esc == "estudio" else 0.0,
-         "mov": 1.0 if j == 0 or final else (1.25 if pre_drop else 1.6), "sacudida": 0.004 if pre_drop else 0.012}
+         "mov": 1.0 if j == 0 or final else (1.5 if pre_drop else 1.8), "sacudida": 0.004 if pre_drop else 0.012}
+    vistos = sum(1 for x in shots if {"faro_on": "faro", "popup": "faro"}.get(x["name"], x["name"]) == {"faro_on": "faro", "popup": "faro"}.get(nm, nm))
+    if not final and nm not in ("reveal34", "orbita90", "cenital_gira"):
+        if vistos % 2 == 1:
+            s["lado"] = "der"                            # 2a vez: desde el otro costado (otro ángulo)
+        elif vistos == 2:
+            s["invertir"] = not s.get("invertir", False)   # 3a vez: mismo lado que la 1a pero recorrido al revés
     if nm in DESLIZA and j not in (0,) and not final:
         direccion = not direccion
         s["invertir"] = direccion                      # alterna izquierda/derecha entre tomas seguidas
