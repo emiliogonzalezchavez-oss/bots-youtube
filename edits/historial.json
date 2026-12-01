@@ -1,1 +1,32 @@
-[]
+[
+ {
+  "fecha": "2026-12-01 06:07",
+  "modelo": "a5737bf3cc9b4179a6e5ebe173ff70d9",
+  "livery": "panda",
+  "color": "blanco",
+  "cancion": "Sayfalse, KPHK, Eluvo - Vem Lenta!",
+  "gancho": "rueda_lenta",
+  "tomas": [
+   "rueda_lenta",
+   "linea",
+   "faro",
+   "emblema",
+   "reveal34",
+   "emblema",
+   "frente34",
+   "calavera",
+   "orbita90",
+   "rueda_gira",
+   "cenital_gira",
+   "faro",
+   "frente",
+   "linea",
+   "trasera",
+   "rueda",
+   "rueda_lenta"
+  ],
+  "escenario": "estudio",
+  "formato": "normal",
+  "lugar": null
+ }
+]
