@@ -226,18 +226,6 @@ jobs:
             (cd arte && mkdir -p tomas && mv toma_*.mp4 tomas/ && bash ../edits/montar.sh plan.json tomas ../out/edit.mp4) 2>&1 | tee out/montaje.log
             cp arte/exposicion.json out/ 2>/dev/null || true
             grep -q "VERIFICACION OK" out/montaje.log || touch out/FALLO_VERIFICACION
-            if [ ! -e out/FALLO_VERIFICACION ]; then   # historial para no repetir canción/coche/color/secuencia
-              python3 - <<'PY'
-          import json, os, datetime
-          p = json.load(open("out/plan.json")); h = json.load(open("edits/historial.json")) if os.path.exists("edits/historial.json") else []
-          h.append({"fecha": datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M"), "modelo": p.get("modelo_uid"), "livery": p.get("livery"),
-                    "color": p.get("color_familia"), "cancion": (p.get("musica_info") or {}).get("nombre"), "gancho": p.get("gancho"),
-                    "tomas": [s["name"] for s in p["shots"]], "escenario": p.get("escenario"), "formato": p.get("formato"), "lugar": p.get("hdri_nombre")})
-          json.dump(h[-50:], open("edits/historial.json", "w"), indent=1, ensure_ascii=False)
-          PY
-              git config user.name "github-actions"; git config user.email "actions@github.com"
-              git add edits/historial.json && git commit -qm "historial: edit $(date -u +%Y%m%d-%H%M)" && (git push -q origin HEAD:main || (git pull -q --rebase origin main && git push -q origin HEAD:main)) || echo "no se pudo guardar el historial"
-            fi
           fi
           ls -la out
       - uses: actions/upload-artifact@v4
@@ -250,3 +238,21 @@ jobs:
           git add "$D"; git commit -qm "render $D"; git push -q origin renders
           echo "Guardado en renders/$D"
           [ -e out/FALLO_VERIFICACION ] && { echo "::error::El edit NO pasó la verificación (ver montaje.log)"; exit 1; } || true
+      - name: Historial (no repetir canción/coche/color/secuencia)
+        if: ${{ success() && needs.plan.outputs.preview != 'true' }}
+        run: |
+          # en un clon limpio y con reintentos: si otro edit lo cambió al mismo tiempo se vuelve a leer y se agrega encima
+          for n in 1 2 3 4; do
+            rm -rf h && git clone -q --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" h
+            python3 - <<'PY'
+          import json, os, datetime
+          p = json.load(open("out/plan.json")); f = "h/edits/historial.json"
+          h = json.load(open(f)) if os.path.exists(f) else []
+          h.append({"fecha": datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M"), "modelo": p.get("modelo_uid"), "livery": p.get("livery"),
+                    "color": p.get("color_familia"), "cancion": (p.get("musica_info") or {}).get("nombre"), "gancho": p.get("gancho"),
+                    "tomas": [s["name"] for s in p["shots"]], "escenario": p.get("escenario"), "formato": p.get("formato"), "lugar": p.get("hdri_nombre")})
+          json.dump(h[-50:], open(f, "w"), indent=1, ensure_ascii=False)
+          PY
+            (cd h && git -c user.name=github-actions -c user.email=actions@github.com commit -qam "historial: edit" && git push -q) && break
+            sleep $((n * 7))
+          done

@@ -41,6 +41,7 @@ jobs:
 
   render:
     needs: plan
+    if: ${{ needs.plan.outputs.tomas != '[]' }}   # sin cambios = solo re-montar
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -74,12 +75,14 @@ jobs:
 
   montar:
     needs: [plan, render]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.render.result != 'failure' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
         with: { path: base, pattern: "toma-*", merge-multiple: true, run-id: "${{ inputs.base_run }}", github-token: "${{ github.token }}" }
       - uses: actions/download-artifact@v4
+        if: ${{ needs.render.result == 'success' }}
         with: { path: nuevo, pattern: "toma-*", merge-multiple: true }
       - uses: actions/download-artifact@v4
         with: { path: arte, name: plan }
@@ -89,7 +92,7 @@ jobs:
         run: |
           mkdir -p out arte/tomas
           for i in $(python3 -c "import json,os;print(' '.join('%02d'%int(k) for k in json.loads(os.environ['CAMBIOS'])))"); do rm -f base/toma_${i}_*.mp4; done
-          mv base/toma_*.mp4 arte/tomas/; mv nuevo/toma_*.mp4 arte/tomas/
+          mv base/toma_*.mp4 arte/tomas/; mv nuevo/toma_*.mp4 arte/tomas/ 2>/dev/null || true
           cp arte/plan.json out/
           (cd arte && bash ../edits/montar.sh plan.json tomas ../out/edit.mp4) 2>&1 | tee out/montaje.log
           cp arte/exposicion.json out/ 2>/dev/null || true
