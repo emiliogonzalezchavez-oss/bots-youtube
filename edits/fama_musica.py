@@ -24,7 +24,8 @@ for m in M:
         if canal:
             q["channelId"] = canal
         items = api("search", **q).get("items", [])
-        ids = [i["id"]["videoId"] for i in items if norm(titulo)[:12] in norm(i["snippet"]["title"])]
+        a1 = norm(artista.split(",")[0])[:6]   # el artista también debe salir (FAVELA != MONTAGEM FAVELA)
+        ids = [i["id"]["videoId"] for i in items if norm(titulo)[:12] in norm(i["snippet"]["title"]) and a1 in norm(i["snippet"]["title"])]
         if ids:
             st = api("videos", part="statistics,snippet", id=",".join(ids[:10])).get("items", [])
             st = [s for s in st if canal or "nocopyrightsounds" in norm(s["snippet"]["channelTitle"])]
