@@ -149,7 +149,7 @@ jobs:
           import json, random, subprocess, os
           p = json.load(open("plan.json"))
           LUG = {"touge": {"dia": ["camdeboo_road", "evening_road_01"], "noche": ["narrow_moonlit_road"]},
-                 "tokio": {"dia": ["highway_bridge_sunset", "learner_park"], "noche": ["rooftop_night", "street_lamp"]},
+                 "tokio": {"dia": ["highway_bridge_sunset", "learner_park"], "noche": ["street_lamp"]},
                  "desierto": {"dia": ["goegap_road", "camdeboo_road"], "noche": ["rogland_moonlit_night"]},
                  "costa": {"dia": ["cape_hill"], "noche": ["blue_lagoon_night"]}}[p.get("locacion", "touge")]
           def bajar(n, dst):
