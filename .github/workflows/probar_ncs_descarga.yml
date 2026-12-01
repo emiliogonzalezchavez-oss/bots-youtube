@@ -1,0 +1,11 @@
+name: Probar descarga NCS
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in https://ncs.io/api/download/muppx2 https://ncs.io/api/download/MUPPX2 https://ncs.io/muppx2; do
+            echo "== $u"; curl -sS -L -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" -o /tmp/x -w "HTTP %{http_code} %{content_type} %{size_download} bytes -> %{url_effective}\n" "$u"; head -c 300 /tmp/x | tr -cd '[:print:]\n' | head -5; echo
+          done
