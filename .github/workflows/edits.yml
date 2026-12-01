@@ -85,7 +85,7 @@ jobs:
           SEG="${{ inputs.segundos || '16' }}"
           URL="${{ inputs.musica }}"
           if [ -n "$URL" ]; then
-            curl -sfL -A "Mozilla/5.0" "$URL" -o musica.mp3
+            curl -sfL -A "Mozilla/5.0" -c /tmp/ncs_cj -b /tmp/ncs_cj "$URL" -o musica.mp3
             python3 -c "import json,sys;u=sys.argv[1];m=[x for x in json.load(open('edits/musica.json')) if x['mp3']==u];json.dump(m[0] if m else {'nombre':'manual','mp3':u},open('musica_info.json','w'),ensure_ascii=False)" "$URL"
             python edits/plan.py --puntaje musica.mp3 --seg "$SEG" | tee /dev/stderr | python3 -c "import json,sys;d=json.loads(sys.stdin.read().splitlines()[-1]);sys.exit(0 if d.get('valida') else 'la canción elegida no cumple las reglas: '+str(d))"
           else   # phonk de NCS (libre y monetizable con crédito): 130-160 BPM, drop a 3-5 s, sin intro lenta, no saturada, no usada en los últimos 10
@@ -98,7 +98,7 @@ jobs:
               if m["nombre"] in usadas:
                   print("usada hace poco:", m["nombre"]); continue
               f = f"c{i}.mp3"
-              if subprocess.run(["curl", "-sfL", "-A", "Mozilla/5.0", m["mp3"], "-o", f]).returncode or os.path.getsize(f) < 500000:
+              if subprocess.run(["curl", "-sfL", "-A", "Mozilla/5.0", "-c", "/tmp/ncs_cj", "-b", "/tmp/ncs_cj", m["mp3"], "-o", f]).returncode or os.path.getsize(f) < 500000:
                   print("no bajó", m["nombre"]); continue
               r = subprocess.run([sys.executable, "edits/plan.py", "--puntaje", f, "--seg", sys.argv[1]], capture_output=True, text=True)
               if r.returncode:
