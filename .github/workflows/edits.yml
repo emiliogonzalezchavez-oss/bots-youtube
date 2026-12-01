@@ -85,7 +85,9 @@ jobs:
           SEG="${{ inputs.segundos || '16' }}"
           URL="${{ inputs.musica }}"
           if [ -n "$URL" ]; then
-            curl -sfL -A "Mozilla/5.0" "$URL" -o musica.mp3; echo '{"nombre": "manual", "mp3": "'"$URL"'"}' > musica_info.json
+            curl -sfL -A "Mozilla/5.0" "$URL" -o musica.mp3
+            python3 -c "import json,sys;u=sys.argv[1];m=[x for x in json.load(open('edits/musica.json')) if x['mp3']==u];json.dump(m[0] if m else {'nombre':'manual','mp3':u},open('musica_info.json','w'),ensure_ascii=False)" "$URL"
+            python edits/plan.py --puntaje musica.mp3 --seg "$SEG" | tee /dev/stderr | python3 -c "import json,sys;d=json.loads(sys.stdin.read().splitlines()[-1]);sys.exit(0 if d.get('valida') else 'la canción elegida no cumple las reglas: '+str(d))"
           else   # phonk de NCS (libre y monetizable con crédito): 130-160 BPM, drop a 3-5 s, sin intro lenta, no saturada, no usada en los últimos 10
             python - "$SEG" <<'PY'
           import json, subprocess, sys, os
