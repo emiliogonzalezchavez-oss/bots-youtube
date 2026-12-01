@@ -13,11 +13,19 @@ A = ap.parse_args()
 p = json.load(open(A.plan))
 aqui = os.path.dirname(os.path.abspath(__file__))
 m = next((x for x in json.load(open(os.path.join(aqui, "modelos.json"))) if x["uid"] == p.get("modelo_uid")), {})
-mus = p.get("musica_info") or {}
+mus = dict(p.get("musica_info") or {})
+if not mus.get("slug"):   # planes viejos: buscar la canción en musica.json por nombre o por URL
+    for x in json.load(open(os.path.join(aqui, "musica.json"))):
+        if x["nombre"] == mus.get("nombre") or x["mp3"] == p.get("musica_url"):
+            mus.update(slug=x["slug"], nombre=x["nombre"])
 lugar = (p.get("hdri_nombre") or "")
 noche = any(k in lugar for k in ("night", "moon", "lamp", "rooftop")) or p.get("escenario") == "estudio"
 emoji = "🌙" if noche else ("🌅" if any(k in lugar for k in ("sunset", "evening", "road")) else "🔥")
-titulo = f"{m.get('titulo') or m.get('nombre', 'Car')} {emoji}"
+COLOR = {"guards_red": "Guards Red", "verde_python": "Python Green", "miami_blue": "Miami Blue", "gulf": "Gulf", "amarillo": "Yellow",
+         "morado": "Purple", "morado_oro": "Purple & Gold", "negro_oro": "Black & Gold", "naranja": "Orange", "gt3_blanco": "White",
+         "rojo_blanco": "Red & White", "negro_mate": "Matte Black", "oro": "Gold", "naranja_bronce": "Orange & Bronze", "blanco_bronce": "White & Bronze"}
+color = COLOR.get(p.get("livery", ""), "")   # distingue el mismo coche con otra pintura (AE86 panda: el clásico, sin color)
+titulo = f"{m.get('titulo') or m.get('nombre', 'Car')}{' ' + color if color else ''} {emoji}"
 if m.get("jdm") and A.numero_serie:
     titulo += f" | JDM Legends #{A.numero_serie}"
 tags = (m.get("tags") or ["caredit", "carsofyoutube", "shorts"])[:5]
@@ -35,6 +43,6 @@ lineas += ["",
            "🛞 Tires: \"[FREE] Sport Tire Pack\" by SDC — CC BY 4.0",
            "https://sketchfab.com/3d-models/07ffafa14c0348738edff992999511f9",
            "Models changed: custom paint, wheels, lighting and render in Blender."]
-info = {"titulo": titulo[:100], "descripcion": "\n".join(lineas), "tags": tags + ["car edit", "cgi car", "blender"], "video": A.video}
+info = {"titulo": titulo[:100], "descripcion": "\n".join(lineas), "tags": tags + ["car edit", "cgi car", "blender"], "ruta": A.video}
 json.dump(info, open(A.salida, "w"), indent=1, ensure_ascii=False)
 print(json.dumps(info, ensure_ascii=False, indent=1))
