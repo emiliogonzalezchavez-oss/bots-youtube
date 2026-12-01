@@ -1,0 +1,13 @@
+name: Fama de la música (vistas en YouTube)
+on: workflow_dispatch
+permissions: { contents: write }
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - env: { YT_API_KEY: "${{ secrets.YT_API_KEY }}" }
+        run: python3 edits/fama_musica.py
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add edits/musica.json && git commit -qm "musica: vistas en YouTube" && git push -q || echo "sin cambios"

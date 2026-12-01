@@ -102,8 +102,11 @@ jobs:
               if r.returncode:
                   print("error", m["nombre"], r.stderr[-300:]); continue
               p = json.loads(r.stdout.strip().splitlines()[-1]); print(m["nombre"], p)
-              if p.get("valida") and (mejor is None or p["puntaje"] > mejor[0]):
-                  mejor = (p["puntaje"], f, m)
+              # la MÁS FAMOSA (vistas en YouTube) y adictiva (golpe del drop) de las que cumplen las reglas
+              import math
+              fama = math.log10(m.get("vistas", 0) + 10) * (1 + min(p.get("salto_graves", 1), 60) / 60)
+              if p.get("valida") and (mejor is None or fama > mejor[0]):
+                  mejor = (fama, f, m)
           assert mejor, "ninguna canción cumple las reglas (130-160 BPM, drop 3-5 s, inicio con energía, sin saturar)"
           os.replace(mejor[1], "musica.mp3"); json.dump(mejor[2], open("musica_info.json", "w"), ensure_ascii=False)
           print("ELEGIDA:", mejor[2]["nombre"])
