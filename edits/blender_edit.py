@@ -1321,7 +1321,7 @@ def toma(c0, c1, m0, m1, lens=(85, 85), f=2.8, ease=True):
     if SHOT.get("invertir"):     # misma toma en sentido contrario (variar dirección / loop que regresa al frame 0)
         c0, c1, m0, m1, lens = c1, c0, m1, m0, (lens[1], lens[0])
     if ESC == "exterior" and t in ABIERTAS_EXT:   # la cámara a la altura de la foto del HDRI (si no, el coche "flota")
-        c0 = (c0[0], c0[1], max(c0[2], 0.95)); c1 = (c1[0], c1[1], max(c1[2], 0.95))
+        c0 = (c0[0], c0[1], max(c0[2], 1.1)); c1 = (c1[0], c1[1], max(c1[2], 1.1))
     dz = PLAN.get("mira_dz", 0.0)   # mover el punto de mira (p.ej. banner: el coche sube en el cuadro sin estirar nada)
     m0 = (m0[0], m0[1], m0[2] + dz); m1 = (m1[0], m1[1], m1[2] + dz)
     for fr, cl, ml in ((1, c0, m0), (N, c1, m1)):
@@ -1355,7 +1355,7 @@ def orbita(r, z, a0, a1, mira_, lens, f):
     if SHOT.get("invertir"):
         a0, a1 = a1, a0
     if ESC == "exterior":
-        z = max(z, 0.95)
+        z = max(z, 1.1)
     k = 6
     for j in range(k + 1):
         a = math.radians(a0 + (a1 - a0) * TOMA_FX * j / k)
