@@ -1,0 +1,36 @@
+name: Diagnóstico de llantas (still rápido + lista de objetos por rueda)
+on:
+  workflow_dispatch:
+    inputs:
+      base_run: { description: "run de edits con plan y modelo", required: true }
+      toma: { description: "índice de toma", default: "4" }
+      samples: { description: "samples del still", default: "48" }
+permissions: { contents: read, actions: read }
+env:
+  BLENDER_URL: https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { name: plan, run-id: "${{ inputs.base_run }}", github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v4
+        with: { name: modelo, path: m, run-id: "${{ inputs.base_run }}", github-token: "${{ github.token }}" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxrender1 libxxf86vm1 libxfixes3 > /dev/null
+      - uses: actions/cache@v4
+        with: { path: ~/blender, key: blender-4.2.3 }
+      - run: if [ ! -x ~/blender/blender ]; then mkdir -p ~/blender && curl -sfL "$BLENDER_URL" | tar -xJ -C ~/blender --strip-components=1; fi
+      - name: Still con diagnóstico
+        env: { DIAG_LLANTAS: "1" }
+        run: |
+          UID_=$(python3 -c "import json;print(json.load(open('plan.json'))['modelo_uid'])")
+          FRONT=$(python3 -c "import json;m={x['uid']:x for x in json.load(open('edits/modelos.json'))};print(m.get('$UID_',{}).get('frente','auto'))")
+          GIRAR=$(python3 -c "import json;m={x['uid']:x for x in json.load(open('edits/modelos.json'))};print('--girar' if m.get('$UID_',{}).get('girar') else '')")
+          ~/blender/blender -b -noaudio -P edits/blender_edit.py -- --plan plan.json --shot ${{ inputs.toma }} --car "$(cat m/ruta.txt)" \
+            --uid "$UID_" --front "$FRONT" $GIRAR --out salida --still --samples ${{ inputs.samples }} > log.txt 2>&1 || true
+          grep -E "DIAG|LLANTA|DIRECCION|COCHE|APOYO|rror" log.txt | head -150
+          ls -la salida || true
+      - uses: actions/upload-artifact@v4
+        with: { name: diag, path: "salida/\nlog.txt" }

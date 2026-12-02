@@ -1402,6 +1402,20 @@ if RPS:
 else:
     dirigir_ruedas(PLAN.get("direccion", -16))
 sin_blur_ruedas()
+if os.environ.get("DIAG_LLANTAS"):
+    # diagnóstico: todo lo visible cerca de cada rueda (para encontrar llantas duplicadas/encimadas)
+    bpy.context.view_layer.update()
+    for i, ru in enumerate(RUEDAS):
+        c = sum(bbox([ru]), Vector()) / 2
+        print("DIAG rueda", i, ru.name, "centro", tuple(round(v, 3) for v in c))
+    for o in bpy.context.scene.objects:
+        if o.type != "MESH" or o.hide_render:
+            continue
+        a_, b_ = bbox([o]); c = (a_ + b_) / 2
+        if any((c - sum(bbox([ru]), Vector()) / 2).length < 0.45 for ru in RUEDAS):
+            print("DIAG obj", o.name, "| mats", [s.material.name for s in o.material_slots if s.material],
+                  "| min", tuple(round(v, 3) for v in a_), "max", tuple(round(v, 3) for v in b_),
+                  "| en RUEDAS", o in RUEDAS, "| en _ll", o in _ll, "| padre", o.parent.name if o.parent else None)
 animar_luces(SHOT.get("luces", "on"))
 if SHOT.get("barrido_luz"):
     barrido_luz()
