@@ -1,5 +1,2 @@
 fecha_subida,video_id,coche,livery,color,cancion,escenario,lugar,gancho,formato,viewed_vs_swiped_pct,promedio_visto_pct,loops,vistas_48h,shares,subs,nota
-2026-12-01,GS0qXBUnYJE,Porsche 911,guards_red,rojo,Fearless Funk,estudio,,calavera,normal,,,,,,,FORMULA v1 (28-nov)
-2026-12-01,kbWbfdWm5l8,Porsche 911,verde_python,verde,DANÇA DO VERÃO,exterior,beach_parking,faro_on,normal,,,,,,,v2 (piso mojado/placa: rechazado por Claude, subido por decisión del dueño)
-2026-12-01,T8zlWhoCZDY,Porsche 911 RWB,morado_oro,morado,Intranet Crush,exterior,street_lamp,faro_on,normal,,,,,,,v2 (pasto/placa/fade: rechazado por Claude, subido por decisión del dueño)
-2026-12-01,YmsGnvcBa7M,AE86 Trueno,panda,blanco,Vem Lenta!,estudio,,rueda_lenta,normal,,,,,,,v2 retocado (JDM Legends #1)
+2026-12-01,GS0qXBUnYJE,Porsche 911,guards_red,rojo,Fearless Funk,estudio,,calavera,normal,,,,16,,,"FORMULA v1 (28-nov) | 24h (API pública, 2-dic 19:53 UTC): 16 vistas, 2 likes; viewed/%visto pendientes (Studio)"
