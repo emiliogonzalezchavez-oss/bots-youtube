@@ -1,0 +1,21 @@
+EXPOSICION {"popup_0": {"mediana": 166.0, "gamma": 1.0, "quemado_pct": 2.831}, "rueda_1": {"mediana": 76.0, "gamma": 1.0, "quemado_pct": 0.084}, "calavera_2": {"mediana": 206.0, "gamma": 0.75, "quemado_pct": 0.473}, "linea_3": {"mediana": 192.0, "gamma": 0.75, "quemado_pct": 0.249}, "reveal34_4": {"mediana": 52.0, "gamma": 1.447, "quemado_pct": 0.362}, "linea_5": {"mediana": 198.0, "gamma": 0.75, "quemado_pct": 0.067}, "cenital_gira_6": {"mediana": 22.0, "gamma": 1.6, "quemado_pct": 0.014}, "calavera_7": {"mediana": 199.0, "gamma": 0.75, "quemado_pct": 2.457}, "perfil_8": {"mediana": 87.0, "gamma": 1.0, "quemado_pct": 0.011}, "faro_9": {"mediana": 178.0, "gamma": 0.75, "quemado_pct": 0.464}, "frente34_10": {"mediana": 78.0, "gamma": 1.0, "quemado_pct": 0.071}, "rueda_gira_11": {"mediana": 78.0, "gamma": 1.0, "quemado_pct": 0.046}, "trasera_12": {"mediana": 129.0, "gamma": 1.0, "quemado_pct": 0.382}, "rueda_13": {"mediana": 111.0, "gamma": 1.0, "quemado_pct": 0.285}, "perfil_14": {"mediana": 86.0, "gamma": 1.0, "quemado_pct": 0.013}, "linea_15": {"mediana": 191.0, "gamma": 0.75, "quemado_pct": 0.332}, "frente34_16": {"mediana": 117.0, "gamma": 1.0, "quemado_pct": 0.322}, "calavera_17": {"mediana": 204.0, "gamma": 0.75, "quemado_pct": 0.656}, "popup_18": {"mediana": 166.0, "gamma": 1.0, "quemado_pct": 1.249}}
+AUDIO original: I=-4.49 LUFS TP=2.46 dBTP LRA=3.2
+CHECK OK  duracion 15-20 s: 15.8
+CHECK OK  frame 0 no blanco/negro y con detalle: media 54 std 75
+CHECK OK  sin frames blancos fuera del flash: []
+CHECK OK  sin frames negros: []
+CHECK OK  loop: ultimo frame = frame 0: 3.66
+CHECK OK  audio -14 LUFS (+-1): -14.04
+CHECK OK  true peak <= -1 dBTP: -5.98
+CHECK OK  movimiento: frames casi quietos < 25%: 16.7
+CHECK OK  color (no blanco y negro): 0.194
+CHECK OK  toma minima >= 0.4 s: 0.433
+CHECK OK  cortes en beat (+-1 frame): 0.48
+CHECK OK  gancho 0.5-1 s: 0.9
+CHECK OK  flash solo en el drop (<=1): 1
+CHECK OK  drop de la música = corte del reveal (+-0.12 s): -0.107
+CHECK OK  loop de audio parejo (inicio vs final, +-3 dB): -2.4
+CHECK OK  sin fade: final >= drop -4 dB: 3.6
+CHECK OK  tomas con exposicion corregida: {'calavera_2': {'mediana': 206.0, 'gamma': 0.75, 'quemado_pct': 0.473}, 'linea_3': {'mediana': 192.0, 'gamma': 0.75, 'quemado_pct': 0.249}, 'reveal34_4': {'mediana': 52.0, 'gamma': 1.447, 'quemado_pct': 0.362}, 'linea_5': {'mediana': 198.0, 'gamma': 0.75, 'quemado_pct': 0.067}, 'cenital_gira_6': {'mediana': 22.0, 'gamma': 1.6, 'quemado_pct': 0.014}, 'calavera_7': {'mediana': 199.0, 'gamma': 0.75, 'quemado_pct': 2.457}, 'faro_9': {'mediana': 178.0, 'gamma': 0.75, 'quemado_pct': 0.464}, 'linea_15': {'mediana': 191.0, 'gamma': 0.75, 'quemado_pct': 0.332}, 'calavera_17': {'mediana': 204.0, 'gamma': 0.75, 'quemado_pct': 0.656}}
+VERIFICACION OK
+LISTO ../out/edit.mp4 (15.79 s, color calido)
