@@ -1,0 +1,250 @@
+{
+ "fps": 30,
+ "music": "musica.mp3",
+ "start": 37.1519,
+ "duracion": 15.999,
+ "tempo": 136.0,
+ "drop": 3.553,
+ "escenario": "exterior",
+ "color": "calido",
+ "formato": "normal",
+ "gancho": "faro_on",
+ "exposure": 0.0,
+ "hdri_rot": 293,
+ "superres": 1.0,
+ "shots": [
+  {
+   "name": "faro_on",
+   "frames": 26,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.0,
+   "sacudida": 0.004,
+   "luces": "enciende",
+   "barrido_luz": true
+  },
+  {
+   "name": "linea",
+   "frames": 28,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.25,
+   "sacudida": 0.004,
+   "invertir": true
+  },
+  {
+   "name": "emblema",
+   "frames": 26,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.25,
+   "sacudida": 0.004,
+   "invertir": false
+  },
+  {
+   "name": "rueda",
+   "frames": 27,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.25,
+   "sacudida": 0.004,
+   "invertir": true
+  },
+  {
+   "name": "reveal34",
+   "frames": 53,
+   "fx": [
+    "flash",
+    "punch"
+   ],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "barrido_luz": true
+  },
+  {
+   "name": "emblema",
+   "frames": 13,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": false
+  },
+  {
+   "name": "trasera",
+   "frames": 14,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": true
+  },
+  {
+   "name": "rueda_gira",
+   "frames": 26,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": false,
+   "rueda_rps": 0.45
+  },
+  {
+   "name": "cenital_gira",
+   "frames": 41,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012
+  },
+  {
+   "name": "rueda",
+   "frames": 13,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": true
+  },
+  {
+   "name": "frente34",
+   "frames": 26,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012
+  },
+  {
+   "name": "linea",
+   "frames": 14,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": false
+  },
+  {
+   "name": "perfil",
+   "frames": 27,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": true
+  },
+  {
+   "name": "faro",
+   "frames": 26,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": false
+  },
+  {
+   "name": "frente",
+   "frames": 27,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012
+  },
+  {
+   "name": "calavera",
+   "frames": 13,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": true
+  },
+  {
+   "name": "trasera",
+   "frames": 13,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": false
+  },
+  {
+   "name": "emblema",
+   "frames": 14,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": true
+  },
+  {
+   "name": "frente34",
+   "frames": 26,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012
+  },
+  {
+   "name": "faro_on",
+   "frames": 27,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.0,
+   "sacudida": 0.012,
+   "invertir": true,
+   "luces": "apaga",
+   "barrido_luz": true
+  }
+ ],
+ "formula": {
+  "duracion_s": 15.999,
+  "frames": 480,
+  "drop_t": 3.553,
+  "tempo": 136.0,
+  "compases": 9,
+  "cortes": 19,
+  "toma_min_s": 0.433,
+  "error_corte_frames": 0.5,
+  "gancho_s": 0.867,
+  "flashes": 1,
+  "loop": true,
+  "color": "calido"
+ },
+ "musica_analisis": {
+  "valida": true,
+  "puntaje": 3.0493,
+  "tempo": 136.0,
+  "bpm_ok": true,
+  "inicio": 37.152,
+  "drop_s": 3.55,
+  "duracion": 15.999,
+  "salto_graves": 5.29,
+  "inicio_con_energia": true,
+  "saturada": false,
+  "clip_pct": 0.0073
+ },
+ "livery": "verde_python",
+ "modelo_uid": "d01b254483794de3819786d93e0e1ebf",
+ "musica_info": {
+  "nombre": "NXGHT!, SH3RWIN, Scythermane - DAN\u00c7A DO VER\u00c3O",
+  "slug": "ddv",
+  "mp3": "https://ncs.io/api/download/ddv",
+  "pagina": "https://ncs.io/ddv",
+  "licencia": "NCS (uso libre y monetizable con cr\u00e9dito)",
+  "genero": "phonk",
+  "vistas": 332647,
+  "youtube": "https://youtu.be/5ta148UdiCI"
+ },
+ "musica_url": "https://ncs.io/api/download/ddv",
+ "locacion": "costa",
+ "color_familia": "verde",
+ "polvo": [
+  0.38,
+  0.35,
+  0.3
+ ],
+ "llanta_archivo": "m/llanta/modelo.glb",
+ "hdri": "m/cielo.hdr",
+ "hdri_nombre": "beach_parking"
+}

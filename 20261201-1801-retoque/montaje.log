@@ -1,0 +1,18 @@
+EXPOSICION {"faro_on_0": {"mediana": 43.0, "gamma": 1.6, "quemado_pct": 0.487}, "rueda_1": {"mediana": 27.0, "gamma": 1.6, "quemado_pct": 0.0}, "linea_2": {"mediana": 41.0, "gamma": 1.6, "quemado_pct": 0.017}, "emblema_3": {"mediana": 48.0, "gamma": 1.52, "quemado_pct": 0.0}, "reveal34_4": {"mediana": 32.0, "gamma": 1.6, "quemado_pct": 0.071}, "rueda_gira_5": {"mediana": 29.0, "gamma": 1.6, "quemado_pct": 0.046}, "cenital_gira_6": {"mediana": 45.0, "gamma": 1.579, "quemado_pct": 0.002}, "emblema_7": {"mediana": 46.0, "gamma": 1.559, "quemado_pct": 0.0}, "frente34_8": {"mediana": 37.0, "gamma": 1.6, "quemado_pct": 0.068}, "linea_9": {"mediana": 36.0, "gamma": 1.6, "quemado_pct": 0.008}, "frente_10": {"mediana": 44.0, "gamma": 1.599, "quemado_pct": 0.0}, "faro_11": {"mediana": 36.0, "gamma": 1.6, "quemado_pct": 0.248}, "trasera_12": {"mediana": 41.0, "gamma": 1.6, "quemado_pct": 0.011}, "rueda_13": {"mediana": 28.0, "gamma": 1.6, "quemado_pct": 0.0}, "orbita90_14": {"mediana": 41.0, "gamma": 1.6, "quemado_pct": 0.011}, "rueda_gira_15": {"mediana": 29.0, "gamma": 1.6, "quemado_pct": 0.049}, "perfil_16": {"mediana": 46.0, "gamma": 1.559, "quemado_pct": 0.008}, "emblema_17": {"mediana": 47.0, "gamma": 1.539, "quemado_pct": 0.0}, "frente34_18": {"mediana": 37.0, "gamma": 1.6, "quemado_pct": 0.07}, "faro_on_19": {"mediana": 44.0, "gamma": 1.599, "quemado_pct": 0.498}}
+AUDIO original: I=-8.5 LUFS TP=0.05 dBTP LRA=12.8
+CHECK OK  duracion 15-20 s: 16.133
+CHECK OK  frame 0 no blanco/negro y con detalle: media 55 std 46
+CHECK OK  sin frames blancos fuera del flash: []
+CHECK OK  sin frames negros: []
+CHECK OK  loop: ultimo frame = frame 0: 0.7
+CHECK OK  audio -14 LUFS (+-1): -14.55
+CHECK OK  true peak <= -1 dBTP: -3.94
+CHECK OK  movimiento: frames casi quietos < 25%: 17.0
+CHECK OK  color (no blanco y negro): 0.341
+CHECK OK  toma minima >= 0.4 s: 0.433
+CHECK OK  cortes en beat (+-1 frame): 0.5
+CHECK OK  gancho 0.5-1 s: 0.867
+CHECK OK  flash solo en el drop (<=1): 1
+CHECK OK  tomas con exposicion corregida: {'faro_on_0': {'mediana': 43.0, 'gamma': 1.6, 'quemado_pct': 0.487}, 'rueda_1': {'mediana': 27.0, 'gamma': 1.6, 'quemado_pct': 0.0}, 'linea_2': {'mediana': 41.0, 'gamma': 1.6, 'quemado_pct': 0.017}, 'emblema_3': {'mediana': 48.0, 'gamma': 1.52, 'quemado_pct': 0.0}, 'reveal34_4': {'mediana': 32.0, 'gamma': 1.6, 'quemado_pct': 0.071}, 'rueda_gira_5': {'mediana': 29.0, 'gamma': 1.6, 'quemado_pct': 0.046}, 'cenital_gira_6': {'mediana': 45.0, 'gamma': 1.579, 'quemado_pct': 0.002}, 'emblema_7': {'mediana': 46.0, 'gamma': 1.559, 'quemado_pct': 0.0}, 'frente34_8': {'mediana': 37.0, 'gamma': 1.6, 'quemado_pct': 0.068}, 'linea_9': {'mediana': 36.0, 'gamma': 1.6, 'quemado_pct': 0.008}, 'frente_10': {'mediana': 44.0, 'gamma': 1.599, 'quemado_pct': 0.0}, 'faro_11': {'mediana': 36.0, 'gamma': 1.6, 'quemado_pct': 0.248}, 'trasera_12': {'mediana': 41.0, 'gamma': 1.6, 'quemado_pct': 0.011}, 'rueda_13': {'mediana': 28.0, 'gamma': 1.6, 'quemado_pct': 0.0}, 'orbita90_14': {'mediana': 41.0, 'gamma': 1.6, 'quemado_pct': 0.011}, 'rueda_gira_15': {'mediana': 29.0, 'gamma': 1.6, 'quemado_pct': 0.049}, 'perfil_16': {'mediana': 46.0, 'gamma': 1.559, 'quemado_pct': 0.008}, 'emblema_17': {'mediana': 47.0, 'gamma': 1.539, 'quemado_pct': 0.0}, 'frente34_18': {'mediana': 37.0, 'gamma': 1.6, 'quemado_pct': 0.07}, 'faro_on_19': {'mediana': 44.0, 'gamma': 1.599, 'quemado_pct': 0.498}}
+VERIFICACION OK
+LISTO ../out/edit.mp4 (16.115 s, color neutro)

@@ -1,0 +1,109 @@
+{
+ "duracion 15-20 s": {
+  "ok": true,
+  "valor": 16.0
+ },
+ "frame 0 no blanco/negro y con detalle": {
+  "ok": true,
+  "valor": "media 59 std 42"
+ },
+ "sin frames blancos fuera del flash": {
+  "ok": true,
+  "valor": []
+ },
+ "sin frames negros": {
+  "ok": true,
+  "valor": []
+ },
+ "loop: ultimo frame = frame 0": {
+  "ok": true,
+  "valor": 1.03
+ },
+ "audio -14 LUFS (+-1)": {
+  "ok": true,
+  "valor": -14.05
+ },
+ "true peak <= -1 dBTP": {
+  "ok": true,
+  "valor": -5.03
+ },
+ "movimiento: frames casi quietos < 25%": {
+  "ok": true,
+  "valor": 18.0
+ },
+ "color (no blanco y negro)": {
+  "ok": true,
+  "valor": 0.274
+ },
+ "toma minima >= 0.4 s": {
+  "ok": true,
+  "valor": 0.433
+ },
+ "cortes en beat (+-1 frame)": {
+  "ok": true,
+  "valor": 0.5
+ },
+ "gancho 0.5-1 s": {
+  "ok": true,
+  "valor": 0.867
+ },
+ "flash solo en el drop (<=1)": {
+  "ok": true,
+  "valor": 1
+ },
+ "tomas con exposicion corregida": {
+  "ok": true,
+  "valor": {
+   "faro_on_0": {
+    "mediana": 69.0,
+    "gamma": 1.19,
+    "quemado_pct": 0.0
+   },
+   "rueda_3": {
+    "mediana": 41.0,
+    "gamma": 1.6,
+    "quemado_pct": 0.0
+   },
+   "reveal34_4": {
+    "mediana": 67.0,
+    "gamma": 1.217,
+    "quemado_pct": 0.0
+   },
+   "rueda_gira_7": {
+    "mediana": 57.0,
+    "gamma": 1.364,
+    "quemado_pct": 0.0
+   },
+   "cenital_gira_8": {
+    "mediana": 35.0,
+    "gamma": 1.6,
+    "quemado_pct": 0.0
+   },
+   "rueda_9": {
+    "mediana": 51.0,
+    "gamma": 1.465,
+    "quemado_pct": 0.0
+   },
+   "frente34_10": {
+    "mediana": 51.0,
+    "gamma": 1.465,
+    "quemado_pct": 0.0
+   },
+   "faro_13": {
+    "mediana": 65.0,
+    "gamma": 1.244,
+    "quemado_pct": 0.0
+   },
+   "frente34_18": {
+    "mediana": 51.0,
+    "gamma": 1.465,
+    "quemado_pct": 0.0
+   },
+   "faro_on_19": {
+    "mediana": 68.0,
+    "gamma": 1.203,
+    "quemado_pct": 0.0
+   }
+  }
+ }
+}

@@ -1,0 +1,241 @@
+{
+ "fps": 30,
+ "music": "musica.mp3",
+ "start": 19.5976,
+ "duracion": 15.79,
+ "tempo": 136.0,
+ "drop": 3.553,
+ "escenario": "estudio",
+ "color": "neutro",
+ "formato": "normal",
+ "gancho": "popup",
+ "exposure": 0.0,
+ "hdri_rot": 5,
+ "superres": 1.0,
+ "shots": [
+  {
+   "name": "popup",
+   "frames": 27,
+   "fx": [],
+   "exposure": 0.3,
+   "mov": 1.0,
+   "sacudida": 0.004,
+   "luces": "enciende",
+   "barrido_luz": true
+  },
+  {
+   "name": "calavera",
+   "frames": 27,
+   "fx": [],
+   "exposure": 0.35,
+   "mov": 1.5,
+   "sacudida": 0.004,
+   "invertir": true
+  },
+  {
+   "name": "linea",
+   "frames": 26,
+   "fx": [],
+   "exposure": 0.2,
+   "mov": 1.5,
+   "sacudida": 0.004,
+   "invertir": false
+  },
+  {
+   "name": "rueda",
+   "frames": 27,
+   "fx": [],
+   "exposure": 0.15,
+   "mov": 1.5,
+   "sacudida": 0.004,
+   "invertir": true
+  },
+  {
+   "name": "reveal34",
+   "frames": 53,
+   "fx": [
+    "flash",
+    "punch"
+   ],
+   "exposure": 0.1,
+   "mov": 1.8,
+   "sacudida": 0.012,
+   "barrido_luz": true
+  },
+  {
+   "name": "faro",
+   "frames": 13,
+   "fx": [],
+   "exposure": 0.35,
+   "mov": 1.8,
+   "sacudida": 0.012,
+   "lado": "der",
+   "invertir": false
+  },
+  {
+   "name": "perfil",
+   "frames": 24,
+   "fx": [],
+   "exposure": 0.1,
+   "mov": 1.8,
+   "sacudida": 0.012,
+   "invertir": true
+  },
+  {
+   "name": "rueda_gira",
+   "frames": 24,
+   "fx": [],
+   "exposure": 0.15,
+   "mov": 1.8,
+   "sacudida": 0.012,
+   "invertir": false,
+   "rueda_rps": 0.45
+  },
+  {
+   "name": "frente34",
+   "frames": 26,
+   "fx": [],
+   "exposure": 0.1,
+   "mov": 1.8,
+   "sacudida": 0.012
+  },
+  {
+   "name": "rueda",
+   "frames": 13,
+   "fx": [],
+   "exposure": 0.15,
+   "mov": 1.8,
+   "sacudida": 0.012,
+   "lado": "der",
+   "invertir": true
+  },
+  {
+   "name": "trasera",
+   "frames": 14,
+   "fx": [],
+   "exposure": 0.1,
+   "mov": 1.8,
+   "sacudida": 0.012,
+   "invertir": false
+  },
+  {
+   "name": "linea",
+   "frames": 26,
+   "fx": [],
+   "exposure": 0.2,
+   "mov": 1.8,
+   "sacudida": 0.012,
+   "lado": "der",
+   "invertir": true
+  },
+  {
+   "name": "cenital_gira",
+   "frames": 40,
+   "fx": [],
+   "exposure": 0.1,
+   "mov": 1.8,
+   "sacudida": 0.012
+  },
+  {
+   "name": "calavera",
+   "frames": 26,
+   "fx": [],
+   "exposure": 0.35,
+   "mov": 1.8,
+   "sacudida": 0.012,
+   "lado": "der",
+   "invertir": false
+  },
+  {
+   "name": "perfil",
+   "frames": 28,
+   "fx": [],
+   "exposure": 0.1,
+   "mov": 1.8,
+   "sacudida": 0.012,
+   "lado": "der",
+   "invertir": true
+  },
+  {
+   "name": "faro",
+   "frames": 26,
+   "fx": [],
+   "exposure": 0.35,
+   "mov": 1.8,
+   "sacudida": 0.012,
+   "invertir": false
+  },
+  {
+   "name": "frente34",
+   "frames": 27,
+   "fx": [],
+   "exposure": 0.1,
+   "mov": 1.8,
+   "sacudida": 0.012,
+   "lado": "der"
+  },
+  {
+   "name": "popup",
+   "frames": 27,
+   "fx": [],
+   "exposure": 0.3,
+   "mov": 1.0,
+   "sacudida": 0.012,
+   "invertir": true,
+   "luces": "apaga",
+   "barrido_luz": true
+  }
+ ],
+ "formula": {
+  "duracion_s": 15.79,
+  "frames": 474,
+  "drop_t": 3.553,
+  "tempo": 136.0,
+  "compases": 9,
+  "cortes": 17,
+  "toma_min_s": 0.433,
+  "error_corte_frames": 0.48,
+  "gancho_s": 0.9,
+  "flashes": 1,
+  "loop": true,
+  "color": "neutro"
+ },
+ "musica_analisis": {
+  "valida": true,
+  "puntaje": 2.6664,
+  "tempo": 136.0,
+  "bpm_ok": true,
+  "inicio": 19.598,
+  "drop_s": 3.55,
+  "duracion": 15.79,
+  "salto_graves": 5.27,
+  "inicio_con_energia": true,
+  "sin_fade": true,
+  "loop_parejo": true,
+  "loop_db": -2.8,
+  "saturada": false,
+  "clip_pct": 0.0054
+ },
+ "livery": "panda",
+ "modelo_uid": "a5737bf3cc9b4179a6e5ebe173ff70d9",
+ "musica_info": {
+  "nombre": "NXGHT!, SH3RWIN, Scythermane - DAN\u00c7A DO VER\u00c3O",
+  "slug": "ddv",
+  "mp3": "https://ncs.io/api/download/ddv",
+  "pagina": "https://ncs.io/ddv",
+  "licencia": "NCS (uso libre y monetizable con cr\u00e9dito)",
+  "genero": "phonk",
+  "vistas": 332647,
+  "youtube": "https://youtu.be/5ta148UdiCI"
+ },
+ "musica_url": "https://ncs.io/api/download/ddv",
+ "locacion": "touge",
+ "color_familia": "blanco",
+ "polvo": [
+  0.3,
+  0.26,
+  0.2
+ ],
+ "llanta_archivo": "m/llanta/modelo.glb",
+ "hdri_estudio": "m/estudio.hdr"
+}
