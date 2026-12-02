@@ -70,3 +70,5 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   2-2.8 cm fuera del eje y el disco del costado se asomaba bajo la banda como "segunda llanta". Ahora cada pieza se centra por
   su bbox en el plano. diag_llantas.yml (DIAG_LLANTAS=1) lista lo que hay junto a cada rueda y guarda un still en renders/diag-*.
   Con la llanta bien centrada el AE86 ya no puede girar las delanteras sin chocar (DIRECCION -> 0).
+- resultados.csv (2-dic-2026): notas con comas sin comillas rompieron el CSV y un script lo truncó y se subió. Escribir SIEMPRE con
+  el módulo csv, validar (filas y columnas) ANTES de commit. Vistas públicas sin navegador: stats_videos.yml (YT_API_KEY).
