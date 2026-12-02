@@ -1265,6 +1265,26 @@ def niebla():
 
 
 POPUP = next((x.get("popups") for x in MODELOS if x["uid"] == A.uid), None)
+ZONA = next((x.get("luces_zona") for x in MODELOS if x["uid"] == A.uid), None)
+if ZONA:   # modelos sin bombillas (AE86): el reflector detrás de la mica brilla blanco adelante (+X) y rojo atrás
+    for _m in bpy.data.materials:
+        if _m.name.split(".")[0] != ZONA["material"] or not _m.use_nodes:
+            continue
+        _p = next((n for n in _m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if not _p:
+            continue
+        nt_ = _m.node_tree; Lk = nt_.links.new
+        geo = nt_.nodes.new("ShaderNodeNewGeometry"); sx = nt_.nodes.new("ShaderNodeSeparateXYZ"); Lk(geo.outputs["Position"], sx.inputs[0])
+        fr = nt_.nodes.new("ShaderNodeMath"); fr.operation = "GREATER_THAN"; fr.inputs[1].default_value = 0.0; Lk(sx.outputs["X"], fr.inputs[0])
+        col = nt_.nodes.new("ShaderNodeMix"); col.data_type = "RGBA"
+        col.inputs[6].default_value = (1.0, 0.02, 0.01, 1); col.inputs[7].default_value = (1.0, 0.95, 0.88, 1)   # atrás rojo, adelante blanco cálido
+        Lk(fr.outputs[0], col.inputs[0]); Lk(col.outputs[2], _p.inputs["Emission Color"])
+        fz = nt_.nodes.new("ShaderNodeMapRange"); fz.inputs["To Min"].default_value = ZONA.get("atras", 4.0); fz.inputs["To Max"].default_value = ZONA.get("frente", 6.0)
+        Lk(fr.outputs[0], fz.inputs["Value"])
+        mul = nt_.nodes.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; mul.inputs[1].default_value = 1.0
+        Lk(fz.outputs["Result"], mul.inputs[0]); Lk(mul.outputs[0], _p.inputs["Emission Strength"])
+        LUCES.append((mul.inputs[1], 1.0))
+        print("LUCES POR ZONA en", _m.name)
 
 
 def animar_popups(modo):

@@ -196,7 +196,12 @@
   "evitar": [
    "emblema",
    "frente"
-  ]
+  ],
+  "luces_zona": {
+   "material": "Reflector",
+   "frente": 6.0,
+   "atras": 4.0
+  }
  },
  {
   "uid": "9b13e93711db460b99749ae95aea9764",
