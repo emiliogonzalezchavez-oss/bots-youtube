@@ -1,0 +1,24 @@
+name: Estadísticas públicas de videos (YouTube Data API)
+on:
+  workflow_dispatch:
+    inputs:
+      ids: { description: "ids separados por coma", required: true }
+permissions: { contents: read }
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env: { KEY: "${{ secrets.YT_API_KEY }}", IDS: "${{ inputs.ids }}" }
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse
+          q = urllib.parse.urlencode({"part": "statistics,snippet,status,contentDetails", "id": os.environ["IDS"], "key": os.environ["KEY"]})
+          d = json.load(urllib.request.urlopen("https://www.googleapis.com/youtube/v3/videos?" + q))
+          for v in d.get("items", []):
+              s = v["statistics"]
+              print("STATS", json.dumps({"id": v["id"], "titulo": v["snippet"]["title"], "publicado": v["snippet"]["publishedAt"],
+                    "privacidad": v["status"]["privacyStatus"], "vistas": s.get("viewCount"), "likes": s.get("likeCount"),
+                    "comentarios": s.get("commentCount"), "bloqueo": v["contentDetails"].get("regionRestriction")}, ensure_ascii=False))
+          print("ENCONTRADOS", len(d.get("items", [])))
+          PY
