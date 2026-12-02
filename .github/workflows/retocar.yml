@@ -6,6 +6,7 @@ on:
       base_run: { description: "ID del run de edits con las tomas originales", required: true }
       cambios: { description: 'JSON índice -> toma nueva, ej. {"3": "calavera", "12": "perfil"} (mismo nombre = solo re-render)', required: true }
 permissions: { contents: write, actions: read }
+concurrency: { group: edits-render, cancel-in-progress: false }   # uno a la vez con edits.yml
 env:
   BLENDER_URL: https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz
 jobs:
@@ -27,7 +28,9 @@ jobs:
           import json, os
           p = json.load(open("plan.json")); c = {int(k): v for k, v in json.loads(os.environ["CAMBIOS"]).items()}
           for i, nm in c.items():
-              s = p["shots"][i]; s["name"] = nm; s["exposure"] = 0.35 if nm in ("faro", "calavera", "emblema") else 0.1
+              s = p["shots"][i]
+              if s["name"] != nm:   # toma nueva: exposición por tipo; mismo nombre = se queda la del plan
+                  s["name"] = nm; s["exposure"] = 0.35 if nm in ("faro", "calavera", "emblema") else 0.1
           nombres = [s["name"] for s in p["shots"]]
           assert all(nombres[k] != nombres[k + 1] for k in range(len(nombres) - 1)), nombres
           json.dump(p, open("plan.json", "w"), indent=1)

@@ -63,3 +63,6 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   deja los últimos 20 edits y reescribe la rama renders. Si todas las canciones válidas se usaron en los últimos 10, se repite la más antigua.
 - NCS exige cookie de invitado (sin ella 403) y da ~3 descargas por cookie: bajar con cookie nueva por canción + actions/cache "ncs-".
 - Modelos sin bombillas (AE86): "luces_zona" en modelos.json hace brillar el reflector (blanco adelante, rojo atrás, solo arriba de z_min).
+- Llantas aplastadas (2-dic-2026): el abombado movía cada vértice +-2.6 cm según de qué lado del centro estaba -> la banda se
+  PARTÍA en dos en el piso (se vio en el reveal del AE86). Toda deformación debe ser continua (sin saltos por umbral). retocar.yml
+  ya no cambia la exposición si la toma se re-renderiza con el mismo nombre.

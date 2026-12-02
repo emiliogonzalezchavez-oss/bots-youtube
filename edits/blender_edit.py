@@ -163,14 +163,18 @@ def aplastar_llantas():
         if o.data.users > 1:
             o.data = o.data.copy()
         mw = o.matrix_world; inv = mw.inverted()
-        cy = (mw @ Vector(o.bound_box[0]).lerp(Vector(o.bound_box[6]), 0.5)).y
+        ys = [(mw @ Vector(c)).y for c in o.bound_box]
+        cy = (max(ys) + min(ys)) / 2; hw = max((max(ys) - min(ys)) / 2, 1e-4)
         for v in o.data.vertices:
             w = mw @ v.co
             if w.z < 0.12:
                 if w.z < 0.003:
                     w.z = 0.003                                    # parche plano pegado al piso
-                bulge = ((0.12 - max(w.z, 0.0)) / 0.12) ** 1.5 * 0.026   # costado abombado (hasta 2.6 cm)
-                w.y += bulge if w.y > cy else -bulge
+                # costado abombado (hasta 1.5 cm) CONTINUO a lo ancho: el centro de la banda no se mueve y los
+                # costados salen poco a poco. Antes era +-2.6 cm según el lado del centro -> la banda se partía en dos.
+                bulge = ((0.12 - max(w.z, 0.0)) / 0.12) ** 1.5 * 0.015
+                t = max(-1.0, min(1.0, (w.y - cy) / hw))
+                w.y += bulge * t * abs(t)
                 v.co = inv @ w
                 n += 1
     print("LLANTAS aplastadas, vertices:", n)
