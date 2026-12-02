@@ -61,5 +61,36 @@
   "escenario": "exterior",
   "formato": "normal",
   "lugar": "beach_parking"
+ },
+ {
+  "fecha": "2026-12-02 02:13",
+  "modelo": "a5737bf3cc9b4179a6e5ebe173ff70d9",
+  "livery": "panda",
+  "color": "blanco",
+  "cancion": "NXGHT!, SH3RWIN, Scythermane - DANÇA DO VERÃO",
+  "gancho": "popup",
+  "tomas": [
+   "popup",
+   "calavera",
+   "linea",
+   "rueda",
+   "reveal34",
+   "faro",
+   "perfil",
+   "rueda_gira",
+   "frente34",
+   "rueda",
+   "trasera",
+   "linea",
+   "cenital_gira",
+   "calavera",
+   "perfil",
+   "faro",
+   "frente34",
+   "popup"
+  ],
+  "escenario": "estudio",
+  "formato": "normal",
+  "lugar": null
  }
 ]
