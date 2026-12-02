@@ -72,3 +72,5 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   Con la llanta bien centrada el AE86 ya no puede girar las delanteras sin chocar (DIRECCION -> 0).
 - resultados.csv (2-dic-2026): notas con comas sin comillas rompieron el CSV y un script lo truncó y se subió. Escribir SIEMPRE con
   el módulo csv, validar (filas y columnas) ANTES de commit. Vistas públicas sin navegador: stats_videos.yml (YT_API_KEY).
+- Horarios (2-dic-2026): los cron de ESTE repo dejaron de disparar desde el 29-nov (ni uno cada 15 min de prueba); los de
+  bot-youtube sí funcionan. Causa no encontrada. No fiarse de schedule aquí: comprobar con runs?event=schedule.
