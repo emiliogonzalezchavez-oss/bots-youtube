@@ -1281,8 +1281,12 @@ if ZONA:   # modelos sin bombillas (AE86): el reflector detrás de la mica brill
         Lk(fr.outputs[0], col.inputs[0]); Lk(col.outputs[2], _p.inputs["Emission Color"])
         fz = nt_.nodes.new("ShaderNodeMapRange"); fz.inputs["To Min"].default_value = ZONA.get("atras", 4.0); fz.inputs["To Max"].default_value = ZONA.get("frente", 6.0)
         Lk(fr.outputs[0], fz.inputs["Value"])
+        # solo a la altura de faros/calaveras: las direccionales de la defensa (más abajo) quedan apagadas
+        alto = nt_.nodes.new("ShaderNodeMath"); alto.operation = "GREATER_THAN"; alto.inputs[1].default_value = ZONA.get("z_min", 0.6)
+        Lk(sx.outputs["Z"], alto.inputs[0])
+        zg = nt_.nodes.new("ShaderNodeMath"); zg.operation = "MULTIPLY"; Lk(fz.outputs["Result"], zg.inputs[0]); Lk(alto.outputs[0], zg.inputs[1])
         mul = nt_.nodes.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; mul.inputs[1].default_value = 1.0
-        Lk(fz.outputs["Result"], mul.inputs[0]); Lk(mul.outputs[0], _p.inputs["Emission Strength"])
+        Lk(zg.outputs[0], mul.inputs[0]); Lk(mul.outputs[0], _p.inputs["Emission Strength"])
         LUCES.append((mul.inputs[1], 1.0))
         print("LUCES POR ZONA en", _m.name)
 
