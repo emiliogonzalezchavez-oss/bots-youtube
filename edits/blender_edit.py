@@ -264,7 +264,14 @@ def cambiar_llantas():
         e1t = e1t - at * (e1t @ at); e1t /= np.linalg.norm(e1t); e2t = np.cross(at, e1t)
         for o in elegido:
             no = o.copy(); no.data = o.data.copy(); link(no); no.name = f"Tire_real_{i}"
-            co = vcos(o); d = co - cs; z = d @ as_; rad = d - np.outer(z, as_); r = np.linalg.norm(rad, axis=1) + 1e-9
+            co = vcos(o); d = co - cs; z = d @ as_; rad = d - np.outer(z, as_)
+            # cada pieza CONCÉNTRICA al eje: en el pack el disco del costado (letras) viene ~1.3 cm descentrado y, según
+            # cómo cae el eje en cada rueda, quedaba abajo y se asomaba bajo la banda como una segunda llanta (AE86 dic-2026)
+            p1, p2 = rad @ e1s, rad @ e2s
+            rad = rad - np.outer((p1.max() + p1.min()) / 2, e1s) - np.outer((p2.max() + p2.min()) / 2, e2s)
+            if i == 0:
+                print(f"LLANTA pieza {o.name}: descentrada {1000 * math.hypot((p1.max() + p1.min()) / 2, (p2.max() + p2.min()) / 2):.1f} mm -> centrada")
+            r = np.linalg.norm(rad, axis=1) + 1e-9
             u1 = (rad @ e1s) / r; u2 = (rad @ e2s) / r
             r2 = in_t + (r - in_s) * (out_t - in_t) / (out_s - in_s)
             z2 = z * (w_t / w_s)

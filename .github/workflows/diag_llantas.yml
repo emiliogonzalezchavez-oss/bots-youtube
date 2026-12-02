@@ -5,7 +5,7 @@ on:
       base_run: { description: "run de edits con plan y modelo", required: true }
       toma: { description: "índice de toma", default: "4" }
       samples: { description: "samples del still", default: "48" }
-permissions: { contents: read, actions: read }
+permissions: { contents: write, actions: read }
 env:
   BLENDER_URL: https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz
 jobs:
@@ -32,5 +32,9 @@ jobs:
             --uid "$UID_" --front "$FRONT" $GIRAR --out salida --still --samples ${{ inputs.samples }} > log.txt 2>&1 || true
           grep -E "DIAG|LLANTA|DIRECCION|COCHE|APOYO|rror" log.txt | head -150
           ls -la salida || true
-      - uses: actions/upload-artifact@v4
-        with: { name: diag, path: "salida/\nlog.txt" }
+      - name: Guardar still en la rama renders (diag-*)
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git fetch -q origin renders:renders && git switch -q renders
+          D=diag-$(date -u +%Y%m%d-%H%M); mkdir -p "$D"; cp salida/*.jpg salida/*.png "$D"/ 2>/dev/null || true; cp log.txt "$D"/
+          git add "$D"; git commit -qm "diag $D"; git push -q origin renders; echo "$D"
