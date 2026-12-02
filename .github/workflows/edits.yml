@@ -1,7 +1,9 @@
 name: Edit de coche (Blender)
 
 on:
-  # (render diario apagado el 30-nov: no se renderizan más edits hasta que el dueño apruebe el primero; correrlo a mano)
+  schedule:            # 2 edits al día (cada uno ~5 h; uno a la vez por la concurrencia de abajo). Subir: solo con aprobación del dueño
+    - cron: "17 6 * * *"
+    - cron: "17 18 * * *"
   push:
     paths: ["edits/disparar.txt"]   # cambiar este archivo = render completo de un coche al azar
   workflow_dispatch:
@@ -30,6 +32,10 @@ on:
       formato:
         description: "normal | transformacion (de serie a tuneado en el drop) | dia_noche (solo exterior)"
         default: "normal"
+
+concurrency:          # nunca dos edits a la vez (si no, los montajes quedan en fila detrás de los pedazos del otro)
+  group: edits-render
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -110,10 +116,9 @@ jobs:
               return None
           H = json.load(open("edits/historial.json")) if os.path.exists("edits/historial.json") else []
           usadas = {h.get("cancion") for h in H[-10:]}
-          mejor = None
+          mejor, validas_usadas = None, []
           for i, m in enumerate(json.load(open("edits/musica.json"))):
-              if m["nombre"] in usadas:
-                  print("usada hace poco:", m["nombre"]); continue
+              reciente = m["nombre"] in usadas
               f = bajar_ncs(m, i)
               if not f:
                   print("no bajó", m["nombre"]); continue
@@ -124,8 +129,14 @@ jobs:
               # la MÁS FAMOSA (vistas en YouTube) y adictiva (golpe del drop) de las que cumplen las reglas
               import math
               fama = math.log10(m.get("vistas", 0) + 10) * (1 + min(p.get("salto_graves", 1), 60) / 60)
-              if p.get("valida") and (mejor is None or fama > mejor[0]):
+              if p.get("valida") and reciente:
+                  validas_usadas.append((fama, f, m)); print("válida pero usada hace poco:", m["nombre"])
+              elif p.get("valida") and (mejor is None or fama > mejor[0]):
                   mejor = (fama, f, m)
+          if not mejor and validas_usadas:   # todas las válidas salieron hace poco: la que lleva más tiempo sin usarse
+              orden = [h.get("cancion") for h in H]
+              mejor = min(validas_usadas, key=lambda x: max([k for k, c in enumerate(orden) if c == x[2]["nombre"]] or [-1]))
+              print("AVISO: se repite canción (no hay más válidas sin usar):", mejor[2]["nombre"])
           assert mejor, "ninguna canción cumple las reglas (130-160 BPM, drop 3-5 s, inicio con energía, sin saturar)"
           shutil.copy(mejor[1], "musica.mp3"); json.dump(mejor[2], open("musica_info.json", "w"), ensure_ascii=False)
           print("ELEGIDA:", mejor[2]["nombre"])

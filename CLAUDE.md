@@ -58,3 +58,8 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
 - Edits v2 (dic-2026): revisar SIEMPRE la hoja de cada edit aunque pase verificar_edit.py: así salieron tomas casi negras (AE86 panda:
   emblema/frente), la placa a pantalla completa (toma "emblema", ya quitada) y piso mojado (HDRI beach_parking, quitado).
   Renders de uno en uno: si hay otro run en fila, el montaje espera detrás de todos sus pedazos (FIFO). retocar.yml re-renderiza solo tomas malas.
+- Ritmo (2-dic-2026, pedido del dueño): edits.yml corre solo 2 veces al día (6:17 y 18:17 UTC, concurrencia "edits-render": uno a la vez).
+  Se suben 1 al día SOLO con aprobación del dueño (bot-youtube: subir_nightshift.yml, input carpeta). limpiar_renders.yml (lunes)
+  deja los últimos 20 edits y reescribe la rama renders. Si todas las canciones válidas se usaron en los últimos 10, se repite la más antigua.
+- NCS exige cookie de invitado (sin ella 403) y da ~3 descargas por cookie: bajar con cookie nueva por canción + actions/cache "ncs-".
+- Modelos sin bombillas (AE86): "luces_zona" en modelos.json hace brillar el reflector (blanco adelante, rojo atrás, solo arriba de z_min).
