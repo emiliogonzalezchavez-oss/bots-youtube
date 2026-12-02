@@ -66,3 +66,7 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
 - Llantas aplastadas (2-dic-2026): el abombado movía cada vértice +-2.6 cm según de qué lado del centro estaba -> la banda se
   PARTÍA en dos en el piso (se vio en el reveal del AE86). Toda deformación debe ser continua (sin saltos por umbral). retocar.yml
   ya no cambia la exposición si la toma se re-renderiza con el mismo nombre.
+- Llanta del pack descentrada (2-dic-2026): el centro salía del PROMEDIO de vértices (sesgado por las letras) -> piezas
+  2-2.8 cm fuera del eje y el disco del costado se asomaba bajo la banda como "segunda llanta". Ahora cada pieza se centra por
+  su bbox en el plano. diag_llantas.yml (DIAG_LLANTAS=1) lista lo que hay junto a cada rueda y guarda un still en renders/diag-*.
+  Con la llanta bien centrada el AE86 ya no puede girar las delanteras sin chocar (DIRECCION -> 0).
