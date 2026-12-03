@@ -154,5 +154,35 @@
   "escenario": "exterior",
   "formato": "normal",
   "lugar": "camdeboo_road"
+ },
+ {
+  "fecha": "2026-12-03 14:14",
+  "modelo": "d01b254483794de3819786d93e0e1ebf",
+  "livery": "guards_red",
+  "color": "rojo",
+  "cancion": "MUPP - X2",
+  "gancho": "rueda_lenta",
+  "tomas": [
+   "rueda_lenta",
+   "linea",
+   "faro",
+   "calavera",
+   "reveal34",
+   "calavera",
+   "orbita90",
+   "faro",
+   "cenital_gira",
+   "rueda_gira",
+   "perfil",
+   "rueda",
+   "frente",
+   "linea",
+   "trasera",
+   "calavera",
+   "rueda_lenta"
+  ],
+  "escenario": "estudio",
+  "formato": "normal",
+  "lugar": null
  }
 ]
