@@ -124,5 +124,35 @@
   "escenario": "estudio",
   "formato": "normal",
   "lugar": null
+ },
+ {
+  "fecha": "2026-12-03 01:43",
+  "modelo": "a5737bf3cc9b4179a6e5ebe173ff70d9",
+  "livery": "panda",
+  "color": "blanco",
+  "cancion": "NXGHT!, SH3RWIN, Scythermane - DANÇA DO VERÃO",
+  "gancho": "popup",
+  "tomas": [
+   "popup",
+   "linea",
+   "rueda",
+   "calavera",
+   "reveal34",
+   "calavera",
+   "orbita90",
+   "linea",
+   "frente34",
+   "faro",
+   "trasera",
+   "rueda",
+   "perfil",
+   "rueda_gira",
+   "frente34",
+   "calavera",
+   "popup"
+  ],
+  "escenario": "exterior",
+  "formato": "normal",
+  "lugar": "camdeboo_road"
  }
 ]
