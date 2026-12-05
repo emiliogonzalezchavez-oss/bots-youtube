@@ -184,5 +184,38 @@
   "escenario": "estudio",
   "formato": "normal",
   "lugar": null
+ },
+ {
+  "fecha": "2026-12-05 22:07",
+  "modelo": "b7616ec43ecf4ffd8ed810d94f15eea6",
+  "livery": "gt3_blanco",
+  "color": "blanco",
+  "cancion": "NXGHT!, SH3RWIN, Scythermane - DANÇA DO VERÃO",
+  "gancho": "faro_on",
+  "tomas": [
+   "faro_on",
+   "rueda",
+   "linea",
+   "calavera",
+   "reveal34",
+   "linea",
+   "perfil",
+   "calavera",
+   "trasera",
+   "faro",
+   "orbita90",
+   "rueda_gira",
+   "frente34",
+   "rueda",
+   "frente",
+   "linea",
+   "perfil",
+   "calavera",
+   "trasera",
+   "faro_on"
+  ],
+  "escenario": "exterior",
+  "formato": "normal",
+  "lugar": "rooftop_night"
  }
 ]
