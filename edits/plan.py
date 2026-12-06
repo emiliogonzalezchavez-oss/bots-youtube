@@ -261,6 +261,21 @@ formula = {"duracion_s": dur, "frames": int(sum(s["frames"] for s in shots)), "d
            "compases": nb, "cortes": len(shots) - 1, "toma_min_s": round(min(s["frames"] for s in shots) / FPS, 3),
            "error_corte_frames": round(err * FPS, 2), "gancho_s": round(shots[0]["frames"] / FPS, 3),
            "flashes": sum("flash" in s["fx"] for s in shots), "loop": shots[0]["name"] == shots[-1]["name"], "color": COLOR}
+# misma toma repetida = siempre otro ángulo (costado y/o sentido): antes la alternancia de dirección pisaba el "3a vez al revés"
+_usados = {}
+for s_ in shots[1:-1]:
+    if s_["name"] in ("reveal34", "orbita90", "cenital_gira"):
+        continue
+    u_ = _usados.setdefault(s_["name"], set())
+    for cambio in ("nada", "invertir", "lado", "invertir"):
+        if cambio == "invertir":
+            s_["invertir"] = not s_.get("invertir", False)
+        elif cambio == "lado":
+            if s_.get("lado") == "der": s_.pop("lado")
+            else: s_["lado"] = "der"
+        if (s_.get("lado"), bool(s_.get("invertir"))) not in u_:
+            break
+    u_.add((s_.get("lado"), bool(s_.get("invertir"))))
 plan = {"fps": FPS, "music": A.mp3, "start": round(mejor["t0"], 4), "duracion": dur, "tempo": round(tempo, 1),
         "drop": formula["drop_t"], "escenario": A.esc, "color": COLOR, "formato": A.formato, "gancho": hook,
         "exposure": 0.0 if A.esc == "estudio" else 0.0, "hdri_rot": rnd.randint(0, 359), "superres": 1.0,   # 1.2x subía el render a ~5 h por edit (11 min por frame): no cabe
