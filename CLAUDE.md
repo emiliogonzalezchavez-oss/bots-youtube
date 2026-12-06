@@ -35,7 +35,9 @@ Regla del dueño: si un modelo no es lo bastante bueno para verse real, NO se us
 - IA gratis en Actions (nov 2026): GitHub Models está RETIRADO (30-jul-2026, responde "OK" texto plano); Gemini gratis NO tiene
   búsqueda en Google (grounding = 429) y Gemini 2.5 se apagó (16-oct-2026). Ni Sabías verifica el dato con cita literal de Wikipedia.
   Antes de usar cualquier API, buscar si sigue viva (no fiarse de lo que uno "sabe").
-- Subidas: NADA se sube a ningún canal sin que el dueño apruebe el edit. El uploader de Clipazo (bot-youtube) está desactivado.
+- Subidas (6-dic-2026, pedido del dueño): los edits de Nightshift Garage se suben SOLOS sin pedirle autorización. La tarea programada
+  "Revisar y subir edits" (6:37 y 18:37 hora MX) revisa cada edit nuevo de cerca y sube los buenos; los malos NO se suben.
+  Otros canales: nada se sube sin aprobación. El uploader de Clipazo (bot-youtube) está desactivado.
 - Antes de usar un coche nuevo: investigar cómo se ve modificado/deportivo y llenar `estilos` en modelos.json.
 - Revisar SIEMPRE de cerca: faros/calaveras (micas = vidrio transparente, solo brillan LEDs/DRL, direccionales y reversa
   apagadas, rojo puro sin rosa), reflejos de la pintura (no plástico, no lavada), llantas tocando el piso, cámara nunca dentro del coche.
@@ -59,7 +61,8 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   emblema/frente), la placa a pantalla completa (toma "emblema", ya quitada) y piso mojado (HDRI beach_parking, quitado).
   Renders de uno en uno: si hay otro run en fila, el montaje espera detrás de todos sus pedazos (FIFO). retocar.yml re-renderiza solo tomas malas.
 - Ritmo (2-dic-2026, pedido del dueño): edits.yml corre solo 2 veces al día (6:17 y 18:17 UTC, concurrencia "edits-render": uno a la vez).
-  Se suben 1 al día SOLO con aprobación del dueño (bot-youtube: subir_nightshift.yml, input carpeta). limpiar_renders.yml (lunes)
+  Se suben solos tras revisión (bot-youtube: subir_nightshift.yml, input carpeta). Las subidas esperan en cola detrás de los
+  pedazos de render (límite de 20 jobs de la cuenta) y pueden tardar horas en arrancar. limpiar_renders.yml (lunes)
   deja los últimos 20 edits y reescribe la rama renders. Si todas las canciones válidas se usaron en los últimos 10, se repite la más antigua.
 - NCS exige cookie de invitado (sin ella 403) y da ~3 descargas por cookie: bajar con cookie nueva por canción + actions/cache "ncs-".
 - Modelos sin bombillas (AE86): "luces_zona" en modelos.json hace brillar el reflector (blanco adelante, rojo atrás, solo arriba de z_min).
@@ -72,5 +75,5 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   Con la llanta bien centrada el AE86 ya no puede girar las delanteras sin chocar (DIRECCION -> 0).
 - resultados.csv (2-dic-2026): notas con comas sin comillas rompieron el CSV y un script lo truncó y se subió. Escribir SIEMPRE con
   el módulo csv, validar (filas y columnas) ANTES de commit. Vistas públicas sin navegador: stats_videos.yml (YT_API_KEY).
-- Horarios (2-dic-2026): los cron de ESTE repo dejaron de disparar desde el 29-nov (ni uno cada 15 min de prueba); los de
-  bot-youtube sí funcionan. Causa no encontrada. No fiarse de schedule aquí: comprobar con runs?event=schedule.
+- Horarios (2-dic-2026): los cron de ESTE repo no dispararon del 29-nov al 2-dic; volvieron solos el 3-dic. Causa no encontrada.
+  Comprobar con runs?event=schedule. Las tareas programadas de Claude corren en sesiones aparte: lo que manden ahí no llega aquí.
