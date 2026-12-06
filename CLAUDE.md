@@ -83,3 +83,6 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
 - Look (6-dic-2026): subir la exposición (+0.1..+0.4 y gamma a mediana 85) dejó los edits lavados, planos y naranjas: el dueño
   dijo que bajó DRÁSTICAMENTE la calidad. Volvió el look de nov (exposición -0.15..-0.5, contraste 1.08-1.10, saturación 1.12-1.15,
   viñeta PI/5). Las métricas (nitidez/brillo) NO miden esto: comparar SIEMPRE lado a lado con los edits viejos antes de cambiar el look.
+- Patinar (6-dic-2026): el dueño vio los coches "deslizándose como en hielo": travelling de lado con el coche quieto y ruedas
+  sin girar, ruedas girando con el coche quieto (rueda_gira/rueda_lenta) y en exterior el piso del HDRI (infinito) no se mueve
+  con la cámara. Ahora: estudio = cámara en arco alrededor del coche; exterior = cámara fija (paneo + zoom); sin ruedas girando.

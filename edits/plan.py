@@ -152,11 +152,11 @@ if A.hist and os.path.exists(A.hist):
 ult = hist[-1] if hist else {}
 evitar = {x for x in A.evitar.split(",") if x}
 
-HOOKS = ["faro_on", "calavera_on", "rueda_lenta"] + (["popup"] if A.popups else [])
+HOOKS = ["faro_on", "calavera_on"] + (["popup"] if A.popups else [])   # sin rueda_lenta: rueda girando con el coche quieto = patina
 DETALLES = ["faro", "rueda", "calavera", "linea"]   # "emblema" fuera: encuadraba la placa (texto) o la nariz negra
 ABIERTAS = ["frente34", "perfil", "trasera", "frente"]
 ESPECIALES = ["orbita90", "cenital_gira"] if A.esc == "estudio" else ["orbita90"]   # cenital con HDRI: piso estirado, coche flotando
-DET_POST = DETALLES + ["rueda_gira"]
+DET_POST = list(DETALLES)   # sin rueda_gira (6-dic-2026: rueda girando con el coche quieto se ve como coche en hielo)
 DESLIZA = {"faro", "calavera", "rueda", "emblema", "linea", "perfil", "trasera", "rueda_gira", "faro_on", "calavera_on", "rueda_lenta"}
 # 6-dic-2026: de vuelta al look de nov (oscuro, color profundo, contraste): +0.1..+0.4 dejó los edits lavados y planos
 EXPO = {"faro": -0.3, "faro_on": -0.3, "calavera": -0.5, "calavera_on": -0.5, "popup": -0.3, "perfil": -0.3,
@@ -164,7 +164,7 @@ EXPO = {"faro": -0.3, "faro_on": -0.3, "calavera": -0.5, "calavera_on": -0.5, "p
 
 
 def armar():
-    hooks = [h for h in HOOKS if h not in evitar and h != ult.get("gancho")] or HOOKS
+    hooks = [h for h in HOOKS if h not in evitar and h != ult.get("gancho")] or [h for h in HOOKS if h not in evitar] or HOOKS
     hook = "popup" if A.popups else rnd.choice(hooks)   # los pop-ups subiendo y encendiéndose son el mejor gancho
     base_hook = {"faro_on": "faro", "calavera_on": "calavera", "rueda_lenta": "rueda", "popup": "faro"}[hook]
     dets = [x for x in DETALLES if x not in evitar and x != base_hook]

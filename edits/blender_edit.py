@@ -1644,8 +1644,32 @@ def toma(c0, c1, m0, m1, lens=(85, 85), f=2.8, ease=True):
         c0 = (c0[0], c0[1], max(c0[2], 1.1)); c1 = (c1[0], c1[1], max(c1[2], 1.1))
     dz = PLAN.get("mira_dz", 0.0)   # mover el punto de mira (p.ej. banner: el coche sube en el cuadro sin estirar nada)
     m0 = (m0[0], m0[1], m0[2] + dz); m1 = (m1[0], m1[1], m1[2] + dz)
+    # 6-dic-2026 "los coches se deslizan como en hielo": un travelling de lado con el coche quieto y las ruedas sin girar se lee
+    # como coche patinando. En exterior además el piso del HDRI está en el infinito y no se mueve con la cámara.
+    #  - exterior: la cámara NO se traslada (solo paneo + zoom): coche y piso del HDRI se mueven igual
+    #  - estudio: la cámara gira en ARCO alrededor del coche (se lee como cámara orbitando, no como coche moviéndose)
+    camino = None
+    if ESC == "exterior":
+        c1 = c0; lens = (lens[0], lens[1] * 1.12 if lens[1] >= lens[0] else lens[1])
+    else:
+        cc = ((m0[0] + m1[0]) / 2, (m0[1] + m1[1]) / 2)
+        def pol(c):
+            return math.hypot(c[0] - cc[0], c[1] - cc[1]), math.atan2(c[1] - cc[1], c[0] - cc[0]), c[2]
+        r0, a0, z0 = pol(c0); r1, a1, z1 = pol(c1)
+        da = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
+        camino = []
+        for j in range(13):
+            u = j / 12; e = u * u * (3 - 2 * u)           # ease in/out sobre el arco
+            r_, a_, z_ = r0 + (r1 - r0) * e, a0 + da * e, z0 + (z1 - z0) * e
+            camino.append((cc[0] + r_ * math.cos(a_), cc[1] + r_ * math.sin(a_), z_))
+        if any(dentro(q) for q in camino):
+            camino = None                                  # el arco tocaría el coche: recta normal
+    if camino:
+        for j, q in enumerate(camino):
+            cam.location = q; cam.keyframe_insert("location", frame=1 + round((N - 1) * j / 12))
     for fr, cl, ml in ((1, c0, m0), (N, c1, m1)):
-        cam.location = cl; cam.keyframe_insert("location", frame=fr)
+        if not camino:
+            cam.location = cl; cam.keyframe_insert("location", frame=fr)
         mira.location = ml; mira.keyframe_insert("location", frame=fr)
     lm = PLAN.get("lente_mult", 1.0)   # <1 = más abierto (p.ej. banner con el coche chico y el piso desvaneciéndose)
     cd.lens = lens[0] * lm; cd.keyframe_insert("lens", frame=1)
@@ -1654,7 +1678,7 @@ def toma(c0, c1, m0, m1, lens=(85, 85), f=2.8, ease=True):
     for ob in (cam, mira, cd):
         for fc in ob.animation_data.action.fcurves:
             for kp in fc.keyframe_points:
-                kp.interpolation = "BEZIER" if ease else "LINEAR"
+                kp.interpolation = "LINEAR" if (camino and ob is cam) else ("BEZIER" if ease else "LINEAR")   # el arco ya trae su ease
                 kp.easing = "EASE_IN_OUT"
 
 
@@ -1674,8 +1698,13 @@ def orbita(r, z, a0, a1, mira_, lens, f):
     """recorrido circular alrededor del coche (de a0 a a1 grados), con keyframes intermedios"""
     if SHOT.get("invertir"):
         a0, a1 = a1, a0
-    if ESC == "exterior":
-        z = max(z, 1.1)
+    if ESC == "exterior":   # en locación la cámara no se traslada (el piso del HDRI no se mueve): paneo corto + zoom
+        z = max(z, 1.1); a = math.radians((a0 + a1) / 2)
+        cam.location = (math.cos(a) * r, math.sin(a) * r, z); cam.keyframe_insert("location", frame=1)
+        mira.location = mira_; mira.keyframe_insert("location", frame=1)
+        cd.lens = lens; cd.keyframe_insert("lens", frame=1); cd.lens = lens * 1.15; cd.keyframe_insert("lens", frame=N)
+        cd.dof.aperture_fstop = f
+        return
     k = 6
     for j in range(k + 1):
         a = math.radians(a0 + (a1 - a0) * TOMA_FX * j / k)
