@@ -86,3 +86,5 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
 - Patinar (6-dic-2026): el dueño vio los coches "deslizándose como en hielo": travelling de lado con el coche quieto y ruedas
   sin girar, ruedas girando con el coche quieto (rueda_gira/rueda_lenta) y en exterior el piso del HDRI (infinito) no se mueve
   con la cámara. Ahora: estudio = cámara en arco alrededor del coche; exterior = cámara fija (paneo + zoom); sin ruedas girando.
+- Alerón procedural (6-dic-2026): cajas + perfil hechos en código se vieron FALSOS (placas grises que reflejan el softbox,
+  demasiado grande). No usar; poner alerones de modelos reales CC BY o coches que ya traen alerón.

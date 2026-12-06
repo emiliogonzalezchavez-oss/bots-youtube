@@ -35,7 +35,7 @@
    "bajar": 0.06,
    "camber": 4.0,
    "ancho": 0.015,
-   "aleron": true,
+   "aleron": false,
    "aleron_alto": 0.24,
    "splitter": true,
    "polarizado": true,
