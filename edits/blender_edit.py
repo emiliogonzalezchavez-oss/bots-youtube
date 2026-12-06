@@ -291,6 +291,106 @@ def cambiar_llantas():
 
 
 cambiar_llantas()
+
+# ------------------------------------------------------------------ MODS de postura (6-dic-2026: el dueño quiere coches MODIFICADOS)
+try:
+    _MJ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "modelos.json")))
+except Exception:
+    _MJ = []
+MODS = dict(next((x.get("mods", {}) for x in _MJ if x.get("uid") == A.uid), {}))
+MODS.update(PLAN.get("mods", {}))
+print("MODS", json.dumps(MODS))
+
+
+def mods_postura():
+    """stance: rines más afuera (ancho), camber negativo y suspensión baja hasta casi tocar la salpicadera.
+    Se suben las ruedas dentro de los arcos y luego baja todo el coche: las llantas siguen en el piso y la carrocería queda abajo."""
+    bajar, camber, ancho = float(MODS.get("bajar", 0)), float(MODS.get("camber", 0)), float(MODS.get("ancho", 0))
+    if not (bajar or camber or ancho):
+        return
+    from mathutils.bvhtree import BVHTree
+    bpy.context.view_layer.update()
+    a0, b0 = bbox_robusto(objs); L0, W0, H0 = b0 - a0
+    KT = ("tire", "tyre", "rubber", "llanta", "neum", "reifen")
+    rue = []
+    for o in meshes(objs):
+        t = txt_(o)
+        if any(k in t for k in ("wheel", "tire", "tyre", "rim", "rueda", "llanta", "disc")) and \
+                not any(k in t for k in ("caliper", "brake_c", "steer", "volante", "arch", "well", "fender", "cover", "spare")):
+            a, b = bbox([o]); d = b - a
+            if d.x < L0 * 0.3 and d.y < W0 * 0.45 and 0.2 < d.z < H0 * 0.75:
+                rue.append(o)
+    grupos = []
+    for o in rue:
+        c = sum(bbox([o]), Vector()) / 2
+        g = next((g_ for g_ in grupos if (g_[0] - c).length < 0.35), None)
+        if g: g[1].append(o)
+        else: grupos.append([c, [o]])
+    for g in grupos:
+        g[1] += [o for o in meshes(objs) if o not in rue and o not in g[1] and any(k in txt_(o) for k in ("caliper", "brake", "disc", "rotor", "freno"))
+                 and (sum(bbox([o]), Vector()) / 2 - g[0]).length < 0.4]
+    mov = [o for g in grupos for o in g[1]]
+    if len(grupos) != 4:
+        print("MODS postura: no encontré 4 ruedas (", len(grupos), ") -> sin stance"); return
+
+    def mover(obs, M):
+        st = set(obs)
+        for o in obs:
+            q = o.parent
+            while q is not None and q not in st:
+                q = q.parent
+            if q is None:                       # solo los de arriba de la jerarquía (los hijos se mueven con su padre)
+                o.matrix_world = M @ o.matrix_world
+        bpy.context.view_layer.update()
+
+    for c, obs in grupos:
+        lado = 1 if c.y > 0 else -1
+        if ancho:
+            mover(obs, Matrix.Translation((0, lado * ancho, 0)))
+        if camber:
+            ll = [o for o in obs if any(k in txt_(o) for k in KT)] or obs
+            a, b = bbox(ll)
+            piv = Vector(((a.x + b.x) / 2, (a.y + b.y) / 2, a.z))      # gira sobre el contacto: la llanta sigue en el piso
+            mover(obs, Matrix.Translation(piv) @ Matrix.Rotation(lado * math.radians(camber), 4, "X") @ Matrix.Translation(-piv))
+    hecho = 0.0
+    if bajar:
+        # hueco real entre la parte de arriba de cada llanta y la carrocería: rayos hacia arriba
+        dg = bpy.context.evaluated_depsgraph_get()
+        arboles = []
+        for o in meshes(objs):
+            if o in mov or any(k in txt_(o) for k in ("arch", "well", "liner", "interior", "seat", "engine", "under", "chassis", "exhaust",
+                                                       "susp", "shock", "spring", "axle", "strut", "glass", "window")):
+                continue
+            a, b = bbox([o])
+            if not any(a.x - 0.05 < g[0].x < b.x + 0.05 and a.y - 0.4 < g[0].y < b.y + 0.4 and b.z > g[0].z for g in grupos):
+                continue
+            me = o.evaluated_get(dg).to_mesh(); mw = o.matrix_world
+            arboles.append(BVHTree.FromPolygons([mw @ v.co for v in me.vertices], [tuple(pg.vertices) for pg in me.polygons]))
+            o.evaluated_get(dg).to_mesh_clear()
+        hueco = 9.0
+        for c, obs in grupos:
+            ll = [o for o in obs if any(k in txt_(o) for k in KT)] or obs
+            pts = []
+            for o in ll:
+                mw = o.matrix_world
+                pts += [mw @ v.co for v in o.data.vertices]
+            ztop = max(p_.z for p_ in pts)
+            arriba = [p_ for p_ in pts if p_.z > ztop - 0.05]
+            for p_ in arriba[:: max(1, len(arriba) // 300)]:
+                for t_ in arboles:
+                    hit = t_.ray_cast(p_ + Vector((0, 0, 0.001)), Vector((0, 0, 1)), 0.3)
+                    if hit[0] is not None:
+                        hueco = min(hueco, hit[3])
+        hecho = max(0.0, min(bajar, hueco - 0.010)) if hueco < 9 else bajar
+        if hecho:
+            mover(mov, Matrix.Translation((0, 0, hecho)))
+            car.location.z -= hecho
+            bpy.context.view_layer.update()
+        print(f"MODS postura: hueco llanta-salpicadera {hueco * 100:.1f} cm -> bajado {hecho * 100:.1f} cm (pedido {bajar * 100:.0f})")
+    print(f"MODS postura: camber {camber} grados, rines {ancho * 100:.1f} cm más afuera")
+
+
+mods_postura()
 if not MANEJO_SHOT:
     aplastar_llantas()
     bpy.context.view_layer.update()
@@ -424,6 +524,11 @@ LIVERIES = {
     "naranja_bronce": dict(pintura=(0.85, 0.22, 0.0), metal=0.1, rin=(0.42, 0.26, 0.07), rin_metal=1.0, caliper=(0.01, 0.01, 0.01), franjas="ninguna", techo=False),
     "blanco_bronce": dict(pintura=(0.80, 0.81, 0.82), metal=0.0, rin=(0.42, 0.26, 0.07), rin_metal=1.0, caliper=(0.6, 0.01, 0.01), franjas="ninguna", techo=False),
     "naranja":      dict(pintura=(0.90, 0.13, 0.0), metal=0.1, rin=(0.08, 0.08, 0.09), rin_metal=1.0, caliper=(0.01, 0.01, 0.01), franjas="lateral", franja=(0.01, 0.01, 0.01), techo=True),
+    # wraps de coche modificado (6-dic-2026): camaleón (película delgada: cambia de morado a verde/azul según el ángulo), mate, satinado
+    "camaleon":     dict(pintura=(0.025, 0.012, 0.06), metal=0.85, pelicula=(560.0, 1.65), rin=(0.42, 0.26, 0.07), rin_metal=1.0, caliper=(0.75, 0.55, 0.02), franjas="diagonal", franja=(0.008, 0.008, 0.008), techo="carbono"),
+    "nardo_mate":   dict(pintura=(0.20, 0.21, 0.22), metal=0.0, acabado="mate", rin=(0.015, 0.015, 0.015), rin_metal=0.3, caliper=(0.75, 0.55, 0.02), franjas="diagonal", franja=(0.45, 0.75, 0.02), techo="carbono"),
+    "satin_morado": dict(pintura=(0.11, 0.015, 0.30), metal=0.6, acabado="satin", rin=(0.62, 0.42, 0.11), rin_metal=1.0, caliper=(0.6, 0.01, 0.01), franjas="diagonal", franja=(0.008, 0.008, 0.008), techo="carbono"),
+    "cromo_negro":  dict(pintura=(0.06, 0.06, 0.07), metal=1.0, acabado="cromo", rin=(0.015, 0.015, 0.015), rin_metal=0.3, caliper=(0.6, 0.01, 0.01), franjas="ninguna", techo="carbono"),
 }
 try:
     MODELOS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "modelos.json")))
@@ -491,6 +596,17 @@ def color_fijo(p, col, metal, rough):
         nt.links.remove(l)
     p.inputs["Emission Strength"].default_value = 0.0
 
+def carbono_color(nt):
+    """tejido de fibra de carbono 2x2 (cuadros finos a 45°), color casi negro con matiz azul"""
+    tc = nt.nodes.new("ShaderNodeTexCoord"); tc.object = ref
+    mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Rotation"].default_value = (0, 0, math.radians(45))
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    ck = nt.nodes.new("ShaderNodeTexChecker"); ck.inputs["Scale"].default_value = 160.0
+    ck.inputs["Color1"].default_value = (0.010, 0.010, 0.012, 1); ck.inputs["Color2"].default_value = (0.045, 0.046, 0.052, 1)
+    nt.links.new(mp.outputs["Vector"], ck.inputs["Vector"])
+    return ck.outputs["Color"]
+
+
 def mascara_pintura(nt, cfg):
     """devuelve un socket 0..1: 1 = franja/techo (color secundario), 0 = pintura"""
     N_ = nt.nodes; Lk = nt.links.new
@@ -515,6 +631,13 @@ def mascara_pintura(nt, cfg):
     elif cfg.get("franjas") == "lateral":   # franja baja a lo largo del costado
         z = xyz.outputs["Z"]; x = xyz.outputs["X"]
         franja = op("MULTIPLY", op("MULTIPLY", banda(z, 0.27, 0.36), op("GREATER_THAN", any_, 0.45)), banda(x, B + 0.95, F - 1.05))
+    elif cfg.get("franjas") == "diagonal":   # vinil de carreras: dos cortes diagonales en cada costado (sin texto ni logos)
+        z = xyz.outputs["Z"]; x = xyz.outputs["X"]
+        un = N_.new("ShaderNodeMath"); un.operation = "MULTIPLY_ADD"; un.inputs[1].default_value = 0.9
+        Lk(z, un.inputs[0]); Lk(x, un.inputs[2]); u = un.outputs[0]
+        c0 = (B + F) / 2 - 0.35
+        lados = op("MULTIPLY", op("GREATER_THAN", any_, 0.45), banda(z, 0.22, H - 0.38))
+        franja = op("MULTIPLY", lados, op("MAXIMUM", banda(u, c0, c0 + 0.17), banda(u, c0 + 0.25, c0 + 0.31)))
     elif cfg.get("franjas") == "bajo":   # dos tonos: parte baja de otro color (estilo panda)
         franja = op("LESS_THAN", xyz.outputs["Z"], H * 0.36)
     if cfg.get("techo"):   # techo negro brillante
@@ -536,6 +659,16 @@ if LIV in LIVERIES:
             nt = m.node_tree
             franja, techo = mascara_pintura(nt, cfg)
             sock = None; mk_total = None
+            if cfg.get("pelicula"):   # camaleón: película delgada sobre base metálica oscura
+                try:
+                    p.inputs["Thin Film Thickness"].default_value, p.inputs["Thin Film IOR"].default_value = cfg["pelicula"]
+                except KeyError:
+                    print("AVISO: esta versión de Blender no tiene Thin Film (camaleón sin cambio de color)")
+            m["acabado"] = cfg.get("acabado", "mate" if cfg.get("mate") else "laca")
+            if m["acabado"] == "satin":
+                p.inputs["Roughness"].default_value = 0.32
+            elif m["acabado"] == "cromo":
+                p.inputs["Roughness"].default_value = 0.04
             for mk, col in ((franja, cfg.get("franja", (0.01, 0.01, 0.01))), (techo, (0.008, 0.008, 0.008))):
                 if mk is None:
                     continue
@@ -544,6 +677,8 @@ if LIV in LIVERIES:
                 if sock is None: mix.inputs[6].default_value = (*cfg["pintura"], 1)
                 else: nt.links.new(sock, mix.inputs[6])
                 mix.inputs[7].default_value = (*col, 1)
+                if mk is techo and cfg.get("techo") == "carbono":
+                    nt.links.new(carbono_color(nt), mix.inputs[7])
                 sock = mix.outputs[2]
                 if mk_total is None: mk_total = mk
                 else:
@@ -666,8 +801,9 @@ def pintura_real(m, p):
         mxr = _n(nt, "ShaderNodeMath", operation="MAXIMUM"); L_(salida, mxr.inputs[0]); L_(fm.outputs[0], mxr.inputs[1])
         salida = mxr.outputs[0]
     L_(salida, p.inputs["Coat Roughness"])
+    acab = m.get("acabado", "laca")
     if not p.inputs["Coat Weight"].is_linked:
-        p.inputs["Coat Weight"].default_value = 1.0
+        p.inputs["Coat Weight"].default_value = {"mate": 0.0, "satin": 0.25}.get(acab, 1.0)
     p.inputs["Coat IOR"].default_value = 1.5
     p.inputs["Specular IOR Level"].default_value = 0.12   # el brillo lo da la laca, no la base (quita la neblina gris)
 
@@ -752,6 +888,155 @@ for m in bpy.data.materials:
         p.inputs["Transmission Weight"].default_value = 1.0; p.inputs["Roughness"].default_value = 0.0
         p.inputs["IOR"].default_value = 1.45
         print("VENTANA", m.name, "oscura" if oscuro else "clara")
+
+# ------------------------------------------------------------------ MODS de carrocería, vidrios, luces y escape
+def mat_carbono(nombre="FibraCarbono"):
+    m = bpy.data.materials.get(nombre)
+    if m:
+        return m
+    m = bpy.data.materials.new(nombre); m.use_nodes = True; nt = m.node_tree; p = nt.nodes["Principled BSDF"]
+    nt.links.new(carbono_color(nt), p.inputs["Base Color"])
+    p.inputs["Roughness"].default_value = 0.35; p.inputs["Coat Weight"].default_value = 1.0; p.inputs["Coat Roughness"].default_value = 0.03
+    return m
+
+
+def _verts_carroceria():
+    import numpy as np
+    pts = []
+    for o in meshes(objs):
+        if not any(sl.material and sl.material.name in pintura for sl in o.material_slots):
+            continue
+        n = len(o.data.vertices); co = np.empty(n * 3, np.float32); o.data.vertices.foreach_get("co", co)
+        co = co.reshape(-1, 3); M = np.array(o.matrix_world)
+        pts.append(co @ M[:3, :3].T + M[:3, 3])
+    return np.concatenate(pts) if pts else np.zeros((0, 3))
+
+
+def _objeto(nombre, bm, mat, bevel=0.003):
+    import bmesh
+    bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+    me = bpy.data.meshes.new(nombre); bm.to_mesh(me); bm.free()
+    ob = link(bpy.data.objects.new(nombre, me)); ob.data.materials.append(mat)
+    for pg in me.polygons:
+        pg.use_smooth = True
+    bv = ob.modifiers.new("Bisel", "BEVEL"); bv.width = bevel; bv.segments = 2; bv.limit_method = "ANGLE"
+    wn = ob.modifiers.new("Normales", "WEIGHTED_NORMAL"); wn.keep_sharp = True
+    return ob
+
+
+def _caja(bm, x0, x1, y0, y1, z0, z1):
+    import bmesh
+    v = [bm.verts.new((x, y, z)) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
+    for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)):
+        bm.faces.new([v[i] for i in f])
+
+
+def mods_aero():
+    import bmesh, numpy as np
+    P = _verts_carroceria()
+    if len(P) < 100:
+        print("MODS aero: sin carrocería pintada"); return
+    carb = mat_carbono()
+    if MODS.get("aleron"):
+        # alerón GT: perfil alar de carbono sobre la tapa trasera, placas laterales y dos soportes
+        zona = P[(P[:, 0] > B + 0.10) & (P[:, 0] < B + 0.55) & (np.abs(P[:, 1]) < 0.35)]
+        if len(zona):
+            deck = float(np.percentile(zona[:, 2], 99))
+            h = float(MODS.get("aleron_alto", 0.24)); cuerda = 0.30; esp = 0.032; ang = math.radians(8)
+            span = min(W * 0.92, 1.75); xa = B + 0.12; za = deck + h
+            bm = bmesh.new(); prof = []
+            for i in range(17):   # perfil: borde de ataque redondo al frente (+x), cola fina atrás
+                t = i / 16; xx = t * cuerda; th = esp * (2.9 * math.sqrt(max(t, 1e-6)) - 1.26 * t - 3.5 * t * t + 2.8 * t ** 3 - 1.0 * t ** 4)
+                prof.append((xx, th))
+            # ala invertida (empuja hacia abajo): cara de arriba casi plana, la curva va abajo
+            prof = [(xx, th * 0.38) for xx, th in prof] + [(xx, -th * 0.62) for xx, th in reversed(prof[1:-1])]
+            secs = []
+            for yy in (-span / 2, span / 2):
+                fila = []
+                for xx, zz in prof:
+                    xr = cuerda - xx                                   # ataque hacia el frente
+                    X = xa + xr * math.cos(ang); Z = za + (zz + (cuerda - xr) * math.sin(ang))
+                    fila.append(bm.verts.new((X, yy, Z)))
+                secs.append(fila)
+            n = len(prof)
+            for i in range(n):
+                bm.faces.new((secs[0][i], secs[0][(i + 1) % n], secs[1][(i + 1) % n], secs[1][i]))
+            bm.faces.new(secs[0][::-1]); bm.faces.new(secs[1])
+            _objeto("AleronGT", bm, carb, 0.002)
+            bm = bmesh.new()
+            for sgn in (-1, 1):   # placas laterales
+                _caja(bm, xa - 0.04, xa + cuerda + 0.03, sgn * span / 2 - 0.004, sgn * span / 2 + 0.004, za - 0.10, za + 0.11)
+            for yy in (-0.32, 0.32):   # soportes (se meten 2 cm en la tapa)
+                zs = P[(np.abs(P[:, 1] - yy) < 0.05) & (P[:, 0] > xa) & (P[:, 0] < xa + cuerda)]
+                z0 = float(np.percentile(zs[:, 2], 95)) - 0.02 if len(zs) else deck - 0.02
+                _caja(bm, xa + 0.08, xa + 0.20, yy - 0.006, yy + 0.006, z0, za + 0.01)
+            _objeto("AleronPlacas", bm, carb, 0.002)
+            print(f"MODS aero: alerón GT a {h * 100:.0f} cm sobre la tapa (deck z={deck:.2f}), envergadura {span:.2f} m")
+    if MODS.get("splitter"):
+        # splitter: lámina de carbono bajo la defensa que sigue la forma del frente y sale 5 cm
+        fr = P[P[:, 0] > F - 0.45]
+        zb = float(np.percentile(fr[:, 2], 1))
+        bajo = fr[fr[:, 2] < zb + 0.10]
+        ys = np.linspace(bajo[:, 1].min() + 0.02, bajo[:, 1].max() - 0.02, 24)
+        borde = []
+        for yy in ys:
+            q = bajo[np.abs(bajo[:, 1] - yy) < 0.06]
+            if len(q):
+                borde.append((float(q[:, 0].max()) + 0.05, float(yy)))
+        if len(borde) > 6:
+            bm = bmesh.new(); xb = F - 0.45
+            top = [bm.verts.new((x, y, zb)) for x, y in borde]; bot = [bm.verts.new((x, y, zb - 0.012)) for x, y in borde]
+            t0, t1 = bm.verts.new((xb, borde[0][1], zb)), bm.verts.new((xb, borde[-1][1], zb))
+            b0, b1 = bm.verts.new((xb, borde[0][1], zb - 0.012)), bm.verts.new((xb, borde[-1][1], zb - 0.012))
+            bm.faces.new([t0] + top + [t1]); bm.faces.new(([b0] + bot + [b1])[::-1])
+            for i in range(len(top) - 1):
+                bm.faces.new((top[i], bot[i], bot[i + 1], top[i + 1]))
+            bm.faces.new((t0, b0, bot[0], top[0])); bm.faces.new((top[-1], bot[-1], b1, t1)); bm.faces.new((t1, b1, b0, t0))
+            _objeto("Splitter", bm, carb, 0.002)
+            print(f"MODS aero: splitter a z={zb:.3f}")
+
+
+def mods_vidrios_luces():
+    if MODS.get("polarizado"):
+        for m in bpy.data.materials:
+            p = bsdf(m); nm = m.name.lower()
+            if not p or not any(k in nm for k in K_VENT) or any(k in nm for k in K_LUZ):
+                continue
+            p.inputs["Base Color"].default_value = (0.10, 0.105, 0.11, 1)
+            if MODS.get("franja_parabrisas"):   # franja negra arriba del parabrisas (solo caras que miran al frente)
+                nt = m.node_tree; out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+                tc = nt.nodes.new("ShaderNodeTexCoord"); tc.object = ref; sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Object"], sp.inputs[0])
+                ge = nt.nodes.new("ShaderNodeNewGeometry"); sn = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(ge.outputs["Normal"], sn.inputs[0])
+                g1 = nt.nodes.new("ShaderNodeMath"); g1.operation = "GREATER_THAN"; g1.inputs[1].default_value = H - 0.15; nt.links.new(sp.outputs["Z"], g1.inputs[0])
+                g2 = nt.nodes.new("ShaderNodeMath"); g2.operation = "GREATER_THAN"; g2.inputs[1].default_value = 0.3; nt.links.new(sn.outputs["X"], g2.inputs[0])
+                mu = nt.nodes.new("ShaderNodeMath"); mu.operation = "MULTIPLY"; nt.links.new(g1.outputs[0], mu.inputs[0]); nt.links.new(g2.outputs[0], mu.inputs[1])
+                ng = nt.nodes.new("ShaderNodeBsdfPrincipled"); ng.inputs["Base Color"].default_value = (0.006, 0.006, 0.007, 1); ng.inputs["Roughness"].default_value = 0.25
+                ms = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(mu.outputs[0], ms.inputs[0]); nt.links.new(p.outputs[0], ms.inputs[1]); nt.links.new(ng.outputs[0], ms.inputs[2])
+                nt.links.new(ms.outputs[0], out.inputs["Surface"])
+            print("MODS vidrio polarizado:", m.name)
+    if MODS.get("escape_titanio"):
+        tit = bpy.data.materials.new("TitanioQuemado"); tit.use_nodes = True; pt = tit.node_tree.nodes["Principled BSDF"]
+        pt.inputs["Base Color"].default_value = (0.55, 0.52, 0.50, 1); pt.inputs["Metallic"].default_value = 1.0; pt.inputs["Roughness"].default_value = 0.18
+        try:
+            pt.inputs["Thin Film Thickness"].default_value = 330.0; pt.inputs["Thin Film IOR"].default_value = 2.2   # tornasol azul/morado/dorado
+        except KeyError:
+            pt.inputs["Base Color"].default_value = (0.35, 0.30, 0.55, 1)
+        n = 0
+        for o in meshes(objs):
+            if any(k in txt_(o) for k in ("exhaust", "muffler", "tailpipe", "pipe_tip", "exhaust_tip", "auspuff", "escape")):
+                for sl in o.material_slots:
+                    if sl.material and sl.material.name not in pintura:
+                        sl.material = tit; n += 1
+        print("MODS escape de titanio quemado:", n, "materiales")
+    if MODS.get("underglow"):
+        lu = bpy.data.lights.new("Underglow", "AREA"); lu.shape = "RECTANGLE"; lu.size = L * 0.62; lu.size_y = W * 0.55
+        lu.color = tuple(MODS["underglow"]); lu.energy = float(MODS.get("underglow_w", 90))
+        ob = link(bpy.data.objects.new("Underglow", lu)); ob.location = (0, 0, 0.07)   # apunta hacia abajo (-Z)
+        print("MODS underglow", MODS["underglow"])
+
+
+mods_aero()
+mods_vidrios_luces()
 
 if PLAN.get("debug_materiales"):
     import colorsys, zlib

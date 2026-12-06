@@ -9,11 +9,10 @@
   "girar": true,
   "nota": "El más real: el faro de cerca parece foto",
   "estilos": [
-   "gt3_blanco",
-   "miami_blue",
-   "verde_python",
-   "guards_red",
-   "negro_oro"
+   "camaleon",
+   "nardo_mate",
+   "satin_morado",
+   "cromo_negro"
   ],
   "estilos_fuente": "991: GT3/GT3 RS en blanco con techo negro, Miami Blue, Python Green, Guards Red; rines negros o dorados",
   "mats": {
@@ -31,7 +30,24 @@
    "caredit",
    "shorts"
   ],
-  "usado": true
+  "modificado": true,
+  "mods": {
+   "bajar": 0.06,
+   "camber": 4.0,
+   "ancho": 0.015,
+   "aleron": true,
+   "aleron_alto": 0.24,
+   "splitter": true,
+   "polarizado": true,
+   "franja_parabrisas": true,
+   "escape_titanio": true,
+   "underglow": [
+    0.45,
+    0.08,
+    1.0
+   ],
+   "underglow_w": 90
+  }
  },
  {
   "uid": "8568d9d14a994b9cae59499f0dbed21e",
