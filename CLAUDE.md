@@ -77,3 +77,6 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   el módulo csv, validar (filas y columnas) ANTES de commit. Vistas públicas sin navegador: stats_videos.yml (YT_API_KEY).
 - Horarios (2-dic-2026): los cron de ESTE repo no dispararon del 29-nov al 2-dic; volvieron solos el 3-dic. Causa no encontrada.
   Comprobar con runs?event=schedule. Las tareas programadas de Claude corren en sesiones aparte: lo que manden ahí no llega aquí.
+- Coches (6-dic-2026, pedido del dueño): NUNCA repetir coche y SOLO coches modificados (body kit/widebody, alerón, bajo, camber,
+  rines aftermarket, wrap/livery, etc.). edits.yml elige solo modelos con "modificado": true que no estén en historial ni "usado".
+  El edit con más éxito (RWB, 1,073 vistas vs 16-67) es el único modificado.

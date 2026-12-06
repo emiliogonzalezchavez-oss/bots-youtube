@@ -30,7 +30,8 @@
    "gt3",
    "caredit",
    "shorts"
-  ]
+  ],
+  "usado": true
  },
  {
   "uid": "8568d9d14a994b9cae59499f0dbed21e",
@@ -150,7 +151,8 @@
    "caredit",
    "shorts"
   ],
-  "jdm": true
+  "jdm": true,
+  "usado": true
  },
  {
   "uid": "a5737bf3cc9b4179a6e5ebe173ff70d9",
@@ -202,7 +204,8 @@
    "frente": 2.2,
    "atras": 3.0,
    "z_min": 0.6
-  }
+  },
+  "usado": true
  },
  {
   "uid": "9b13e93711db460b99749ae95aea9764",
@@ -233,7 +236,8 @@
    "stance",
    "caredit",
    "shorts"
-  ]
+  ],
+  "usado": true
  },
  {
   "uid": "e738eae819c34d19a31dd066c45e0f3d",
