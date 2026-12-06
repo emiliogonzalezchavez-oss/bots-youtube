@@ -217,5 +217,35 @@
   "escenario": "exterior",
   "formato": "normal",
   "lugar": "rooftop_night"
+ },
+ {
+  "fecha": "2026-12-06 07:02",
+  "modelo": "a5737bf3cc9b4179a6e5ebe173ff70d9",
+  "livery": "morado",
+  "color": "morado",
+  "cancion": "MUPP - X2",
+  "gancho": "popup",
+  "tomas": [
+   "popup",
+   "linea",
+   "calavera",
+   "rueda",
+   "reveal34",
+   "faro",
+   "trasera",
+   "linea",
+   "cenital_gira",
+   "calavera",
+   "orbita90",
+   "rueda",
+   "frente34",
+   "rueda_gira",
+   "perfil",
+   "faro",
+   "popup"
+  ],
+  "escenario": "estudio",
+  "formato": "normal",
+  "lugar": null
  }
 ]
