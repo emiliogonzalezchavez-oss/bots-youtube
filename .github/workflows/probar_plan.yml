@@ -33,7 +33,22 @@ jobs:
               d = json.loads(r.stdout.strip().splitlines()[-1]) if r.returncode == 0 else {"error": r.stderr[-200:]}
               print(("OK " if d.get("valida") else "-- "), m["nombre"][:40], {k: d.get(k) for k in ("tempo", "drop_s", "salto_graves", "sin_fade", "loop_parejo", "loop_db", "clip_pct", "inicio_con_energia", "error")})
               if d.get("valida"):
-                  for esc, pop in (("estudio", 1), ("exterior", 0)):
-                      r2 = subprocess.run([sys.executable, "edits/plan.py", f, f"plan_{i}_{esc}.json", "--seg", "16", "--esc", esc, "--popups", str(pop), "--semilla", "3"], capture_output=True, text=True)
-                      print("    ", esc, r2.stdout.strip().splitlines()[-1][:300] if r2.returncode == 0 else "ERROR " + r2.stderr[-300:])
+                  # cada coche aprobado con SU evitar/popups, los dos escenarios y 15 semillas (así fallaba el RWB: evitar calavera)
+                  mods = [x for x in json.load(open("edits/modelos.json")) if x.get("aprobado")]
+                  ok = mal = 0
+                  for mo in mods:
+                      for esc in ("estudio", "exterior"):
+                          for sem in range(1, 16):
+                              r2 = subprocess.run([sys.executable, "edits/plan.py", f, "p.json", "--seg", "16", "--esc", esc,
+                                                   "--popups", "1" if mo.get("popups") else "0", "--evitar", ",".join(mo.get("evitar", [])),
+                                                   "--semilla", str(sem)], capture_output=True, text=True)
+                              if r2.returncode == 0:
+                                  ok += 1
+                                  pl = json.load(open("p.json")); from collections import Counter
+                                  c = Counter((s["name"], s.get("lado"), s.get("invertir")) for s in pl["shots"][1:-1] if s["name"] not in ("reveal34","orbita90","cenital_gira","frente34","perfil","trasera","frente"))
+                                  rep = [k for k, v in c.items() if v > 1]
+                                  if rep: print("     REPETIDA misma toma/ángulo", mo.get("titulo"), esc, sem, rep)
+                              else:
+                                  mal += 1; print("     FALLA", mo.get("titulo"), esc, sem, r2.stderr.strip()[-150:])
+                  print("    PLANES OK", ok, "FALLAN", mal)
           PY

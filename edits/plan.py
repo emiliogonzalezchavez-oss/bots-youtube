@@ -197,20 +197,21 @@ def armar():
     return hook, seq
 
 
-for _ in range(200):
+for intento in range(400):
     hook, seq = armar()
+    tope = 3 if intento < 200 else 4   # con 'evitar' quedan pocos tipos de detalle: si no cabe en 3, se permite un 4o (otro ángulo y al revés)
     nombres = [s for s, _ in seq]
     from collections import Counter
     base = {"faro_on": "faro", "popup": "faro", "calavera_on": "calavera", "rueda_lenta": "rueda", "rueda_gira": "rueda"}
     cuenta = Counter(base.get(n, n) for n in nombres[:-1])     # el último es el loop (repite el gancho a propósito)
-    if any(v > 3 for k, v in cuenta.items() if k in ("faro", "calavera", "rueda", "linea")):   # máx 3 y cada vez otro ángulo
+    if any(v > tope for k, v in cuenta.items() if k in ("faro", "calavera", "rueda", "linea")):   # máx 3 (o 4) y cada vez otro ángulo
         continue
     ab = set(ABIERTAS) | set(ESPECIALES) | {"reveal34"}
     malos = any(nombres[k] == nombres[k + 1] or (nombres[k] in ab and nombres[k + 1] in ab) for k in range(len(nombres) - 1))
     if not malos and nombres != ult.get("tomas"):
         break
 else:
-    sys.exit("no salió una secuencia sin repetir detalles (máx 3 por tipo)")
+    sys.exit("no salió una secuencia sin repetir detalles (máx 4 por tipo)")
 
 # beats -> frames (cada corte en el frame más cercano a su beat: error <= medio frame)
 shots, k = [], 0
@@ -226,8 +227,8 @@ for j, (nm, n) in enumerate(seq):
     vistos = sum(1 for x in shots if {"faro_on": "faro", "popup": "faro"}.get(x["name"], x["name"]) == {"faro_on": "faro", "popup": "faro"}.get(nm, nm))
     if not final and nm not in ("reveal34", "orbita90", "cenital_gira"):
         if vistos % 2 == 1:
-            s["lado"] = "der"                            # 2a vez: desde el otro costado (otro ángulo)
-        elif vistos == 2:
+            s["lado"] = "der"                            # 2a vez: desde el otro costado (otro ángulo); 4a: otro costado y al revés
+        if vistos >= 2:
             s["invertir"] = not s.get("invertir", False)   # 3a vez: mismo lado que la 1a pero recorrido al revés
     if nm in DESLIZA and j not in (0,) and not final:
         direccion = not direccion
