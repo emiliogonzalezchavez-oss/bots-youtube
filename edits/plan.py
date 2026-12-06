@@ -158,8 +158,9 @@ ABIERTAS = ["frente34", "perfil", "trasera", "frente"]
 ESPECIALES = ["orbita90", "cenital_gira"] if A.esc == "estudio" else ["orbita90"]   # cenital con HDRI: piso estirado, coche flotando
 DET_POST = DETALLES + ["rueda_gira"]
 DESLIZA = {"faro", "calavera", "rueda", "emblema", "linea", "perfil", "trasera", "rueda_gira", "faro_on", "calavera_on", "rueda_lenta"}
-EXPO = {"faro": 0.35, "faro_on": 0.35, "calavera": 0.35, "calavera_on": 0.35, "emblema": 0.3, "frente": 0.4, "popup": 0.3,
-        "linea": 0.2, "rueda": 0.15, "rueda_gira": 0.15, "rueda_lenta": 0.15}   # el resto 0.1 (antes -0.5: +0.6 a +0.9 stops)
+# 6-dic-2026: de vuelta al look de nov (oscuro, color profundo, contraste): +0.1..+0.4 dejó los edits lavados y planos
+EXPO = {"faro": -0.3, "faro_on": -0.3, "calavera": -0.5, "calavera_on": -0.5, "popup": -0.3, "perfil": -0.3,
+        "linea": -0.15, "rueda": -0.15, "rueda_gira": -0.15, "rueda_lenta": -0.15}
 
 
 def armar():
@@ -222,7 +223,7 @@ for j, (nm, n) in enumerate(seq):
     k += n
     final = j == len(seq) - 1
     pre_drop = j <= len(build)
-    s = {"name": nm, "frames": fb - fa, "fx": [], "exposure": EXPO.get(nm, 0.1) if A.esc == "estudio" else 0.0,
+    s = {"name": nm, "frames": fb - fa, "fx": [], "exposure": EXPO.get(nm, -0.15) if A.esc == "estudio" else 0.0,
          "mov": 1.0 if j == 0 or final else (1.5 if pre_drop else 1.8), "sacudida": 0.004 if pre_drop else 0.012}
     vistos = sum(1 for x in shots if {"faro_on": "faro", "popup": "faro"}.get(x["name"], x["name"]) == {"faro_on": "faro", "popup": "faro"}.get(nm, nm))
     if not final and nm not in ("reveal34", "orbita90", "cenital_gira"):

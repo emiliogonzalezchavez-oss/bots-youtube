@@ -25,8 +25,10 @@ for i, s in enumerate(plan["shots"]):
     suj = px[px > 12]
     med = float(np.median(suj)) if suj.size > 1000 else 85.0
     g = 1.0
-    if med < 75:
-        g = min(1.6, np.log(med / 255) / np.log(85 / 255))
+    # 6-dic-2026: el dueño vio los edits "lavados" (subirlos a ~85 los dejó planos y grises). Look de antes: oscuro y con contraste.
+    # Solo se rescatan tomas casi negras (<30 -> 40) y se bajan las quemadas (>170 -> 150).
+    if med < 30:
+        g = min(1.4, np.log(med / 255) / np.log(40 / 255))
     elif med > 170:
         g = max(0.75, np.log(med / 255) / np.log(150 / 255))
     expo[s["name"] + f"_{i}"] = {"mediana": round(med, 1), "gamma": round(float(g), 3), "quemado_pct": round(float((px >= 252).mean() * 100), 3)}
@@ -53,8 +55,8 @@ DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 tomas.mp4)
 python3 -c "import sys;d,p=float('$DUR'),float('$DURP');sys.exit(0 if p==0 or abs(d-p)<=1.5/30 else f'tomas {d:.3f}s vs plan {p:.3f}s')"
 [ "$DURP" != "0" ] && DUR=$DURP
 case "$COLOR" in
-  calido) GRADE="colorbalance=rm=0.04:bm=-0.03:rh=0.06:bh=-0.05,eq=contrast=1.06:saturation=1.08" ;;
-  *)      GRADE="eq=contrast=1.06:saturation=1.06" ;;   # neutro (mono/teal ya no existen: el color nunca se pierde)
+  calido) GRADE="colorbalance=rm=0.05:bm=-0.04:rh=0.08:bh=-0.06,eq=contrast=1.10:saturation=1.15" ;;   # = look de nov (el que gustó)
+  *)      GRADE="eq=contrast=1.08:saturation=1.12" ;;   # neutro (mono/teal ya no existen: el color nunca se pierde)
 esac
 TRIM="atrim=start=$START:duration=$DUR,asetpts=PTS-STARTPTS"
 # 1a pasada: medir el fragmento exacto
@@ -73,7 +75,7 @@ ffmpeg -y -loglevel error -f lavfi -i "color=black:s=${W}x${H}:d=1" -frames:v 1 
   -vf "format=gray,geq=lum='clip(255*(hypot(X-W/2\,Y-H/2)/hypot(W/2\,H/2)-0.7)/0.3\,0\,255)'" mascara.png
 mezclar() {   # $1 = TP objetivo
   ffmpeg -y -loglevel error -i tomas.mp4 -i "$MUSIC" -loop 1 -i mascara.png -filter_complex \
-  "[0:v]scale=${W}:${H}:flags=lanczos,$GRADE,format=gbrp,split=2[b][c];[c]rgbashift=rh=-1:bh=1[ca];[2:v]format=gbrp[m];[b][ca][m]maskedmerge,vignette=PI/6,curves=all='0/0.016 1/1',unsharp=5:5:0.4:5:5:0,noise=alls=5:allf=t+u,format=yuv420p[v];
+  "[0:v]scale=${W}:${H}:flags=lanczos,$GRADE,format=gbrp,split=2[b][c];[c]rgbashift=rh=-1:bh=1[ca];[2:v]format=gbrp[m];[b][ca][m]maskedmerge,vignette=PI/5,curves=all='0/0.016 1/1',unsharp=5:5:0.4:5:5:0,noise=alls=5:allf=t+u,format=yuv420p[v];
    [1:a]$TRIM,loudnorm=I=-14:TP=$1:LRA=7:measured_I=$MI:measured_TP=$MTP:measured_LRA=$MLRA:measured_thresh=$MTH:offset=$OFF:linear=true,aresample=48000[a]" \
   -map "[v]" -map "[a]" -t "$DUR" -c:v libx264 -preset slow -crf 15 -maxrate 19M -bufsize 38M -profile:v high -pix_fmt yuv420p \
   -c:a aac -b:a 320k -movflags +faststart "$OUT"

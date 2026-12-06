@@ -80,3 +80,6 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
 - Coches (6-dic-2026, pedido del dueño): NUNCA repetir coche y SOLO coches modificados (body kit/widebody, alerón, bajo, camber,
   rines aftermarket, wrap/livery, etc.). edits.yml elige solo modelos con "modificado": true que no estén en historial ni "usado".
   El edit con más éxito (RWB, 1,073 vistas vs 16-67) es el único modificado.
+- Look (6-dic-2026): subir la exposición (+0.1..+0.4 y gamma a mediana 85) dejó los edits lavados, planos y naranjas: el dueño
+  dijo que bajó DRÁSTICAMENTE la calidad. Volvió el look de nov (exposición -0.15..-0.5, contraste 1.08-1.10, saturación 1.12-1.15,
+  viñeta PI/5). Las métricas (nitidez/brillo) NO miden esto: comparar SIEMPRE lado a lado con los edits viejos antes de cambiar el look.
