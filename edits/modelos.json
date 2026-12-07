@@ -275,5 +275,319 @@
   "aprobado": false,
   "girar": false,
   "nota": "Rechazado: autor sube modelos de origen dudoso (riesgo de licencia)"
+ },
+ {
+  "uid": "0e1f5e1c0ddc4c3f88b8484461146a79",
+  "nombre": "Porsche 911 RWB Rauh-Welt",
+  "titulo": "Porsche 911 RWB Rauh-Welt",
+  "autor": "autoNgraphic",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "jdm": false,
+  "tags": [
+   "rwb",
+   "porsche",
+   "rauhwelt",
+   "widebody",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie)"
+ },
+ {
+  "uid": "1666c35171b649a8a927da53bdadf228",
+  "nombre": "Toyota GR Supra GT300",
+  "titulo": "Toyota GR Supra GT300",
+  "autor": "vecarz",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "jdm": true,
+  "tags": [
+   "supra",
+   "gt300",
+   "jdm",
+   "racecar",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie)"
+ },
+ {
+  "uid": "16c28f5b3ed24991ac3d1208f4a8bc1f",
+  "nombre": "Ferrari 488 Pista Widebody",
+  "titulo": "Ferrari 488 Pista Widebody",
+  "autor": "Dev365TH",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "jdm": false,
+  "tags": [
+   "ferrari",
+   "488",
+   "widebody",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie)"
+ },
+ {
+  "uid": "2e8630e7c085464cb332cec0f5faaef0",
+  "nombre": "Nissan 240Z Rocket Bunny",
+  "titulo": "Nissan 240Z Rocket Bunny",
+  "autor": "danok98",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "jdm": true,
+  "tags": [
+   "240z",
+   "rocketbunny",
+   "jdm",
+   "datsun",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie)"
+ },
+ {
+  "uid": "557eb82f542743e3bf0d55dcea564547",
+  "nombre": "Mitsubishi Evo IX Widebody",
+  "titulo": "Mitsubishi Evo IX Widebody",
+  "autor": "blakebella",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "jdm": true,
+  "tags": [
+   "evo",
+   "lancer",
+   "jdm",
+   "widebody",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie)"
+ },
+ {
+  "uid": "6c207e792ecf48039d1ebbb4fb8e51bb",
+  "nombre": "Nissan GT-R R35 Liberty Walk",
+  "titulo": "Nissan GT-R R35 Liberty Walk",
+  "autor": "Jan Esch",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "jdm": true,
+  "tags": [
+   "gtr",
+   "r35",
+   "libertywalk",
+   "jdm",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie)"
+ },
+ {
+  "uid": "6e325ec23a0f41c08366472b34b8f8c8",
+  "nombre": "BMW M4 Widebody",
+  "titulo": "BMW M4 Widebody",
+  "autor": "knitro_vedant",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "jdm": false,
+  "tags": [
+   "bmw",
+   "m4",
+   "widebody",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie)"
+ },
+ {
+  "uid": "776628e54c494c42b730282d58d09114",
+  "nombre": "BMW E30 Pandem",
+  "titulo": "BMW E30 Pandem",
+  "autor": "Ddiaz Design",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "jdm": false,
+  "tags": [
+   "bmw",
+   "e30",
+   "pandem",
+   "widebody",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie)"
+ },
+ {
+  "uid": "c35a14d811b042d792a6da69381f7f80",
+  "nombre": "BMW M3 E92 Stance",
+  "titulo": "BMW M3 E92 Stance",
+  "autor": "Black Snow",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "jdm": false,
+  "tags": [
+   "bmw",
+   "m3",
+   "e92",
+   "stance",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie)"
+ },
+ {
+  "uid": "c881a7e4285c42c2b359abf525fa7c95",
+  "nombre": "Nissan 350Z Rocket Bunny",
+  "titulo": "Nissan 350Z Rocket Bunny",
+  "autor": "Black Snow",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "jdm": true,
+  "tags": [
+   "350z",
+   "rocketbunny",
+   "jdm",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie)"
+ },
+ {
+  "uid": "ffe1a3a1bcb34e0bb80f1aa41c9edb46",
+  "nombre": "BMW E34 Stance",
+  "titulo": "BMW E34 Stance",
+  "autor": "Myedsu",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "jdm": false,
+  "tags": [
+   "bmw",
+   "e34",
+   "stance",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie)"
+ },
+ {
+  "uid": "18348c1698f74d9db1497a791bd21a2f",
+  "nombre": "Nissan S15 Drift",
+  "autor": "autoNgraphic",
+  "licencia": "CC BY 4.0",
+  "aprobado": false,
+  "nota": "rechazado 7-dic-2026: cofre abierto / motor a la vista"
+ },
+ {
+  "uid": "8fecd93279644ada9111c5bfa2226327",
+  "nombre": "Subaru BRZ Varis",
+  "autor": "Socksthecat",
+  "licencia": "CC BY 4.0",
+  "aprobado": false,
+  "nota": "rechazado 7-dic-2026: sin materiales (todo blanco)"
+ },
+ {
+  "uid": "bdea1df6c22e4efd9b01a52034789fd7",
+  "nombre": "BMW M4 Adro",
+  "autor": "vecarz",
+  "licencia": "CC BY 4.0",
+  "aprobado": false,
+  "nota": "rechazado 7-dic-2026: piezas sin textura (blancas/grises)"
+ },
+ {
+  "uid": "faa3ea6d43f14cec93eda98963bf9a5f",
+  "nombre": "Nissan S15 LBWK Silhouette",
+  "autor": "kevin",
+  "licencia": "CC BY 4.0",
+  "aprobado": false,
+  "nota": "rechazado 7-dic-2026: livery de triángulos falsa e interior rojo brillando"
  }
 ]

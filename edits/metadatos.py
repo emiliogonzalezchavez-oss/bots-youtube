@@ -21,7 +21,7 @@ if not mus.get("slug"):   # planes viejos: buscar la canción en musica.json por
 lugar = (p.get("hdri_nombre") or "")
 noche = any(k in lugar for k in ("night", "moon", "lamp", "rooftop")) or p.get("escenario") == "estudio"
 emoji = "🌙" if noche else ("🌅" if any(k in lugar for k in ("sunset", "evening", "road")) else "🔥")
-COLOR = {"guards_red": "Guards Red", "verde_python": "Python Green", "miami_blue": "Miami Blue", "gulf": "Gulf", "amarillo": "Yellow",
+COLOR = {"camaleon": "Chameleon", "nardo_mate": "Matte Nardo", "satin_morado": "Satin Purple", "cromo_negro": "Black Chrome", "guards_red": "Guards Red", "verde_python": "Python Green", "miami_blue": "Miami Blue", "gulf": "Gulf", "amarillo": "Yellow",
          "morado": "Purple", "morado_oro": "Purple & Gold", "negro_oro": "Black & Gold", "naranja": "Orange", "gt3_blanco": "White",
          "rojo_blanco": "Red & White", "negro_mate": "Matte Black", "oro": "Gold", "naranja_bronce": "Orange & Bronze", "blanco_bronce": "White & Bronze"}
 color = COLOR.get(p.get("livery", ""), "")   # distingue el mismo coche con otra pintura (AE86 panda: el clásico, sin color)
