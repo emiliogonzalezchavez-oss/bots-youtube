@@ -91,3 +91,6 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
 - Revisión 6-dic-2026 (tarde): 20261206-0702 (AE86) y 20261203-1414 (911 Carrera 4S) NO se subieron: coche repetido. El 911 d01b
   ya salió como "Python Green" (1-dic) y no tenía "usado": true -> puesto. Solo d01b tiene "modificado": true: edits.yml va a fallar
   ("no quedan coches MODIFICADOS sin usar") hasta aprobar modelos modificados nuevos.
+- 911 modificado (7-dic-2026): techo de carbono salió VERDE tornasol (la película camaleón y el metal se aplicaban también al
+  carbono) y la toma "faro" del coche oscuro quedó negra (verificar_edit la frenó). Carbono ahora sin película ni metal; retocar.yml
+  usa la exposición del look oscuro.

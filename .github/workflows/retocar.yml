@@ -30,7 +30,7 @@ jobs:
           for i, nm in c.items():
               s = p["shots"][i]
               if s["name"] != nm:   # toma nueva: exposición por tipo; mismo nombre = se queda la del plan
-                  s["name"] = nm; s["exposure"] = 0.35 if nm in ("faro", "calavera", "emblema") else 0.1
+                  s["name"] = nm; s["exposure"] = -0.5 if nm.startswith("calavera") else -0.15   # look de nov (oscuro), como plan.py
           nombres = [s["name"] for s in p["shots"]]
           assert all(nombres[k] != nombres[k + 1] for k in range(len(nombres) - 1)), nombres
           json.dump(p, open("plan.json", "w"), indent=1)

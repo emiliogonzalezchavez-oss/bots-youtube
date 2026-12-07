@@ -679,6 +679,13 @@ if LIV in LIVERIES:
                 mix.inputs[7].default_value = (*col, 1)
                 if mk is techo and cfg.get("techo") == "carbono":
                     nt.links.new(carbono_color(nt), mix.inputs[7])
+                    # el carbono NO lleva la película camaleón ni metal (salía un techo verde tornasol): se apagan con la máscara
+                    inv = nt.nodes.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1.0
+                    nt.links.new(mk, inv.inputs[1])
+                    for nombre_in, val in (("Thin Film Thickness", (cfg.get("pelicula") or (0.0, 0))[0]), ("Metallic", cfg.get("metal", 0.0))):
+                        if nombre_in in p.inputs and not p.inputs[nombre_in].is_linked:
+                            mu = nt.nodes.new("ShaderNodeMath"); mu.operation = "MULTIPLY"; mu.inputs[1].default_value = val
+                            nt.links.new(inv.outputs[0], mu.inputs[0]); nt.links.new(mu.outputs[0], p.inputs[nombre_in])
                 sock = mix.outputs[2]
                 if mk_total is None: mk_total = mk
                 else:
