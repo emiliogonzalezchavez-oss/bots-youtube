@@ -1,0 +1,250 @@
+{
+ "fps": 30,
+ "music": "musica.mp3",
+ "start": 118.0502,
+ "duracion": 16.115,
+ "tempo": 136.0,
+ "drop": 3.599,
+ "escenario": "exterior",
+ "color": "neutro",
+ "formato": "normal",
+ "gancho": "faro_on",
+ "exposure": 0.0,
+ "hdri_rot": 46,
+ "superres": 1.0,
+ "shots": [
+  {
+   "name": "faro_on",
+   "frames": 26,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.0,
+   "sacudida": 0.004,
+   "luces": "enciende",
+   "barrido_luz": true
+  },
+  {
+   "name": "rueda",
+   "frames": 28,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.25,
+   "sacudida": 0.004,
+   "invertir": true
+  },
+  {
+   "name": "linea",
+   "frames": 28,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.25,
+   "sacudida": 0.004,
+   "invertir": false
+  },
+  {
+   "name": "emblema",
+   "frames": 26,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.25,
+   "sacudida": 0.004,
+   "invertir": true
+  },
+  {
+   "name": "reveal34",
+   "frames": 53,
+   "fx": [
+    "flash",
+    "punch"
+   ],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "barrido_luz": true
+  },
+  {
+   "name": "rueda_gira",
+   "frames": 26,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": false,
+   "rueda_rps": 0.45
+  },
+  {
+   "name": "cenital_gira",
+   "frames": 28,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012
+  },
+  {
+   "name": "emblema",
+   "frames": 13,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": true
+  },
+  {
+   "name": "frente34",
+   "frames": 26,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012
+  },
+  {
+   "name": "linea",
+   "frames": 14,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": false
+  },
+  {
+   "name": "frente",
+   "frames": 13,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012
+  },
+  {
+   "name": "faro",
+   "frames": 14,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": true
+  },
+  {
+   "name": "trasera",
+   "frames": 14,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": false
+  },
+  {
+   "name": "rueda",
+   "frames": 13,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": true
+  },
+  {
+   "name": "orbita90",
+   "frames": 40,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012
+  },
+  {
+   "name": "rueda_gira",
+   "frames": 27,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": false,
+   "rueda_rps": 0.45
+  },
+  {
+   "name": "perfil",
+   "frames": 27,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": true
+  },
+  {
+   "name": "emblema",
+   "frames": 27,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": false
+  },
+  {
+   "name": "frente34",
+   "frames": 13,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.6,
+   "sacudida": 0.012
+  },
+  {
+   "name": "faro_on",
+   "frames": 27,
+   "fx": [],
+   "exposure": 0.0,
+   "mov": 1.0,
+   "sacudida": 0.012,
+   "invertir": true,
+   "luces": "apaga",
+   "barrido_luz": true
+  }
+ ],
+ "formula": {
+  "duracion_s": 16.115,
+  "frames": 483,
+  "drop_t": 3.599,
+  "tempo": 136.0,
+  "compases": 9,
+  "cortes": 19,
+  "toma_min_s": 0.433,
+  "error_corte_frames": 0.5,
+  "gancho_s": 0.867,
+  "flashes": 1,
+  "loop": true,
+  "color": "neutro"
+ },
+ "musica_analisis": {
+  "valida": true,
+  "puntaje": 5.6392,
+  "tempo": 136.0,
+  "bpm_ok": true,
+  "inicio": 118.05,
+  "drop_s": 3.6,
+  "duracion": 16.115,
+  "salto_graves": 17.26,
+  "inicio_con_energia": true,
+  "saturada": false,
+  "clip_pct": 0.0002
+ },
+ "livery": "morado_oro",
+ "modelo_uid": "9b13e93711db460b99749ae95aea9764",
+ "musica_info": {
+  "nombre": "hir\u00e6th, Willix - Intranet Crush",
+  "slug": "intranetcrush",
+  "mp3": "https://ncs.io/api/download/intranetcrush",
+  "pagina": "https://ncs.io/intranetcrush",
+  "licencia": "NCS (uso libre y monetizable con cr\u00e9dito)",
+  "genero": "phonk",
+  "vistas": 0,
+  "youtube": ""
+ },
+ "musica_url": "https://ncs.io/api/download/intranetcrush",
+ "locacion": "tokio",
+ "color_familia": "morado",
+ "polvo": [
+  0.2,
+  0.19,
+  0.18
+ ],
+ "llanta_archivo": "m/llanta/modelo.glb",
+ "hdri": "m/cielo.hdr",
+ "hdri_nombre": "street_lamp"
+}

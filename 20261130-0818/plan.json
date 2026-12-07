@@ -1,0 +1,156 @@
+{
+ "fps": 30,
+ "music": "musica.mp3",
+ "start": 21.293,
+ "tempo": 129.2,
+ "drop": 8.01,
+ "escenario": "estudio",
+ "color": "neutro",
+ "exposure": -0.5,
+ "hdri_rot": 269,
+ "shots": [
+  {
+   "name": "perfil",
+   "frames": 62,
+   "fx": [],
+   "mov": 0.9,
+   "sacudida": 0.004,
+   "vel": 18.0,
+   "exposure": -0.3
+  },
+  {
+   "name": "faro",
+   "frames": 48,
+   "fx": [],
+   "mov": 0.9,
+   "sacudida": 0.004,
+   "vel": 18.0,
+   "exposure": -0.3
+  },
+  {
+   "name": "rueda",
+   "frames": 49,
+   "fx": [],
+   "mov": 0.9,
+   "sacudida": 0.004,
+   "vel": 18.0,
+   "exposure": -0.15
+  },
+  {
+   "name": "calavera",
+   "frames": 81,
+   "fx": [],
+   "mov": 0.9,
+   "sacudida": 0.004,
+   "vel": 18.0,
+   "exposure": -0.5
+  },
+  {
+   "name": "manejo_frente",
+   "frames": 50,
+   "fx": [
+    "punch"
+   ],
+   "mov": 1.6,
+   "sacudida": 0.02,
+   "vel": 26.0,
+   "exposure": -0.15
+  },
+  {
+   "name": "cenital",
+   "frames": 35,
+   "fx": [],
+   "mov": 1.5,
+   "sacudida": 0.015,
+   "vel": 24.0,
+   "exposure": -0.15
+  },
+  {
+   "name": "frente34",
+   "frames": 41,
+   "fx": [],
+   "mov": 1.5,
+   "sacudida": 0.015,
+   "vel": 24.0,
+   "exposure": -0.15
+  },
+  {
+   "name": "rueda_gira",
+   "frames": 35,
+   "fx": [],
+   "mov": 1.5,
+   "sacudida": 0.015,
+   "vel": 24.0,
+   "exposure": -0.15
+  },
+  {
+   "name": "frente",
+   "frames": 28,
+   "fx": [],
+   "mov": 1.5,
+   "sacudida": 0.015,
+   "vel": 24.0,
+   "exposure": -0.15
+  },
+  {
+   "name": "barrido",
+   "frames": 41,
+   "fx": [],
+   "mov": 1.5,
+   "sacudida": 0.015,
+   "vel": 24.0,
+   "exposure": -0.15
+  },
+  {
+   "name": "manejo_lado",
+   "frames": 35,
+   "fx": [],
+   "mov": 1.5,
+   "sacudida": 0.015,
+   "vel": 24.0,
+   "exposure": -0.15
+  },
+  {
+   "name": "perfil",
+   "frames": 35,
+   "fx": [],
+   "mov": 1.5,
+   "sacudida": 0.015,
+   "vel": 24.0,
+   "exposure": -0.3
+  },
+  {
+   "name": "trasera",
+   "frames": 60,
+   "fx": [],
+   "mov": 1.1,
+   "sacudida": 0.008,
+   "vel": 22.0,
+   "exposure": -0.15
+  }
+ ],
+ "formula": {
+  "duracion_s": 20.0,
+  "drop_t": 8.01,
+  "drop_pct": 0.401,
+  "cortes": 12,
+  "cortes_por_seg": 0.6,
+  "cortes_en_beat": 0.417,
+  "toma_min_s": 0.92,
+  "toma_max_s": 2.72,
+  "flashes": 0,
+  "color": "neutro",
+  "loop": false,
+  "tempo": 129.2
+ },
+ "livery": "morado_oro",
+ "modelo_uid": "9b13e93711db460b99749ae95aea9764",
+ "musica_url": "https://ncs.io/api/download/fearlessfunk",
+ "musica_info": {
+  "nombre": "DR M\u00d8B, Chris Linton - Fearless Funk",
+  "pagina": "https://ncs.io/fearlessfunk",
+  "mp3": "https://ncs.io/api/download/fearlessfunk"
+ },
+ "llanta_archivo": "m/llanta/modelo.glb",
+ "hdri_estudio": "m/estudio.hdr"
+}

@@ -1,0 +1,222 @@
+{
+ "fps": 30,
+ "music": "musica.mp3",
+ "start": 32.3918,
+ "duracion": 16.602,
+ "tempo": 129.2,
+ "drop": 3.669,
+ "escenario": "estudio",
+ "color": "calido",
+ "formato": "normal",
+ "gancho": "rueda_lenta",
+ "exposure": 0.0,
+ "hdri_rot": 222,
+ "superres": 1.0,
+ "shots": [
+  {
+   "name": "rueda_lenta",
+   "frames": 27,
+   "fx": [],
+   "exposure": 0.15,
+   "mov": 1.0,
+   "sacudida": 0.004,
+   "luces": "enciende",
+   "barrido_luz": true,
+   "rueda_rps": 0.4
+  },
+  {
+   "name": "linea",
+   "frames": 28,
+   "fx": [],
+   "exposure": 0.2,
+   "mov": 1.25,
+   "sacudida": 0.004,
+   "invertir": true
+  },
+  {
+   "name": "faro",
+   "frames": 28,
+   "fx": [],
+   "exposure": 0.35,
+   "mov": 1.25,
+   "sacudida": 0.004,
+   "invertir": false
+  },
+  {
+   "name": "emblema",
+   "frames": 27,
+   "fx": [],
+   "exposure": 0.3,
+   "mov": 1.25,
+   "sacudida": 0.004,
+   "invertir": true
+  },
+  {
+   "name": "reveal34",
+   "frames": 56,
+   "fx": [
+    "flash",
+    "punch"
+   ],
+   "exposure": 0.1,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "barrido_luz": true
+  },
+  {
+   "name": "emblema",
+   "frames": 28,
+   "fx": [],
+   "exposure": 0.3,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": false
+  },
+  {
+   "name": "frente34",
+   "frames": 28,
+   "fx": [],
+   "exposure": 0.1,
+   "mov": 1.6,
+   "sacudida": 0.012
+  },
+  {
+   "name": "calavera",
+   "frames": 27,
+   "fx": [],
+   "exposure": 0.35,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": true
+  },
+  {
+   "name": "orbita90",
+   "frames": 41,
+   "fx": [],
+   "exposure": 0.1,
+   "mov": 1.6,
+   "sacudida": 0.012
+  },
+  {
+   "name": "rueda_gira",
+   "frames": 28,
+   "fx": [],
+   "exposure": 0.15,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": false,
+   "rueda_rps": 0.45
+  },
+  {
+   "name": "cenital_gira",
+   "frames": 41,
+   "fx": [],
+   "exposure": 0.1,
+   "mov": 1.6,
+   "sacudida": 0.012
+  },
+  {
+   "name": "faro",
+   "frames": 28,
+   "fx": [],
+   "exposure": 0.35,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": true
+  },
+  {
+   "name": "frente",
+   "frames": 28,
+   "fx": [],
+   "exposure": 0.4,
+   "mov": 1.6,
+   "sacudida": 0.012
+  },
+  {
+   "name": "linea",
+   "frames": 14,
+   "fx": [],
+   "exposure": 0.2,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": false
+  },
+  {
+   "name": "trasera",
+   "frames": 27,
+   "fx": [],
+   "exposure": 0.1,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": true
+  },
+  {
+   "name": "rueda",
+   "frames": 14,
+   "fx": [],
+   "exposure": 0.15,
+   "mov": 1.6,
+   "sacudida": 0.012,
+   "invertir": false
+  },
+  {
+   "name": "rueda_lenta",
+   "frames": 28,
+   "fx": [],
+   "exposure": 0.15,
+   "mov": 1.0,
+   "sacudida": 0.012,
+   "invertir": true,
+   "luces": "apaga",
+   "barrido_luz": true,
+   "rueda_rps": -0.4
+  }
+ ],
+ "formula": {
+  "duracion_s": 16.602,
+  "frames": 498,
+  "drop_t": 3.669,
+  "tempo": 129.2,
+  "compases": 9,
+  "cortes": 16,
+  "toma_min_s": 0.467,
+  "error_corte_frames": 0.48,
+  "gancho_s": 0.9,
+  "flashes": 1,
+  "loop": true,
+  "color": "calido"
+ },
+ "musica_analisis": {
+  "valida": true,
+  "puntaje": 29.5258,
+  "tempo": 129.2,
+  "bpm_ok": true,
+  "inicio": 32.392,
+  "drop_s": 3.67,
+  "duracion": 16.602,
+  "salto_graves": 53.42,
+  "inicio_con_energia": true,
+  "saturada": false,
+  "clip_pct": 0.0001
+ },
+ "livery": "panda",
+ "modelo_uid": "a5737bf3cc9b4179a6e5ebe173ff70d9",
+ "musica_info": {
+  "nombre": "Sayfalse, KPHK, Eluvo - Vem Lenta!",
+  "slug": "vemlenta",
+  "mp3": "https://ncs.io/api/download/vemlenta",
+  "pagina": "https://ncs.io/vemlenta",
+  "licencia": "NCS (uso libre y monetizable con cr\u00e9dito)",
+  "genero": "phonk"
+ },
+ "musica_url": "https://ncs.io/api/download/vemlenta",
+ "locacion": "touge",
+ "color_familia": "blanco",
+ "polvo": [
+  0.3,
+  0.26,
+  0.2
+ ],
+ "llanta_archivo": "m/llanta/modelo.glb",
+ "hdri_estudio": "m/estudio.hdr"
+}
