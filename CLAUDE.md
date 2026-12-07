@@ -88,3 +88,6 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   con la cámara. Ahora: estudio = cámara en arco alrededor del coche; exterior = cámara fija (paneo + zoom); sin ruedas girando.
 - Alerón procedural (6-dic-2026): cajas + perfil hechos en código se vieron FALSOS (placas grises que reflejan el softbox,
   demasiado grande). No usar; poner alerones de modelos reales CC BY o coches que ya traen alerón.
+- Revisión 6-dic-2026 (tarde): 20261206-0702 (AE86) y 20261203-1414 (911 Carrera 4S) NO se subieron: coche repetido. El 911 d01b
+  ya salió como "Python Green" (1-dic) y no tenía "usado": true -> puesto. Solo d01b tiene "modificado": true: edits.yml va a fallar
+  ("no quedan coches MODIFICADOS sin usar") hasta aprobar modelos modificados nuevos.
