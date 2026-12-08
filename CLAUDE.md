@@ -94,3 +94,5 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
 - 911 modificado (7-dic-2026): techo de carbono salió VERDE tornasol (la película camaleón y el metal se aplicaban también al
   carbono) y la toma "faro" del coche oscuro quedó negra (verificar_edit la frenó). Carbono ahora sin película ni metal; retocar.yml
   usa la exposición del look oscuro.
+- Revisión 8-dic-2026 (mañana): 20261208-0112 (BMW M4 Widebody 6e325ec2) NO se subió: faros = plástico gris opaco con DRL naranja plano y
+  mancha blanca plana en la toma "faro"; calaveras BLANCAS (no rojas) y reversa encendida; costado de llanta gris claro. Falta `mats` de luces en modelos.json.
