@@ -247,5 +247,38 @@
   "escenario": "estudio",
   "formato": "normal",
   "lugar": null
+ },
+ {
+  "fecha": "2026-12-08 01:12",
+  "modelo": "6e325ec23a0f41c08366472b34b8f8c8",
+  "livery": "serie",
+  "color": "serie",
+  "cancion": "NXGHT!, SH3RWIN, Scythermane - DANÇA DO VERÃO",
+  "gancho": "calavera_on",
+  "tomas": [
+   "calavera_on",
+   "linea",
+   "rueda",
+   "faro",
+   "reveal34",
+   "faro",
+   "orbita90",
+   "linea",
+   "perfil",
+   "rueda",
+   "frente34",
+   "calavera",
+   "frente",
+   "faro",
+   "trasera",
+   "linea",
+   "perfil",
+   "rueda",
+   "frente34",
+   "calavera_on"
+  ],
+  "escenario": "exterior",
+  "formato": "normal",
+  "lugar": "rooftop_night"
  }
 ]
