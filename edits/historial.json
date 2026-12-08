@@ -280,5 +280,36 @@
   "escenario": "exterior",
   "formato": "normal",
   "lugar": "rooftop_night"
+ },
+ {
+  "fecha": "2026-12-08 14:01",
+  "modelo": "0e1f5e1c0ddc4c3f88b8484461146a79",
+  "livery": "serie",
+  "color": "serie",
+  "cancion": "MUPP - X2",
+  "gancho": "faro_on",
+  "tomas": [
+   "faro_on",
+   "calavera",
+   "linea",
+   "rueda",
+   "reveal34",
+   "calavera",
+   "trasera",
+   "faro",
+   "frente",
+   "rueda",
+   "orbita90",
+   "linea",
+   "perfil",
+   "calavera",
+   "frente34",
+   "faro",
+   "trasera",
+   "faro_on"
+  ],
+  "escenario": "estudio",
+  "formato": "normal",
+  "lugar": null
  }
 ]
