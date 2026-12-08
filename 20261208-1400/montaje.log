@@ -1,0 +1,21 @@
+EXPOSICION {"faro_on_0": {"mediana": 114.0, "gamma": 1.0, "quemado_pct": 0.216}, "calavera_1": {"mediana": 153.0, "gamma": 1.0, "quemado_pct": 0.128}, "linea_2": {"mediana": 86.0, "gamma": 1.0, "quemado_pct": 0.256}, "rueda_3": {"mediana": 74.0, "gamma": 1.0, "quemado_pct": 0.016}, "reveal34_4": {"mediana": 47.0, "gamma": 1.0, "quemado_pct": 0.028}, "calavera_5": {"mediana": 154.0, "gamma": 1.0, "quemado_pct": 0.001}, "trasera_6": {"mediana": 75.0, "gamma": 1.0, "quemado_pct": 0.036}, "faro_7": {"mediana": 184.0, "gamma": 0.75, "quemado_pct": 0.302}, "frente_8": {"mediana": 122.0, "gamma": 1.0, "quemado_pct": 0.002}, "rueda_9": {"mediana": 92.0, "gamma": 1.0, "quemado_pct": 0.166}, "orbita90_10": {"mediana": 52.0, "gamma": 1.0, "quemado_pct": 0.033}, "linea_11": {"mediana": 99.0, "gamma": 1.0, "quemado_pct": 0.199}, "perfil_12": {"mediana": 74.0, "gamma": 1.0, "quemado_pct": 0.258}, "calavera_13": {"mediana": 151.0, "gamma": 1.0, "quemado_pct": 0.14}, "frente34_14": {"mediana": 73.0, "gamma": 1.0, "quemado_pct": 0.011}, "faro_15": {"mediana": 104.0, "gamma": 1.0, "quemado_pct": 0.158}, "trasera_16": {"mediana": 78.0, "gamma": 1.0, "quemado_pct": 0.026}, "faro_on_17": {"mediana": 114.0, "gamma": 1.0, "quemado_pct": 0.214}}
+AUDIO original: I=-4.75 LUFS TP=0.44 dBTP LRA=1.8
+CHECK OK  duracion 15-20 s: 16.633
+CHECK OK  frame 0 no blanco/negro y con detalle: media 57 std 67
+CHECK OK  sin frames blancos fuera del flash: []
+CHECK OK  sin frames negros: []
+CHECK OK  loop: ultimo frame = frame 0: 0.57
+CHECK OK  audio -14 LUFS (+-1): -14.01
+CHECK OK  true peak <= -1 dBTP: -8.77
+CHECK OK  movimiento: frames casi quietos < 25%: 16.7
+CHECK OK  color (no blanco y negro): 0.081
+CHECK OK  toma minima >= 0.4 s: 0.467
+CHECK OK  cortes en beat (+-1 frame): 0.49
+CHECK OK  gancho 0.5-1 s: 0.933
+CHECK OK  flash solo en el drop (<=1): 1
+CHECK OK  drop de la música = corte del reveal (+-0.12 s): -0.035
+CHECK OK  loop de audio parejo (inicio vs final, +-3 dB): 1.1
+CHECK OK  sin fade: final >= drop -4 dB: -0.5
+CHECK OK  tomas con exposicion corregida: {'faro_7': {'mediana': 184.0, 'gamma': 0.75, 'quemado_pct': 0.302}}
+VERIFICACION OK
+LISTO ../out/edit.mp4 (16.625 s, color neutro)

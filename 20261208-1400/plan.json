@@ -1,0 +1,239 @@
+{
+ "fps": 30,
+ "music": "musica.mp3",
+ "start": 70.1939,
+ "duracion": 16.625,
+ "tempo": 129.2,
+ "drop": 3.692,
+ "escenario": "estudio",
+ "color": "neutro",
+ "formato": "normal",
+ "gancho": "faro_on",
+ "exposure": 0.0,
+ "hdri_rot": 197,
+ "superres": 1.0,
+ "shots": [
+  {
+   "name": "faro_on",
+   "frames": 28,
+   "fx": [],
+   "exposure": -0.3,
+   "mov": 1.0,
+   "sacudida": 0.004,
+   "luces": "enciende",
+   "barrido_luz": true
+  },
+  {
+   "name": "calavera",
+   "frames": 27,
+   "fx": [],
+   "exposure": -0.5,
+   "mov": 1.5,
+   "sacudida": 0.004,
+   "invertir": true
+  },
+  {
+   "name": "linea",
+   "frames": 29,
+   "fx": [],
+   "exposure": -0.15,
+   "mov": 1.5,
+   "sacudida": 0.004,
+   "invertir": false
+  },
+  {
+   "name": "rueda",
+   "frames": 27,
+   "fx": [],
+   "exposure": -0.15,
+   "mov": 1.5,
+   "sacudida": 0.004,
+   "invertir": true
+  },
+  {
+   "name": "reveal34",
+   "frames": 55,
+   "fx": [
+    "flash",
+    "punch"
+   ],
+   "exposure": -0.15,
+   "mov": 1.8,
+   "sacudida": 0.012,
+   "barrido_luz": true
+  },
+  {
+   "name": "calavera",
+   "frames": 14,
+   "fx": [],
+   "exposure": -0.5,
+   "mov": 1.8,
+   "sacudida": 0.012,
+   "lado": "der",
+   "invertir": false
+  },
+  {
+   "name": "trasera",
+   "frames": 28,
+   "fx": [],
+   "exposure": -0.15,
+   "mov": 1.8,
+   "sacudida": 0.012,
+   "invertir": true
+  },
+  {
+   "name": "faro",
+   "frames": 27,
+   "fx": [],
+   "exposure": -0.3,
+   "mov": 1.8,
+   "sacudida": 0.012,
+   "lado": "der",
+   "invertir": false
+  },
+  {
+   "name": "frente",
+   "frames": 28,
+   "fx": [],
+   "exposure": -0.15,
+   "mov": 1.8,
+   "sacudida": 0.012
+  },
+  {
+   "name": "rueda",
+   "frames": 28,
+   "fx": [],
+   "exposure": -0.15,
+   "mov": 1.8,
+   "sacudida": 0.012,
+   "lado": "der",
+   "invertir": true
+  },
+  {
+   "name": "orbita90",
+   "frames": 41,
+   "fx": [],
+   "exposure": -0.15,
+   "mov": 1.8,
+   "sacudida": 0.012
+  },
+  {
+   "name": "linea",
+   "frames": 14,
+   "fx": [],
+   "exposure": -0.15,
+   "mov": 1.8,
+   "sacudida": 0.012,
+   "lado": "der",
+   "invertir": false
+  },
+  {
+   "name": "perfil",
+   "frames": 14,
+   "fx": [],
+   "exposure": -0.3,
+   "mov": 1.8,
+   "sacudida": 0.012,
+   "invertir": true
+  },
+  {
+   "name": "calavera",
+   "frames": 28,
+   "fx": [],
+   "exposure": -0.5,
+   "mov": 1.8,
+   "sacudida": 0.012,
+   "invertir": false
+  },
+  {
+   "name": "frente34",
+   "frames": 28,
+   "fx": [],
+   "exposure": -0.15,
+   "mov": 1.8,
+   "sacudida": 0.012
+  },
+  {
+   "name": "faro",
+   "frames": 27,
+   "fx": [],
+   "exposure": -0.3,
+   "mov": 1.8,
+   "sacudida": 0.012,
+   "invertir": true
+  },
+  {
+   "name": "trasera",
+   "frames": 28,
+   "fx": [],
+   "exposure": -0.15,
+   "mov": 1.8,
+   "sacudida": 0.012,
+   "lado": "der",
+   "invertir": false
+  },
+  {
+   "name": "faro_on",
+   "frames": 28,
+   "fx": [],
+   "exposure": -0.3,
+   "mov": 1.0,
+   "sacudida": 0.012,
+   "invertir": true,
+   "luces": "apaga",
+   "barrido_luz": true
+  }
+ ],
+ "formula": {
+  "duracion_s": 16.625,
+  "frames": 499,
+  "drop_t": 3.692,
+  "tempo": 129.2,
+  "compases": 9,
+  "cortes": 17,
+  "toma_min_s": 0.467,
+  "error_corte_frames": 0.49,
+  "gancho_s": 0.933,
+  "flashes": 1,
+  "loop": true,
+  "color": "neutro"
+ },
+ "musica_analisis": {
+  "valida": true,
+  "puntaje": 3.0012,
+  "tempo": 129.2,
+  "bpm_ok": true,
+  "inicio": 70.194,
+  "drop_s": 3.69,
+  "duracion": 16.625,
+  "salto_graves": 5.72,
+  "inicio_con_energia": true,
+  "sin_fade": true,
+  "loop_parejo": true,
+  "loop_db": 1.0,
+  "saturada": false,
+  "clip_pct": 0.1909
+ },
+ "livery": "serie",
+ "modelo_uid": "0e1f5e1c0ddc4c3f88b8484461146a79",
+ "musica_info": {
+  "nombre": "MUPP - X2",
+  "slug": "muppx2",
+  "mp3": "https://ncs.io/api/download/muppx2",
+  "pagina": "https://ncs.io/muppx2",
+  "licencia": "NCS (uso libre y monetizable con cr\u00e9dito)",
+  "genero": "phonk",
+  "vistas": 326310,
+  "youtube": "https://youtu.be/HgDxoWNa7rU"
+ },
+ "musica_url": "https://ncs.io/api/download/muppx2",
+ "locacion": "tokio",
+ "color_familia": "serie",
+ "polvo": [
+  0.2,
+  0.19,
+  0.18
+ ],
+ "llanta_archivo": "m/llanta/modelo.glb",
+ "hdri_estudio": "m/estudio.hdr"
+}
