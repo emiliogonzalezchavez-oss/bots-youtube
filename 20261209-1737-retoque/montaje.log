@@ -1,0 +1,20 @@
+EXPOSICION {"calavera_on_0": {"mediana": 59.0, "gamma": 1.0, "quemado_pct": 0.002}, "rueda_1": {"mediana": 49.0, "gamma": 1.0, "quemado_pct": 0.004}, "faro_2": {"mediana": 44.0, "gamma": 1.0, "quemado_pct": 0.061}, "linea_3": {"mediana": 55.0, "gamma": 1.0, "quemado_pct": 0.055}, "reveal34_4": {"mediana": 76.0, "gamma": 1.0, "quemado_pct": 0.073}, "linea_5": {"mediana": 63.0, "gamma": 1.0, "quemado_pct": 0.049}, "orbita90_6": {"mediana": 81.0, "gamma": 1.0, "quemado_pct": 0.112}, "calavera_7": {"mediana": 43.0, "gamma": 1.0, "quemado_pct": 0.0}, "frente_8": {"mediana": 48.0, "gamma": 1.0, "quemado_pct": 0.0}, "faro_9": {"mediana": 36.0, "gamma": 1.0, "quemado_pct": 0.001}, "trasera_10": {"mediana": 48.0, "gamma": 1.0, "quemado_pct": 0.003}, "rueda_11": {"mediana": 59.0, "gamma": 1.0, "quemado_pct": 0.15}, "frente34_12": {"mediana": 51.0, "gamma": 1.0, "quemado_pct": 0.089}, "linea_13": {"mediana": 77.0, "gamma": 1.0, "quemado_pct": 0.135}, "perfil_14": {"mediana": 69.0, "gamma": 1.0, "quemado_pct": 0.031}, "calavera_15": {"mediana": 51.0, "gamma": 1.0, "quemado_pct": 0.017}, "frente_16": {"mediana": 46.0, "gamma": 1.0, "quemado_pct": 0.004}, "faro_17": {"mediana": 53.0, "gamma": 1.0, "quemado_pct": 0.093}, "trasera_18": {"mediana": 41.0, "gamma": 1.0, "quemado_pct": 0.015}, "calavera_on_19": {"mediana": 59.0, "gamma": 1.0, "quemado_pct": 0.0}}
+AUDIO original: I=-4.49 LUFS TP=2.46 dBTP LRA=3.2
+CHECK OK  duracion 15-20 s: 15.8
+CHECK OK  frame 0 no blanco/negro y con detalle: media 26 std 31
+CHECK OK  sin frames blancos fuera del flash: []
+CHECK MAL sin frames negros: [297, 298, 299]
+CHECK OK  loop: ultimo frame = frame 0: 13.59
+CHECK OK  audio -14 LUFS (+-1): -14.04
+CHECK OK  true peak <= -1 dBTP: -5.98
+CHECK OK  movimiento: frames casi quietos < 25%: 16.7
+CHECK OK  color (no blanco y negro): 0.426
+CHECK OK  toma minima >= 0.4 s: 0.433
+CHECK OK  cortes en beat (+-1 frame): 0.48
+CHECK OK  gancho 0.5-1 s: 0.9
+CHECK OK  flash solo en el drop (<=1): 1
+CHECK OK  drop de la música = corte del reveal (+-0.12 s): -0.107
+CHECK OK  loop de audio parejo (inicio vs final, +-3 dB): -2.4
+CHECK OK  sin fade: final >= drop -4 dB: 3.6
+CHECK OK  tomas con exposicion corregida: {}
+FALLÓ LA VERIFICACIÓN: sin frames negros
