@@ -96,3 +96,4 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   usa la exposición del look oscuro.
 - Revisión 8-dic-2026 (mañana): 20261208-0112 (BMW M4 Widebody 6e325ec2) NO se subió: faros = plástico gris opaco con DRL naranja plano y
   mancha blanca plana en la toma "faro"; calaveras BLANCAS (no rojas) y reversa encendida; costado de llanta gris claro. Falta `mats` de luces en modelos.json.
+- Revisión 8-dic-2026 (noche): 20261208-1400 (911 RWB Rauh-Welt 0e1f5e1c) NO se subió: faros = disco gris/blanco plano sin brillo aunque la toma es "faro_on", calaveras = panel BLANCO plano (no rojo) y las tomas "calavera" encuadran el alerón; falta `mats` de luces. 20261208-2308 (BMW M3 E92 Stance c35a14d8) falló verificar_edit (frames quietos 29% > 25%, exterior cámara fija).
