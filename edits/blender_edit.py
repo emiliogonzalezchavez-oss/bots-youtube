@@ -1045,6 +1045,22 @@ def mods_vidrios_luces():
 mods_aero()
 mods_vidrios_luces()
 
+if getattr(A, "dump", False):
+    # inventario de materiales para configurar `mats` de luces en modelos.json (faros, calaveras, direccionales...)
+    usos = {}
+    for o in meshes(objs):
+        for sl in o.material_slots:
+            if sl.material:
+                usos.setdefault(sl.material.name, []).append(o.name)
+    for nm, obs in sorted(usos.items()):
+        m = bpy.data.materials[nm]; p = bsdf(m)
+        col = tuple(round(v, 2) for v in p.inputs["Base Color"].default_value[:3]) if p else None
+        em = round(p.inputs["Emission Strength"].default_value, 2) if p else None
+        tr = round(p.inputs["Transmission Weight"].default_value, 2) if p else None
+        tex = bool(p and p.inputs["Base Color"].is_linked)
+        print(f"MAT {nm} | objs {len(obs)} ({', '.join(sorted(set(obs))[:3])}) | color {col} tex {tex} | emit {em} | trans {tr}")
+    sys.exit(0)
+
 if PLAN.get("debug_materiales"):
     import colorsys, zlib
     for i, m in enumerate(sorted({sl.material for o in meshes(objs) for sl in o.material_slots if sl.material}, key=lambda x: x.name)):
@@ -1657,7 +1673,15 @@ def toma(c0, c1, m0, m1, lens=(85, 85), f=2.8, ease=True):
     #  - estudio: la cámara gira en ARCO alrededor del coche (se lee como cámara orbitando, no como coche moviéndose)
     camino = None
     if ESC == "exterior":
-        c1 = c0; lens = (lens[0], lens[1] * 1.12 if lens[1] >= lens[0] else lens[1])
+        # cámara fija pero con movimiento visible (antes salía >25% de frames quietos): paneo de al menos 0.7 m en el
+        # punto de mira (perpendicular a la vista) y zoom 1.3x
+        vx, vy = m0[0] - c0[0], m0[1] - c0[1]; nv = math.hypot(vx, vy) or 1.0
+        px, py = -vy / nv, vx / nv
+        dm = math.hypot(m1[0] - m0[0], m1[1] - m0[1])
+        if dm < 0.7:
+            sgn = -1 if SHOT.get("invertir") else 1
+            m1 = (m0[0] + sgn * px * 0.7, m0[1] + sgn * py * 0.7, m1[2])
+        c1 = c0; lens = (lens[0], max(lens[1], lens[0]) * 1.3)
     else:
         cc = ((m0[0] + m1[0]) / 2, (m0[1] + m1[1]) / 2)
         def pol(c):
@@ -1709,7 +1733,8 @@ def orbita(r, z, a0, a1, mira_, lens, f):
         z = max(z, 1.1); a = math.radians((a0 + a1) / 2)
         cam.location = (math.cos(a) * r, math.sin(a) * r, z); cam.keyframe_insert("location", frame=1)
         mira.location = mira_; mira.keyframe_insert("location", frame=1)
-        cd.lens = lens; cd.keyframe_insert("lens", frame=1); cd.lens = lens * 1.15; cd.keyframe_insert("lens", frame=N)
+        mira.location = (mira_[0] + math.sin(a) * 0.6, mira_[1] - math.cos(a) * 0.6, mira_[2]); mira.keyframe_insert("location", frame=N)
+        cd.lens = lens; cd.keyframe_insert("lens", frame=1); cd.lens = lens * 1.3; cd.keyframe_insert("lens", frame=N)
         cd.dof.aperture_fstop = f
         return
     k = 6
