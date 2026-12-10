@@ -1,0 +1,20 @@
+EXPOSICION {"calavera_on_0": {"mediana": 144.0, "gamma": 1.0, "quemado_pct": 0.0}, "rueda_1": {"mediana": 30.0, "gamma": 1.0, "quemado_pct": 0.0}, "linea_2": {"mediana": 62.0, "gamma": 1.0, "quemado_pct": 0.0}, "faro_3": {"mediana": 20.0, "gamma": 1.374, "quemado_pct": 0.0}, "reveal34_4": {"mediana": 59.0, "gamma": 1.0, "quemado_pct": 0.001}, "rueda_5": {"mediana": 34.0, "gamma": 1.0, "quemado_pct": 0.294}, "frente_6": {"mediana": 62.0, "gamma": 1.0, "quemado_pct": 0.001}, "faro_7": {"mediana": 22.0, "gamma": 1.323, "quemado_pct": 0.0}, "perfil_8": {"mediana": 39.0, "gamma": 1.0, "quemado_pct": 0.0}, "calavera_9": {"mediana": 135.0, "gamma": 1.0, "quemado_pct": 0.0}, "orbita90_10": {"mediana": 48.0, "gamma": 1.0, "quemado_pct": 0.0}, "linea_11": {"mediana": 59.0, "gamma": 1.0, "quemado_pct": 0.0}, "frente34_12": {"mediana": 51.0, "gamma": 1.0, "quemado_pct": 0.0}, "rueda_13": {"mediana": 30.0, "gamma": 1.0, "quemado_pct": 0.0}, "trasera_14": {"mediana": 197.0, "gamma": 0.75, "quemado_pct": 0.0}, "faro_15": {"mediana": 35.0, "gamma": 1.0, "quemado_pct": 0.0}, "frente_16": {"mediana": 60.0, "gamma": 1.0, "quemado_pct": 0.014}, "calavera_on_17": {"mediana": 164.0, "gamma": 1.0, "quemado_pct": 0.0}}
+AUDIO original: I=-4.49 LUFS TP=2.46 dBTP LRA=3.2
+CHECK OK  duracion 15-20 s: 15.8
+CHECK OK  frame 0 no blanco/negro y con detalle: media 74 std 69
+CHECK OK  sin frames blancos fuera del flash: []
+CHECK OK  sin frames negros: []
+CHECK OK  loop: ultimo frame = frame 0: 12.64
+CHECK OK  audio -14 LUFS (+-1): -14.04
+CHECK OK  true peak <= -1 dBTP: -5.98
+CHECK MAL movimiento: frames casi quietos < 25%: 31.7
+CHECK OK  color (no blanco y negro): 0.492
+CHECK OK  toma minima >= 0.4 s: 0.433
+CHECK OK  cortes en beat (+-1 frame): 0.48
+CHECK OK  gancho 0.5-1 s: 0.9
+CHECK OK  flash solo en el drop (<=1): 1
+CHECK OK  drop de la música = corte del reveal (+-0.12 s): -0.107
+CHECK OK  loop de audio parejo (inicio vs final, +-3 dB): -2.4
+CHECK OK  sin fade: final >= drop -4 dB: 3.6
+CHECK OK  tomas con exposicion corregida: {'faro_3': {'mediana': 20.0, 'gamma': 1.374, 'quemado_pct': 0.0}, 'faro_7': {'mediana': 22.0, 'gamma': 1.323, 'quemado_pct': 0.0}, 'trasera_14': {'mediana': 197.0, 'gamma': 0.75, 'quemado_pct': 0.0}}
+FALLÓ LA VERIFICACIÓN: movimiento: frames casi quietos < 25%
