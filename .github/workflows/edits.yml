@@ -72,7 +72,7 @@ jobs:
           if not uid:
               # el dueño (6-dic-2026): NUNCA repetir coche. Fuera todo modelo ya renderizado (historial) o marcado "usado".
               usados = {x.get("modelo") for x in H} | {x["uid"] for x in M if x.get("usado")}
-              cand = [x for x in M if x["uid"] not in usados and x.get("modificado") and not x.get("revisar_luces")]   # sin luces configuradas = no
+              cand = [x for x in M if x["uid"] not in usados and x.get("modificado") and x.get("aprobado") and not x.get("revisar_luces")]   # sin luces configuradas = no
               if not cand:
                   sys.stderr.write("::error::no quedan coches MODIFICADOS sin usar en modelos.json: hay que aprobar modelos nuevos\n"); sys.exit(1)
               peso = [1.0 / x.get("prioridad", 4) ** 1.5 for x in cand]
