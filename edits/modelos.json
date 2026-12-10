@@ -417,7 +417,7 @@
   "autor": "Jan Esch",
   "licencia": "CC BY 4.0",
   "frente": "auto",
-  "aprobado": true,
+  "aprobado": false,
   "modificado": true,
   "estilos": [
    "serie"
@@ -434,7 +434,7 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie)",
+  "nota": "fuera 10-dic-2026: 1.2M caras, pedazos de render >6 h (cancelados 2 veces) y luces de caricatura",
   "revisar_luces": true
  },
  {
