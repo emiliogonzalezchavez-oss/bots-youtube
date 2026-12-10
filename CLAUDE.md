@@ -107,3 +107,5 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
 - Luces 10-dic-2026 (stills faro_on/calavera_on de 10 modelos): solo BMW M3 E92 Stance (ojos de ángel + calavera roja) y
   Ferrari 488 Pista wb (LEDs + aro rojo) se ven reales. RWB/M4/E30: faros y calaveras planos (gris/salmón); Supra GT300,
   240Z, E34, 350Z: frente/atrás invertidos en las tomas de luces; Evo IX: calavera sin luz. Siguen con "revisar_luces".
+- apt transitorio (10-dic-2026): 2 pedazos del M3 murieron en "apt-get update/install" (exit 100, mirror de GitHub falló un
+  momento), no por el edit. Ahora todos los workflows reintentan apt 3 veces (sleep 15). Si un pedazo igual muere, retocar.yml.
