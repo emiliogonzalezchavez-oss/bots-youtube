@@ -418,7 +418,7 @@ def _rojo(p, nm):
 
 def _es_cola_emisor(m):
     p = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if m.use_nodes else None
-    nm = m.name.lower()
+    nm = m.name.lower().replace("detail", "")   # "details" contiene "tail" (Supra GT300: plástico del interior brillaba rojo)
     return bool(p) and any(k in nm for k in K_COLA) and not any(k in nm for k in K_COVER + K_NUNCA + K_APAGADA) and not _transp(p)
 
 LUCES = []   # (socket de emisión, fuerza normal): se animan al encender/apagar
@@ -429,6 +429,21 @@ for _m in bpy.data.materials:
             for _l in list(_p.inputs["Base Color"].links): _m.node_tree.links.remove(_l)
             _p.inputs["Base Color"].default_value = (0.78, 0.78, 0.74, 1); _p.inputs["Roughness"].default_value = 0.45
             print("PLACA sin texto:", _m.name)
+# 10-dic-2026: un mismo material de "luz" usado en faros y calaveras (E30 Pandem: Light_Max1) salía BLANCO atrás.
+# Se duplica para los objetos traseros (nombre con tail/rear/heck/calavera) y la copia se llama "<mat>_tail" -> brilla rojo.
+for _o in meshes(objs):
+    _on = _o.name.lower()
+    if not any(k in _on for k in ("tail", "rear_l", "rearl", "heck", "calavera", "backlight", "back_light")):
+        continue
+    for _sl in _o.material_slots:
+        _mm = _sl.material
+        if not _mm or "tail" in _mm.name.lower() or not any(k in _mm.name.lower() for k in ("light", "lamp", "led", "bulb", "emis")):
+            continue
+        if any(k in _mm.name.lower() for k in K_COVER + K_APAGADA + ("red", "orange", "amber")):
+            continue
+        _cp = bpy.data.materials.get(_mm.name + "_tail") or _mm.copy()
+        _cp.name = _mm.name + "_tail"; _sl.material = _cp
+        print("LUZ trasera separada:", _mm.name, "->", _cp.name, "en", _o.name)
 HAY_EMISOR_COLA = any(_es_cola_emisor(m) for m in bpy.data.materials)
 
 def luz_mat(m, p, nm):
@@ -503,7 +518,7 @@ for m in bpy.data.materials:
             m.node_tree.links.remove(l)
         p.inputs["Emission Strength"].default_value = 0.0
         continue
-    luz_mat(m, p, nm)
+    luz_mat(m, p, nm.replace("detail", ""))
 
 # ------------------------------------------------------------------ decoración (livery)
 # Colores de fábrica reales + rines/calipers + franjas; nada de texto ni logos inventados.
