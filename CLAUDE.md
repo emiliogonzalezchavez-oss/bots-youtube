@@ -104,3 +104,6 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   calaveras blancas), exterior con cámara fija = >25% frames quietos, pedazos de 6 h en modelos pesados (R35 LB 1.2M caras) y
   edits.yml volvía a elegir el mismo coche fallado. Ahora: "revisar_luces": true bloquea el coche hasta configurar sus luces
   (revisar_modelos.yml variantes=dump lista los materiales), exterior con paneo >=0.7 m + zoom 1.3x.
+- Luces 10-dic-2026 (stills faro_on/calavera_on de 10 modelos): solo BMW M3 E92 Stance (ojos de ángel + calavera roja) y
+  Ferrari 488 Pista wb (LEDs + aro rojo) se ven reales. RWB/M4/E30: faros y calaveras planos (gris/salmón); Supra GT300,
+  240Z, E34, 350Z: frente/atrás invertidos en las tomas de luces; Evo IX: calavera sin luz. Siguen con "revisar_luces".

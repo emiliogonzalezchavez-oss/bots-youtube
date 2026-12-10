@@ -81,8 +81,8 @@ jobs:
           if not liv:
               est = [e for e in (m.get("estilos") or ["guards_red"]) if FAM.get(e) != ult.get("color")] or m.get("estilos") or ["guards_red"]
               liv = random.choice(est)
-          if not esc:
-              esc = "exterior" if ult.get("escenario") == "estudio" else "estudio"
+          if not esc:   # "escenario" fijo por modelo (p. ej. solo estudio mientras el exterior no esté probado)
+              esc = m.get("escenario") or ("exterior" if ult.get("escenario") == "estudio" else "estudio")
           print(f"MODELO={uid}\nLIV={liv}\nCOLORFAM={FAM.get(liv, liv)}\nESC={esc}\nLOC={m.get('locacion', 'touge')}\nPOPUPS={1 if m.get('popups') else 0}\nEVITAR={','.join(m.get('evitar', []))}")
           PY
           if [ "${{ github.event_name }}" != "workflow_dispatch" ]; then P=false; else P="${{ inputs.preview }}"; fi
