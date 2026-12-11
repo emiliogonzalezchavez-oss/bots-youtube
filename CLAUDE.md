@@ -127,3 +127,7 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   (frame 0 negro, con el criterio viejo) y 20261211-1022-retoque sin edit.mp4 ("FALTA la toma 1"): retocar.yml se lanzó con base_run = otro
   retoque (48727330524), que solo guarda las tomas que re-renderizó. base_run SIEMPRE = run original de edits.yml (aquí 48671661260) con
   TODAS las tomas a cambiar juntas; retocar.yml ahora lo rechaza al inicio si base_run no es de edits.yml.
+- Revisión 11-dic-2026 (tarde): 20261211-1530 (Ferrari 488 Pista wb 16c28f5b, render COMPLETO de edits.yml 48752556284 con faros al 40% + verificar relajado)
+  pasó verificar_edit y revisión de cerca (gancho frame 0 calavera roja encendida, pintura glossy real, LEDs, RAYS + calipers rojos, Pirelli, sin
+  patinar, loop OK) -> SUBIDO https://youtube.com/shorts/H8L8cctcE8M ("usado": true). Fue el 2º video del día (1º = M3 0ezJYUvIDYk). El retoque
+  48764267674 quedó redundante (usar el edit completo de edits.yml cuando existe, no re-renderizar tomas de más).
