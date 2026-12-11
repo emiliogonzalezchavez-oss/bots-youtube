@@ -109,3 +109,4 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   240Z, E34, 350Z: frente/atrás invertidos en las tomas de luces; Evo IX: calavera sin luz. Siguen con "revisar_luces".
 - apt transitorio (10-dic-2026): 2 pedazos del M3 murieron en "apt-get update/install" (exit 100, mirror de GitHub falló un
   momento), no por el edit. Ahora todos los workflows reintentan apt 3 veces (sleep 15). Si un pedazo igual muere, retocar.yml.
+- Revisión 10-dic-2026 (noche): 20261210-2204 (M3 E92 Stance) salió sin edit.mp4 (2 pedazos muertos por apt, tomas 15.0s vs 15.8s); retocar.yml lo rehízo como 20261211-0126-retoque, pasó verificar_edit y revisión de cerca -> SUBIDO https://youtube.com/shorts/0ezJYUvIDYk ("usado": true).
