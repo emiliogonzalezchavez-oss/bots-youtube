@@ -17,6 +17,12 @@ jobs:
       modelo: ${{ steps.p.outputs.modelo }}
     steps:
       - uses: actions/checkout@v5
+      - name: base_run debe ser un run de edits.yml (un retoque solo guarda las tomas que re-renderizó)
+        env: { GH_TOKEN: "${{ github.token }}", BASE: "${{ inputs.base_run }}" }
+        run: |
+          P=$(gh api "repos/${{ github.repository }}/actions/runs/$BASE" --jq .path)
+          echo "base_run $BASE = $P"
+          [ "$P" = ".github/workflows/edits.yml" ] || { echo "::error::base_run debe ser un run de edits.yml (es $P); usa el run original y junta todas las tomas a cambiar"; exit 1; }
       - uses: actions/download-artifact@v4
         with: { name: plan, run-id: "${{ inputs.base_run }}", github-token: "${{ github.token }}" }
       - uses: actions/download-artifact@v4

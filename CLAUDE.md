@@ -123,3 +123,7 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
 - Frame negro vs moody (11-dic-2026): verificar_edit tiraba ganchos oscuros CON la luz encendida (media 7 pero std 17 y calavera
   roja brillando). Ahora un frame es "negro" solo si media<6 Y p99<60 (sin ninguna luz clara); frame 0 pasa si media>20 O p99>=60.
   Una toma de calavera/faro apagada que queda negra (sin luz) SÍ se re-renderiza (ej. toma "calavera" plana -> "calavera_on").
+- Revisión 11-dic-2026 (mañana): Ferrari 488 Pista wb (16c28f5b) NO se subió: 20261211-0604 y 20261211-0832-retoque fallaron verificar_edit
+  (frame 0 negro, con el criterio viejo) y 20261211-1022-retoque sin edit.mp4 ("FALTA la toma 1"): retocar.yml se lanzó con base_run = otro
+  retoque (48727330524), que solo guarda las tomas que re-renderizó. base_run SIEMPRE = run original de edits.yml (aquí 48671661260) con
+  TODAS las tomas a cambiar juntas; retocar.yml ahora lo rechaza al inicio si base_run no es de edits.yml.
