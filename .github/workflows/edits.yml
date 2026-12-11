@@ -209,6 +209,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      max-parallel: 18   # deja 2 runners libres de los 20 de la cuenta para subidas/retoques (si no, un render tapa todo)
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.tomas) }}
     steps:

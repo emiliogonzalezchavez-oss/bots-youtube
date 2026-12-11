@@ -110,3 +110,5 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
 - apt transitorio (10-dic-2026): 2 pedazos del M3 murieron en "apt-get update/install" (exit 100, mirror de GitHub falló un
   momento), no por el edit. Ahora todos los workflows reintentan apt 3 veces (sleep 15). Si un pedazo igual muere, retocar.yml.
 - Revisión 10-dic-2026 (noche): 20261210-2204 (M3 E92 Stance) salió sin edit.mp4 (2 pedazos muertos por apt, tomas 15.0s vs 15.8s); retocar.yml lo rehízo como 20261211-0126-retoque, pasó verificar_edit y revisión de cerca -> SUBIDO https://youtube.com/shorts/0ezJYUvIDYk ("usado": true).
+- Runners (11-dic-2026): un edit abre 20 pedazos a la vez y satura las 20 máquinas de la cuenta -> la subida del M3 (repo
+  bot-youtube) quedó en cola horas detrás del render del 488. Puesto max-parallel: 18 en edits.yml para dejar 2 libres.
