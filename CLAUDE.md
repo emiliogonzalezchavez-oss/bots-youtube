@@ -112,3 +112,6 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
 - Revisión 10-dic-2026 (noche): 20261210-2204 (M3 E92 Stance) salió sin edit.mp4 (2 pedazos muertos por apt, tomas 15.0s vs 15.8s); retocar.yml lo rehízo como 20261211-0126-retoque, pasó verificar_edit y revisión de cerca -> SUBIDO https://youtube.com/shorts/0ezJYUvIDYk ("usado": true).
 - Runners (11-dic-2026): un edit abre 20 pedazos a la vez y satura las 20 máquinas de la cuenta -> la subida del M3 (repo
   bot-youtube) quedó en cola horas detrás del render del 488. Puesto max-parallel: 18 en edits.yml para dejar 2 libres.
+- Duplicado (11-dic-2026): el M3 se subió DOS veces (0ezJYUvIDYk a la 1:28 por una tarea; 702daCGfdV8 a la 1:56 por otra) porque
+  varias tareas encimadas subieron la misma carpeta. Arreglo: subir_nightshift.yml ya no sube si hay un video con el mismo
+  título subido hoy (subir.py hoy). Para quitar un duplicado sin borrarlo: ocultar_video.yml (subir.py privar <id> private).
