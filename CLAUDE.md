@@ -115,3 +115,6 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
 - Duplicado (11-dic-2026): el M3 se subió DOS veces (0ezJYUvIDYk a la 1:28 por una tarea; 702daCGfdV8 a la 1:56 por otra) porque
   varias tareas encimadas subieron la misma carpeta. Arreglo: subir_nightshift.yml ya no sube si hay un video con el mismo
   título subido hoy (subir.py hoy). Para quitar un duplicado sin borrarlo: ocultar_video.yml (subir.py privar <id> private).
+- Token solo-subir (11-dic-2026): TOKEN_FACTBOMB tiene scope youtube.upload, NO puede editar/borrar videos (403 insufficient scopes).
+  privatizar.yml/ocultar_video fallan. Para quitar un duplicado: el dueño lo borra en YouTube Studio, o reconecta el token con
+  scope youtube.force-ssl (lo pega él). Por eso el guard anti-duplicado en subir_nightshift es la defensa real.
