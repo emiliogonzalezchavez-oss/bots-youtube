@@ -120,3 +120,6 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   scope youtube.force-ssl (lo pega él). Por eso el guard anti-duplicado en subir_nightshift es la defensa real.
 - Frame 0 negro (11-dic-2026): el gancho "calavera_on"/"faro_on" arrancaba con luces al 0% y coche oscuro -> frame 0 negro
   (verificar_edit: media 7). La curva de "enciende" ahora arranca al 40% (no 0): el primer frame ya muestra las luces.
+- Frame negro vs moody (11-dic-2026): verificar_edit tiraba ganchos oscuros CON la luz encendida (media 7 pero std 17 y calavera
+  roja brillando). Ahora un frame es "negro" solo si media<6 Y p99<60 (sin ninguna luz clara); frame 0 pasa si media>20 O p99>=60.
+  Una toma de calavera/faro apagada que queda negra (sin luz) SÍ se re-renderiza (ej. toma "calavera" plana -> "calavera_on").

@@ -36,8 +36,10 @@ for s in plan["shots"]:
     if "flash" in s.get("fx", []):
         flash_ok |= set(range(f0, f0 + 5))
     f0 += s["frames"]
+alto = [float(np.percentile(g[i], 99)) for i in range(n)]   # brillo de la zona más clara: una luz/LED encendido lo sube
 blancos = [i for i in range(n) if g[i].mean() > 235 and g[i].std() < 15 and i not in flash_ok]
-negros = [i for i in range(n) if g[i].mean() < 6]
+# negro de verdad = oscuro Y sin ninguna luz clara (una calavera/faro encendido salva el frame aunque el coche esté oscuro)
+negros = [i for i in range(n) if g[i].mean() < 6 and alto[i] < 60]
 dif = np.abs(np.diff(g, axis=0)).mean(axis=(1, 2))
 quieto = float((dif < 0.6).mean() * 100)
 mx_, mn_ = rgb.max(axis=3), rgb.min(axis=3)
@@ -68,7 +70,7 @@ fade_db = round(float(dbm(dur_a - 1.5, dur_a) - dbm(f_rev or 3.5, (f_rev or 3.5)
 F = plan.get("formula", {})
 checks = {
     "duracion 15-20 s": (15.0 <= dur <= 20.0, round(dur, 3)),
-    "frame 0 no blanco/negro y con detalle": (20 < g[0].mean() < 230 and g[0].std() > 8, f"media {g[0].mean():.0f} std {g[0].std():.0f}"),
+    "frame 0 no blanco/negro y con detalle": ((g[0].mean() < 230 and g[0].std() > 8 and (g[0].mean() > 20 or alto[0] >= 60)), f"media {g[0].mean():.0f} std {g[0].std():.0f} alto {alto[0]:.0f}"),
     "sin frames blancos fuera del flash": (not blancos, blancos[:10]),
     "sin frames negros": (not negros, negros[:10]),
     "loop: ultimo frame = frame 0": (loop < 14, round(loop, 2)),
