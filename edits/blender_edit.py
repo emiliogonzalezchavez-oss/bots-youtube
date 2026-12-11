@@ -1550,7 +1550,7 @@ def animar_luces(modo):
     """enciende: 0 -> parpadeo -> 100% en 8 frames; apaga: lo inverso en los últimos 8; apagadas: todo en 0 (de día)"""
     if modo in ("on", None) or not LUCES:
         return
-    curva = [(1, 0.0), (3, 0.55), (4, 0.12), (6, 0.85), (8, 1.0)]
+    curva = [(1, 0.4), (3, 0.6), (4, 0.25), (6, 0.9), (8, 1.0)]   # arranca al 40% (no 0): el frame 0 del gancho ya muestra las luces encendidas (si no, sale negro)
     for sk, base in LUCES:
         if modo == "apagadas":
             sk.default_value = 0.0; continue

@@ -118,3 +118,5 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
 - Token solo-subir (11-dic-2026): TOKEN_FACTBOMB tiene scope youtube.upload, NO puede editar/borrar videos (403 insufficient scopes).
   privatizar.yml/ocultar_video fallan. Para quitar un duplicado: el dueño lo borra en YouTube Studio, o reconecta el token con
   scope youtube.force-ssl (lo pega él). Por eso el guard anti-duplicado en subir_nightshift es la defensa real.
+- Frame 0 negro (11-dic-2026): el gancho "calavera_on"/"faro_on" arrancaba con luces al 0% y coche oscuro -> frame 0 negro
+  (verificar_edit: media 7). La curva de "enciende" ahora arranca al 40% (no 0): el primer frame ya muestra las luces.
