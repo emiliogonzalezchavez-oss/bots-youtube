@@ -131,3 +131,4 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   pasó verificar_edit y revisión de cerca (gancho frame 0 calavera roja encendida, pintura glossy real, LEDs, RAYS + calipers rojos, Pirelli, sin
   patinar, loop OK) -> SUBIDO https://youtube.com/shorts/H8L8cctcE8M ("usado": true). Fue el 2º video del día (1º = M3 0ezJYUvIDYk). El retoque
   48764267674 quedó redundante (usar el edit completo de edits.yml cuando existe, no re-renderizar tomas de más).
+- Revisión 11-dic-2026 (noche): 20261211-1746-retoque (Ferrari 488 Pista wb 16c28f5b) NO se subió: coche repetido (ya salió H8L8cctcE8M). edits.yml 48898980759 falló en plan: "no quedan coches MODIFICADOS sin usar" (los 9 restantes tienen "revisar_luces"); no habrá edits hasta configurar `mats` de luces de alguno.
