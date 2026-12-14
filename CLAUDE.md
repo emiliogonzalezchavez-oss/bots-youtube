@@ -132,3 +132,9 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   patinar, loop OK) -> SUBIDO https://youtube.com/shorts/H8L8cctcE8M ("usado": true). Fue el 2º video del día (1º = M3 0ezJYUvIDYk). El retoque
   48764267674 quedó redundante (usar el edit completo de edits.yml cuando existe, no re-renderizar tomas de más).
 - Revisión 11-dic-2026 (noche): 20261211-1746-retoque (Ferrari 488 Pista wb 16c28f5b) NO se subió: coche repetido (ya salió H8L8cctcE8M). edits.yml 48898980759 falló en plan: "no quedan coches MODIFICADOS sin usar" (los 9 restantes tienen "revisar_luces"); no habrá edits hasta configurar `mats` de luces de alguno.
+- Luces a mano (14-dic-2026): `mats` en modelos.json acepta "faro", "drl", "calavera", "faro_calavera" (blanco adelante/rojo atrás por
+  posición), "mica", "mica_roja", "apagar" y "fuerza" {grupo: valor}; manda sobre luz_mat (log LUZOVR). El dump (variantes=dump) ya da
+  posición x/z y cuántos objetos están adelante/atrás. Supra GT300, 240Z, E34, 350Z y M4 tenían frente/atrás al revés -> "girar": true.
+  E30 Pandem desbloqueado: calavera roja 2.0 + mica roja oscura (rojo claro con luz = salmón), faros sin emisor -> "evitar" faro_on/faro.
+  350Z RB: calavera bien, faros = huecos negros (sin emisor) y frente muy oscuro; sigue con "revisar_luces". GT300/240Z/Evo/RWB/E34/M4
+  siguen bloqueados (faros sin emisor o atlas de textura). Llanta trasera vista de atrás se ve gris clara/lisa (revisar en la hoja).
