@@ -1,0 +1,21 @@
+EXPOSICION {"faro_on_0": {"mediana": 114.0, "gamma": 1.0, "quemado_pct": 0.019}, "rueda_1": {"mediana": 45.0, "gamma": 1.579, "quemado_pct": 0.004}, "linea_2": {"mediana": 130.0, "gamma": 1.0, "quemado_pct": 0.001}, "calavera_3": {"mediana": 124.0, "gamma": 1.0, "quemado_pct": 0.025}, "reveal34_4": {"mediana": 79.0, "gamma": 1.0, "quemado_pct": 0.069}, "linea_5": {"mediana": 125.0, "gamma": 1.0, "quemado_pct": 0.007}, "perfil_6": {"mediana": 75.0, "gamma": 1.0, "quemado_pct": 0.042}, "calavera_7": {"mediana": 150.0, "gamma": 1.0, "quemado_pct": 0.04}, "trasera_8": {"mediana": 66.0, "gamma": 1.23, "quemado_pct": 0.012}, "faro_9": {"mediana": 118.0, "gamma": 1.0, "quemado_pct": 0.05}, "orbita90_10": {"mediana": 79.0, "gamma": 1.0, "quemado_pct": 0.032}, "rueda_gira_11": {"mediana": 53.0, "gamma": 1.43, "quemado_pct": 0.094}, "frente34_12": {"mediana": 70.0, "gamma": 1.177, "quemado_pct": 0.031}, "rueda_13": {"mediana": 50.0, "gamma": 1.483, "quemado_pct": 0.011}, "frente_14": {"mediana": 73.0, "gamma": 1.139, "quemado_pct": 0.065}, "linea_15": {"mediana": 125.0, "gamma": 1.0, "quemado_pct": 0.011}, "perfil_16": {"mediana": 93.0, "gamma": 1.0, "quemado_pct": 0.473}, "calavera_17": {"mediana": 123.0, "gamma": 1.0, "quemado_pct": 0.034}, "trasera_18": {"mediana": 55.0, "gamma": 1.396, "quemado_pct": 0.001}, "faro_on_19": {"mediana": 116.0, "gamma": 1.0, "quemado_pct": 0.016}}
+AUDIO original: I=-4.49 LUFS TP=2.46 dBTP LRA=3.2
+CHECK OK  duracion 15-20 s: 15.8
+CHECK OK  frame 0 no blanco/negro y con detalle: media 60 std 49
+CHECK OK  sin frames blancos fuera del flash: []
+CHECK OK  sin frames negros: []
+CHECK OK  loop: ultimo frame = frame 0: 2.46
+CHECK OK  audio -14 LUFS (+-1): -14.04
+CHECK OK  true peak <= -1 dBTP: -5.98
+CHECK OK  movimiento: frames casi quietos < 25%: 17.1
+CHECK OK  color (no blanco y negro): 0.178
+CHECK OK  toma minima >= 0.4 s: 0.4
+CHECK OK  cortes en beat (+-1 frame): 0.48
+CHECK OK  gancho 0.5-1 s: 0.9
+CHECK OK  flash solo en el drop (<=1): 1
+CHECK OK  drop de la música = corte del reveal (+-0.12 s): -0.107
+CHECK OK  loop de audio parejo (inicio vs final, +-3 dB): -2.4
+CHECK OK  sin fade: final >= drop -4 dB: 3.6
+CHECK OK  tomas con exposicion corregida: {'rueda_1': {'mediana': 45.0, 'gamma': 1.579, 'quemado_pct': 0.004}, 'trasera_8': {'mediana': 66.0, 'gamma': 1.23, 'quemado_pct': 0.012}, 'rueda_gira_11': {'mediana': 53.0, 'gamma': 1.43, 'quemado_pct': 0.094}, 'frente34_12': {'mediana': 70.0, 'gamma': 1.177, 'quemado_pct': 0.031}, 'rueda_13': {'mediana': 50.0, 'gamma': 1.483, 'quemado_pct': 0.011}, 'frente_14': {'mediana': 73.0, 'gamma': 1.139, 'quemado_pct': 0.065}, 'trasera_18': {'mediana': 55.0, 'gamma': 1.396, 'quemado_pct': 0.001}}
+VERIFICACION OK
+LISTO ../out/edit.mp4 (15.79 s, color neutro)

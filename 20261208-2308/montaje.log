@@ -1,0 +1,20 @@
+EXPOSICION {"calavera_on_0": {"mediana": 46.0, "gamma": 1.0, "quemado_pct": 0.0}, "rueda_1": {"mediana": 42.0, "gamma": 1.0, "quemado_pct": 0.0}, "faro_2": {"mediana": 40.0, "gamma": 1.0, "quemado_pct": 0.041}, "linea_3": {"mediana": 40.0, "gamma": 1.0, "quemado_pct": 0.186}, "reveal34_4": {"mediana": 50.0, "gamma": 1.0, "quemado_pct": 0.005}, "calavera_5": {"mediana": 44.0, "gamma": 1.0, "quemado_pct": 0.0}, "frente34_6": {"mediana": 48.0, "gamma": 1.0, "quemado_pct": 0.008}, "faro_7": {"mediana": 38.0, "gamma": 1.0, "quemado_pct": 0.013}, "perfil_8": {"mediana": 37.0, "gamma": 1.0, "quemado_pct": 0.0}, "rueda_9": {"mediana": 32.0, "gamma": 1.0, "quemado_pct": 0.0}, "frente_10": {"mediana": 43.0, "gamma": 1.0, "quemado_pct": 0.001}, "linea_11": {"mediana": 41.0, "gamma": 1.0, "quemado_pct": 0.184}, "orbita90_12": {"mediana": 42.0, "gamma": 1.0, "quemado_pct": 0.001}, "calavera_13": {"mediana": 33.0, "gamma": 1.0, "quemado_pct": 0.016}, "trasera_14": {"mediana": 57.0, "gamma": 1.0, "quemado_pct": 0.241}, "faro_15": {"mediana": 38.0, "gamma": 1.0, "quemado_pct": 0.001}, "calavera_on_16": {"mediana": 48.0, "gamma": 1.0, "quemado_pct": 0.0}}
+AUDIO original: I=-4.49 LUFS TP=2.46 dBTP LRA=3.2
+CHECK OK  duracion 15-20 s: 15.8
+CHECK OK  frame 0 no blanco/negro y con detalle: media 36 std 25
+CHECK OK  sin frames blancos fuera del flash: []
+CHECK OK  sin frames negros: []
+CHECK OK  loop: ultimo frame = frame 0: 8.84
+CHECK OK  audio -14 LUFS (+-1): -14.04
+CHECK OK  true peak <= -1 dBTP: -5.98
+CHECK MAL movimiento: frames casi quietos < 25%: 29.2
+CHECK OK  color (no blanco y negro): 0.42
+CHECK OK  toma minima >= 0.4 s: 0.467
+CHECK OK  cortes en beat (+-1 frame): 0.48
+CHECK OK  gancho 0.5-1 s: 0.9
+CHECK OK  flash solo en el drop (<=1): 1
+CHECK OK  drop de la música = corte del reveal (+-0.12 s): -0.107
+CHECK OK  loop de audio parejo (inicio vs final, +-3 dB): -2.4
+CHECK OK  sin fade: final >= drop -4 dB: 3.6
+CHECK OK  tomas con exposicion corregida: {}
+FALLÓ LA VERIFICACIÓN: movimiento: frames casi quietos < 25%

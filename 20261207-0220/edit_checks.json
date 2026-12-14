@@ -1,0 +1,97 @@
+{
+ "duracion 15-20 s": {
+  "ok": true,
+  "valor": 15.8
+ },
+ "frame 0 no blanco/negro y con detalle": {
+  "ok": true,
+  "valor": "media 32 std 44"
+ },
+ "sin frames blancos fuera del flash": {
+  "ok": true,
+  "valor": []
+ },
+ "sin frames negros": {
+  "ok": false,
+  "valor": [
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37
+  ]
+ },
+ "loop: ultimo frame = frame 0": {
+  "ok": true,
+  "valor": 1.2
+ },
+ "audio -14 LUFS (+-1)": {
+  "ok": true,
+  "valor": -14.04
+ },
+ "true peak <= -1 dBTP": {
+  "ok": true,
+  "valor": -5.98
+ },
+ "movimiento: frames casi quietos < 25%": {
+  "ok": true,
+  "valor": 18.2
+ },
+ "color (no blanco y negro)": {
+  "ok": true,
+  "valor": 0.3
+ },
+ "toma minima >= 0.4 s": {
+  "ok": true,
+  "valor": 0.433
+ },
+ "cortes en beat (+-1 frame)": {
+  "ok": true,
+  "valor": 0.48
+ },
+ "gancho 0.5-1 s": {
+  "ok": true,
+  "valor": 0.9
+ },
+ "flash solo en el drop (<=1)": {
+  "ok": true,
+  "valor": 1
+ },
+ "drop de la m\u00fasica = corte del reveal (+-0.12 s)": {
+  "ok": true,
+  "valor": -0.107
+ },
+ "loop de audio parejo (inicio vs final, +-3 dB)": {
+  "ok": true,
+  "valor": -2.4
+ },
+ "sin fade: final >= drop -4 dB": {
+  "ok": true,
+  "valor": 3.6
+ },
+ "tomas con exposicion corregida": {
+  "ok": true,
+  "valor": {
+   "reveal34_4": {
+    "mediana": 28.0,
+    "gamma": 1.193,
+    "quemado_pct": 0.137
+   },
+   "frente34_10": {
+    "mediana": 27.0,
+    "gamma": 1.212,
+    "quemado_pct": 0.117
+   },
+   "cenital_gira_12": {
+    "mediana": 19.0,
+    "gamma": 1.4,
+    "quemado_pct": 0.039
+   }
+  }
+ }
+}
