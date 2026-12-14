@@ -464,7 +464,8 @@
    "shorts"
   ],
   "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie)",
-  "revisar_luces": true
+  "revisar_luces": true,
+  "girar": true
  },
  {
   "uid": "776628e54c494c42b730282d58d09114",
@@ -491,7 +492,12 @@
    "shorts"
   ],
   "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie)",
-  "revisar_luces": true
+  "revisar_luces": true,
+  "mats": {
+   "calavera": [
+    "BMWM_Light_Max1_tail"
+   ]
+  }
  },
  {
   "uid": "c35a14d811b042d792a6da69381f7f80",
@@ -546,7 +552,21 @@
   ],
   "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie)",
   "revisar_luces": true,
-  "girar": true
+  "girar": true,
+  "mats": {
+   "faro": [
+    "Nis350Z_lights_bump"
+   ],
+   "calavera": [
+    "Nis350Z_taillight_R"
+   ],
+   "apagar": [
+    "Nis350Z_lights",
+    "Nis350Z_lights_bump.001",
+    "Nis350Z_lights_bump.002",
+    "Nis350Z_tailglass.001"
+   ]
+  }
  },
  {
   "uid": "ffe1a3a1bcb34e0bb80f1aa41c9edb46",
