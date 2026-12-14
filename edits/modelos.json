@@ -328,7 +328,8 @@
    "shorts"
   ],
   "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie)",
-  "revisar_luces": true
+  "revisar_luces": true,
+  "girar": true
  },
  {
   "uid": "16c28f5b3ed24991ac3d1208f4a8bc1f",
@@ -382,7 +383,8 @@
    "shorts"
   ],
   "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie)",
-  "revisar_luces": true
+  "revisar_luces": true,
+  "girar": true
  },
  {
   "uid": "557eb82f542743e3bf0d55dcea564547",
@@ -543,7 +545,8 @@
    "shorts"
   ],
   "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie)",
-  "revisar_luces": true
+  "revisar_luces": true,
+  "girar": true
  },
  {
   "uid": "ffe1a3a1bcb34e0bb80f1aa41c9edb46",
@@ -569,7 +572,8 @@
    "shorts"
   ],
   "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie)",
-  "revisar_luces": true
+  "revisar_luces": true,
+  "girar": true
  },
  {
   "uid": "18348c1698f74d9db1497a791bd21a2f",

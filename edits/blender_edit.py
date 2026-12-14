@@ -558,6 +558,55 @@ try:
 except Exception as e:
     print("sin overrides", e)
 
+# 14-dic-2026: luces configuradas a mano en modelos.json -> "mats": {"faro": [...], "drl": [...], "calavera": [...],
+# "mica": [...], "mica_roja": [...], "apagar": [...]} (nombres de material tal cual del dump; ".001" etc. también cuentan).
+# Se aplica DESPUÉS de luz_mat y manda sobre lo automático. Color fijo (sin textura): una textura de atlas como emisión se ve
+# como disco plano.
+def _luz_ovr():
+    grupos = {k: set(OVR.get(k, [])) for k in ("faro", "drl", "calavera", "faro_calavera", "mica", "mica_roja", "apagar")}
+    if not any(grupos.values()):
+        return
+    fz = OVR.get("fuerza", {})
+    for m in bpy.data.materials:
+        p = bsdf_(m)
+        if not p:
+            continue
+        base = m.name.split(".")[0]
+        g = next((k for k, v in grupos.items() if m.name in v or base in v), None)
+        if not g:
+            continue
+        nt_ = m.node_tree; es, ec = p.inputs["Emission Strength"], p.inputs["Emission Color"]
+        LUCES[:] = [(s, b) for (s, b) in LUCES if s.id_data != nt_]   # lo automático de este material ya no cuenta
+        for l in list(es.links) + list(ec.links):
+            nt_.links.remove(l)
+        es.default_value = 0.0
+        if g in ("faro", "drl", "calavera"):
+            ec.default_value = {"faro": (0.95, 0.97, 1.0, 1), "drl": (0.92, 0.96, 1.0, 1), "calavera": (1.0, 0.004, 0.002, 1)}[g]
+            es.default_value = float(fz.get(g, {"faro": 4.0, "drl": 5.0, "calavera": 4.0}[g]))
+            LUCES.append((es, es.default_value))
+        elif g == "faro_calavera":   # mismo material adelante y atrás: blanco frío en x>0 (frente), rojo atrás
+            Lk = nt_.links.new
+            geo = nt_.nodes.new("ShaderNodeNewGeometry"); sx = nt_.nodes.new("ShaderNodeSeparateXYZ"); Lk(geo.outputs["Position"], sx.inputs[0])
+            fr = nt_.nodes.new("ShaderNodeMath"); fr.operation = "GREATER_THAN"; fr.inputs[1].default_value = 0.0; Lk(sx.outputs["X"], fr.inputs[0])
+            col = nt_.nodes.new("ShaderNodeMix"); col.data_type = "RGBA"
+            col.inputs[6].default_value = (1.0, 0.004, 0.002, 1); col.inputs[7].default_value = (0.95, 0.97, 1.0, 1)
+            Lk(fr.outputs[0], col.inputs[0]); Lk(col.outputs[2], ec)
+            mul = nt_.nodes.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; mul.inputs[0].default_value = 1.0
+            mul.inputs[1].default_value = float(fz.get("faro_calavera", 4.0)); Lk(mul.outputs[0], es)
+            LUCES.append((mul.inputs[1], mul.inputs[1].default_value))
+        elif g in ("mica", "mica_roja"):
+            for k in ("Base Color", "Alpha", "Transmission Weight"):
+                for l in list(p.inputs[k].links):
+                    nt_.links.remove(l)
+            p.inputs["Base Color"].default_value = (1, 1, 1, 1) if g == "mica" else (0.85, 0.01, 0.005, 1)
+            p.inputs["Alpha"].default_value = 1.0; p.inputs["Transmission Weight"].default_value = 1.0
+            p.inputs["Roughness"].default_value = 0.03; p.inputs["Metallic"].default_value = 0.0; p.inputs["IOR"].default_value = 1.5
+        print(f"LUZOVR {m.name}: {g} emis={es.default_value}")
+
+def bsdf_(m):
+    return next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if m.use_nodes else None
+_luz_ovr()
+
 area = {}
 for o in meshes(objs):
     sx, sy, sz = o.matrix_world.to_scale()
@@ -1073,7 +1122,11 @@ if getattr(A, "dump", False):
         em = round(p.inputs["Emission Strength"].default_value, 2) if p else None
         tr = round(p.inputs["Transmission Weight"].default_value, 2) if p else None
         tex = bool(p and p.inputs["Base Color"].is_linked)
-        print(f"MAT {nm} | objs {len(obs)} ({', '.join(sorted(set(obs))[:3])}) | color {col} tex {tex} | emit {em} | trans {tr}")
+        _os = [bpy.data.objects[o] for o in set(obs) if o in bpy.data.objects]
+        _a, _b = bbox(_os) if _os else (Vector(), Vector())
+        _cx = [((lambda q: (q[0].x + q[1].x) / 2)(bbox([o]))) for o in _os]
+        pos = f"x {_a.x:+.2f}..{_b.x:+.2f} z {_a.z:.2f}..{_b.z:.2f} adelante {sum(c > 0 for c in _cx)} atras {sum(c <= 0 for c in _cx)}"   # frente = +x (ya orientado)
+        print(f"MAT {nm} | objs {len(obs)} ({', '.join(sorted(set(obs))[:3])}) | color {col} tex {tex} | emit {em} | trans {tr} | {pos}")
     sys.exit(0)
 
 if PLAN.get("debug_materiales"):
