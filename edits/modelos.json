@@ -496,8 +496,18 @@
   "mats": {
    "calavera": [
     "BMWM_Light_Max1_tail"
-   ]
-  }
+   ],
+   "mica_roja": [
+    "BMWM_LightGlass_Red_Low1"
+   ],
+   "fuerza": {
+    "calavera": 2.0
+   }
+  },
+  "evitar": [
+   "faro_on",
+   "faro"
+  ]
  },
  {
   "uid": "c35a14d811b042d792a6da69381f7f80",
@@ -566,7 +576,11 @@
     "Nis350Z_lights_bump.002",
     "Nis350Z_tailglass.001"
    ]
-  }
+  },
+  "evitar": [
+   "faro_on",
+   "faro"
+  ]
  },
  {
   "uid": "ffe1a3a1bcb34e0bb80f1aa41c9edb46",

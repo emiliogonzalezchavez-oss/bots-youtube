@@ -598,7 +598,8 @@ def _luz_ovr():
             for k in ("Base Color", "Alpha", "Transmission Weight"):
                 for l in list(p.inputs[k].links):
                     nt_.links.remove(l)
-            p.inputs["Base Color"].default_value = (1, 1, 1, 1) if g == "mica" else (0.85, 0.01, 0.005, 1)
+            # mica roja oscura: un rojo claro con mucha luz se va a salmón/rosa con AgX (E30 Pandem 14-dic)
+            p.inputs["Base Color"].default_value = (1, 1, 1, 1) if g == "mica" else (*OVR.get("color_mica_roja", (0.45, 0.004, 0.002)), 1)
             p.inputs["Alpha"].default_value = 1.0; p.inputs["Transmission Weight"].default_value = 1.0
             p.inputs["Roughness"].default_value = 0.03; p.inputs["Metallic"].default_value = 0.0; p.inputs["IOR"].default_value = 1.5
         print(f"LUZOVR {m.name}: {g} emis={es.default_value}")
