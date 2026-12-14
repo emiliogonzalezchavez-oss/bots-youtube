@@ -491,8 +491,7 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie)",
-  "revisar_luces": true,
+  "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie); luces configuradas 14-dic-2026 (calavera roja + mica roja oscura, faros apagados: evitar faro_on/faro)",
   "mats": {
    "calavera": [
     "BMWM_Light_Max1_tail"
@@ -507,7 +506,8 @@
   "evitar": [
    "faro_on",
    "faro"
-  ]
+  ],
+  "escenario": "estudio"
  },
  {
   "uid": "c35a14d811b042d792a6da69381f7f80",
