@@ -1435,18 +1435,42 @@ def ruedas_reales():
             for sl in o.material_slots:
                 if sl.material and any(k in sl.material.name.lower() for k in K_LL + ("rubber",)):
                     material_llanta(sl.material)
-    if rin_frente:
+    # 15-dic-2026 (E30 Pandem): con un solo material para todo lo trasero, la LLANTA trasera (material "Wheel1A", sin "tire" en el
+    # nombre) quedó pintada con el metal del rin (beige tipo yeso) y el labio cromado perdió el cromo. Ahora cada pieza trasera copia
+    # los materiales de la pieza delantera con la misma forma (medidas y distancia al centro de la rueda); solo si no hay pareja
+    # se usa el material del rin delantero.
+    frente_ps = []
+    for c, obs in gs:
+        if c.x > cx:
+            for o in obs:
+                a_, b_ = bbox([o]); frente_ps.append((o, (b_ - a_), abs((a_.y + b_.y) / 2 - c.y)))
+    def pareja(o, c):
+        a_, b_ = bbox([o]); d = b_ - a_; off = abs((a_.y + b_.y) / 2 - c.y)
+        mejor = min(frente_ps, key=lambda f: abs(f[1].x - d.x) + abs(f[1].y - d.y) + abs(f[1].z - d.z) + abs(f[2] - off), default=None)
+        if mejor and abs(mejor[1].x - d.x) + abs(mejor[1].y - d.y) + abs(mejor[1].z - d.z) + abs(mejor[2] - off) < 0.06:
+            return mejor[0]
+        return None
+    if rin_frente or frente_ps:
+        n_par = 0
         for c, obs in gs:
             if c.x > cx:
                 continue
             for o in obs:
+                f = pareja(o, c)
+                if f is not None and len(f.material_slots) == len(o.material_slots) and all(sl.material for sl in f.material_slots):
+                    for sl, fs in zip(o.material_slots, f.material_slots):
+                        sl.material = fs.material
+                    n_par += 1
+                    continue
+                if not rin_frente:
+                    continue
                 if any(k in txt(o) for k in K_LL + ("brake", "caliper", "disc", "rotor", "lug", "nut", "bolt")):
                     continue
                 big_m = max((sl.material for sl in o.material_slots if sl.material), key=lambda mm: area.get(mm.name, 0), default=None)
                 for sl in o.material_slots:
                     if sl.material is big_m and big_m is not rin_frente:
                         sl.material = rin_frente
-        print("RINES iguales a:", rin_frente.name)
+        print("RINES iguales: piezas copiadas de su pareja delantera", n_par, "| resto a", rin_frente.name if rin_frente else None)
     # frenos: caliper de color (rojo si el estilo lo tenía negro) y disco de acero
     for m in bpy.data.materials:
         p = bsdf(m); nm = m.name.lower()
