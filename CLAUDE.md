@@ -144,3 +144,6 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   (material Wheel1A, sin "tire" en el nombre) y el labio cromado. Arreglo: cada pieza trasera copia los materiales de su pareja
   delantera de la misma forma (medidas + distancia al centro, tolerancia 6 cm); si no hay pareja, lo de antes. Verificado con still
   diag-20261215-0410 (llanta negra con dibujo + labio cromo). retocar.yml 49461151516 rehace tomas 1,3,6,8,9,12,14.
+- Cola de concurrencia (15-dic-2026): edits.yml programado (disparado 01:50) esperó detrás del render del E30 y arrancó a las 03:47 con el main
+  de las 01:50: historial sin el E30 -> volvió a renderizar el E30 (49441709987, con el bug de llantas traseras) y bloqueó al retoque.
+  Arreglo: el job plan hace checkout del main ACTUAL y render/montar usan ese sha (needs.plan.outputs.sha).

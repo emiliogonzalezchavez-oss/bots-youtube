@@ -51,8 +51,15 @@ jobs:
       modelo: ${{ steps.e.outputs.modelo }}
       preview: ${{ steps.e.outputs.preview }}
       subir: ${{ steps.e.outputs.subir }}
+      sha: ${{ steps.sha.outputs.sha }}
     steps:
       - uses: actions/checkout@v5
+      # 15-dic-2026: un run programado que esperó horas en la cola (concurrencia) usaba el main de cuando se DISPARÓ: no veía el
+      # historial del edit anterior (repitió el E30) ni los arreglos de código hechos mientras esperaba. Siempre el main de AHORA.
+      - id: sha
+        run: |
+          git fetch -q --depth 1 origin main && git checkout -q FETCH_HEAD
+          echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT; git log --oneline -1
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - run: pip install -q librosa scenedetect opencv-python-headless
@@ -214,6 +221,7 @@ jobs:
         include: ${{ fromJSON(needs.plan.outputs.tomas) }}
     steps:
       - uses: actions/checkout@v5
+        with: { ref: "${{ needs.plan.outputs.sha }}" }
       - uses: actions/download-artifact@v4
         with: { name: plan }
       - uses: actions/download-artifact@v4
@@ -243,6 +251,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with: { ref: "${{ needs.plan.outputs.sha }}" }
       - uses: actions/download-artifact@v4
         with: { path: arte, pattern: "toma-*", merge-multiple: true }
       - uses: actions/download-artifact@v4
