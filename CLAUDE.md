@@ -138,3 +138,6 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   E30 Pandem desbloqueado: calavera roja 2.0 + mica roja oscura (rojo claro con luz = salmón), faros sin emisor -> "evitar" faro_on/faro.
   350Z RB: calavera bien, faros = huecos negros (sin emisor) y frente muy oscuro; sigue con "revisar_luces". GT300/240Z/Evo/RWB/E34/M4
   siguen bloqueados (faros sin emisor o atlas de textura). Llanta trasera vista de atrás se ve gris clara/lisa (revisar en la hoja).
+- Revisión 15-dic-2026 (madrugada): 20261215-0347 (E30 Pandem 776628e5, edits.yml 49377605280) pasó verificar_edit pero NO se sube: las llantas
+  TRASERAS salen beige/gris claro tipo yeso y rin opaco (tomas 9 linea, 12 perfil, 14 trasera); las delanteras (llanta del pack) se ven bien.
+  Se investiga con diag_llantas y se rehacen esas tomas con retocar.yml (base_run 49377605280).
