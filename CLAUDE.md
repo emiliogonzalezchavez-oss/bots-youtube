@@ -147,3 +147,5 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
 - Cola de concurrencia (15-dic-2026): edits.yml programado (disparado 01:50) esperó detrás del render del E30 y arrancó a las 03:47 con el main
   de las 01:50: historial sin el E30 -> volvió a renderizar el E30 (49441709987, con el bug de llantas traseras) y bloqueó al retoque.
   Arreglo: el job plan hace checkout del main ACTUAL y render/montar usan ese sha (needs.plan.outputs.sha).
+- Revisión 15-dic-2026 (mañana): 20261215-1054 (= run duplicado 49441709987, E30 con código viejo) NO se sube: mismas llantas traseras
+  beige. El E30 bueno será la carpeta *-retoque de retocar.yml 49461151516 (arrancó 10:54 UTC, ~2.5 h).
