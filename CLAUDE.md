@@ -149,3 +149,7 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   Arreglo: el job plan hace checkout del main ACTUAL y render/montar usan ese sha (needs.plan.outputs.sha).
 - Revisión 15-dic-2026 (mañana): 20261215-1054 (= run duplicado 49441709987, E30 con código viejo) NO se sube: mismas llantas traseras
   beige. El E30 bueno será la carpeta *-retoque de retocar.yml 49461151516 (arrancó 10:54 UTC, ~2.5 h).
+- Revisión 15-dic-2026 (tarde): 20261215-1419-retoque (E30 Pandem, retocar 49461151516) pasó verificar_edit y revisión de cerca (llantas traseras
+  negras con dibujo + BBS con labio cromado, calavera roja, sin tomas negras) -> SUBIDO https://youtube.com/shorts/tJZcEy9YQVE ("usado": true).
+  Se dispararon DOS subidas a la vez (otra sesión 14:19:58 y esta 14:20:22): el guard "subir.py hoy" frenó la segunda. Ya no quedan
+  coches modificados libres: edits.yml fallará hasta configurar luces de otro (350Z RB es el más cercano: calavera OK, faros sin emisor).

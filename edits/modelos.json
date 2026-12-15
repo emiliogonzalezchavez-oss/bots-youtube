@@ -507,7 +507,8 @@
    "faro_on",
    "faro"
   ],
-  "escenario": "estudio"
+  "escenario": "estudio",
+  "usado": true
  },
  {
   "uid": "c35a14d811b042d792a6da69381f7f80",
