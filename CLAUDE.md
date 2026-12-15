@@ -140,4 +140,7 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   siguen bloqueados (faros sin emisor o atlas de textura). Llanta trasera vista de atrás se ve gris clara/lisa (revisar en la hoja).
 - Revisión 15-dic-2026 (madrugada): 20261215-0347 (E30 Pandem 776628e5, edits.yml 49377605280) pasó verificar_edit pero NO se sube: las llantas
   TRASERAS salen beige/gris claro tipo yeso y rin opaco (tomas 9 linea, 12 perfil, 14 trasera); las delanteras (llanta del pack) se ven bien.
-  Se investiga con diag_llantas y se rehacen esas tomas con retocar.yml (base_run 49377605280).
+  Causa (diag_llantas): "RINES iguales" ponía UN material (rim_C_2) a TODAS las piezas traseras, incluida la llanta del modelo
+  (material Wheel1A, sin "tire" en el nombre) y el labio cromado. Arreglo: cada pieza trasera copia los materiales de su pareja
+  delantera de la misma forma (medidas + distancia al centro, tolerancia 6 cm); si no hay pareja, lo de antes. Verificado con still
+  diag-20261215-0410 (llanta negra con dibujo + labio cromo). retocar.yml 49461151516 rehace tomas 1,3,6,8,9,12,14.
