@@ -160,4 +160,6 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   "girar" (el reveal salía por atrás) + "revisar_luces" hasta verificar luces: 650S LB, Hoonicorn, NSX-GT, Lexus SC GT500, Huracán GT3, R34 GT500,
   GT-R SDC, Evo X TA, Viper ACR, Silvia Tokyo, RX-7 VeilSide (calavera rosa: falta mica_roja). Rechazados: RB S14 y NSX wb (blanco plano sin textura),
   S15 LB (camuflaje facetado), Chiron wb (coche inclinado/cámara rota), GT-R GT3 vecarz (textura sucia). 350Z RB: rines/llantas negras invisibles y faros
-  tapados de blanco -> no usar. Sketchfab da 429 si bajan muchos a la vez (6 stills sin modelo: CAR vacío -> "min() arg is an empty sequence").
+  tapados de blanco -> no usar. Verificado con girar (revision-20261220-2320): LISTOS Hoonicorn y Silvia Tokyo (evitar faro), Huracán GT3
+  (evitar calavera: la toma encuadra la ventila). Siguen con revisar_luces (luces oscuras, faltan mats): R34 GT500, 650S LB, NSX-GT, Lexus SC,
+  Viper, Evo X, GT-R SDC (+ panel blanco atrás), WRX, Aventador LB, 296 GT3. Rechazados marcados "rechazado": true en modelos.json. Sketchfab da 429 si bajan muchos a la vez (6 stills sin modelo: CAR vacío -> "min() arg is an empty sequence").

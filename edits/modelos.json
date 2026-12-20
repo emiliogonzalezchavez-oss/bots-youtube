@@ -691,7 +691,7 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar",
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats)",
   "escenario": "estudio",
   "girar": true,
   "revisar_luces": true
@@ -719,10 +719,13 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar",
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); luces OK con girar (calavera roja; faros con cinta X = sin luz) 20-dic",
   "escenario": "estudio",
   "girar": true,
-  "revisar_luces": true
+  "evitar": [
+   "faro_on",
+   "faro"
+  ]
  },
  {
   "uid": "81e93a17257e436984c3c864448996cd",
@@ -747,7 +750,7 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar",
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats)",
   "escenario": "estudio",
   "girar": true,
   "revisar_luces": true
@@ -775,7 +778,7 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar",
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats)",
   "escenario": "estudio",
   "girar": true,
   "revisar_luces": true
@@ -803,10 +806,13 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar",
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); faros LED OK con girar; la toma calavera encuadra la ventila -> evitar 20-dic",
   "escenario": "estudio",
   "girar": true,
-  "revisar_luces": true
+  "evitar": [
+   "calavera_on",
+   "calavera"
+  ]
  },
  {
   "uid": "1a42d6f4ca6d4bdeb72158bb678487ea",
@@ -831,7 +837,7 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar",
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats)",
   "escenario": "estudio",
   "girar": true,
   "revisar_luces": true
@@ -859,7 +865,7 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar",
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats); OJO trasera: panel blanco (interior) visible en la esquina trasera",
   "escenario": "estudio",
   "girar": true,
   "revisar_luces": true
@@ -887,7 +893,7 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar",
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats)",
   "escenario": "estudio",
   "girar": true,
   "revisar_luces": true
@@ -915,7 +921,7 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar",
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats)",
   "escenario": "estudio",
   "girar": true,
   "revisar_luces": true
@@ -943,10 +949,13 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar",
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); luces OK con girar (calavera roja; faro blanco plano -> evitar) 20-dic",
   "escenario": "estudio",
   "girar": true,
-  "revisar_luces": true
+  "evitar": [
+   "faro_on",
+   "faro"
+  ]
  },
  {
   "uid": "25c8f83edab0404db891436c537d7087",
@@ -974,5 +983,159 @@
   "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar",
   "escenario": "estudio",
   "revisar_luces": true
+ },
+ {
+  "uid": "08296bc950364621b6174a3078bb19e0",
+  "nombre": "Subaru Impreza WRX STI Custom",
+  "titulo": "Subaru Impreza WRX STi 2004 Custom",
+  "autor": "MAC ULT ARTS",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "jdm": true,
+  "tags": [
+   "subaru",
+   "wrx",
+   "sti",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2258: reveal salía por atrás -> girar); falta verificar luces",
+  "escenario": "estudio",
+  "girar": true,
+  "revisar_luces": true
+ },
+ {
+  "uid": "94a4c0fcd6e2456dbe6d4f10b872b828",
+  "nombre": "Lamborghini Aventador Liberty Walk",
+  "titulo": "2011 Lamborghini Aventador LB★WORKS Limited",
+  "autor": "Ddiaz Design",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "jdm": false,
+  "tags": [
+   "aventador",
+   "libertywalk",
+   "lbworks",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2258: reveal salía por atrás -> girar); falta verificar luces",
+  "escenario": "estudio",
+  "girar": true,
+  "revisar_luces": true
+ },
+ {
+  "uid": "b2dcbf78f04a4e108321f7cdfc2a5c44",
+  "nombre": "Ferrari 296 GT3",
+  "titulo": "2025 Ferrari 296 GT3 Verstappen Racing",
+  "autor": "Dave Love SketchFab",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "jdm": false,
+  "tags": [
+   "ferrari",
+   "296",
+   "gt3",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2258: reveal salía por atrás -> girar); falta verificar luces",
+  "escenario": "estudio",
+  "girar": true,
+  "revisar_luces": true
+ },
+ {
+  "uid": "15c1111d9c5149d4ab81cbbe2e04c7e7",
+  "nombre": "Rocket Bunny S14 Boss Aero - Nissan 240SX Silvia",
+  "titulo": "Rocket Bunny S14 Boss Aero - Nissan 240SX Silvia",
+  "autor": "Ddiaz Design",
+  "licencia": "CC BY 4.0",
+  "aprobado": false,
+  "rechazado": true,
+  "nota": "rechazado 20-dic-2026: blanco/café plano sin textura"
+ },
+ {
+  "uid": "f6d2270097d04026964d9a68a222eb05",
+  "nombre": "2021 Nissan Silvia Liberty Walk (S15)",
+  "titulo": "2021 Nissan Silvia Liberty Walk (S15)",
+  "autor": "DisneyCars",
+  "licencia": "CC BY 4.0",
+  "aprobado": false,
+  "rechazado": true,
+  "nota": "rechazado 20-dic-2026: textura camuflaje facetada rota"
+ },
+ {
+  "uid": "f7ee19ef308e4fe78e75b631c0c003ad",
+  "nombre": "Custom 2022 Acura NSX Type-S Widebody",
+  "titulo": "Custom 2022 Acura NSX Type-S Widebody",
+  "autor": "Jumping Jax",
+  "licencia": "CC BY 4.0",
+  "aprobado": false,
+  "rechazado": true,
+  "nota": "rechazado 20-dic-2026: blanco plano sin textura"
+ },
+ {
+  "uid": "ec42872c0e974f0087af9fe113c34e67",
+  "nombre": "20' Bugatti Chiron PurSport Widebody",
+  "titulo": "20' Bugatti Chiron PurSport Widebody",
+  "autor": "crxw.cgi",
+  "licencia": "CC BY 4.0",
+  "aprobado": false,
+  "rechazado": true,
+  "nota": "rechazado 20-dic-2026: coche inclinado/tomas negras"
+ },
+ {
+  "uid": "5b5b07c776294f1ba0a045e0f5987316",
+  "nombre": "GT‑R NISMO GT3 | www.vecarz.com",
+  "titulo": "GT‑R NISMO GT3 | www.vecarz.com",
+  "autor": "vecarz",
+  "licencia": "CC BY 4.0",
+  "aprobado": false,
+  "rechazado": true,
+  "nota": "rechazado 20-dic-2026: textura sucia de baja calidad"
+ },
+ {
+  "uid": "afbb5b4d6d5146e0a24726f99a8b42d2",
+  "nombre": "2015 Pandem BMW E46 M3 with Duckbill",
+  "titulo": "2015 Pandem BMW E46 M3 with Duckbill",
+  "autor": "Ddiaz Design",
+  "licencia": "CC BY 4.0",
+  "aprobado": false,
+  "rechazado": true,
+  "nota": "rechazado 20-dic-2026: faros = huecos negros, calavera salmón plana"
+ },
+ {
+  "uid": "df3aaebaf4414ca4901ba085ce7857ab",
+  "nombre": "2024 BMW G82 M4 WIDEBODY KIT",
+  "titulo": "2024 BMW G82 M4 WIDEBODY KIT",
+  "autor": "Jamshaid Jutt",
+  "licencia": "CC BY 4.0",
+  "aprobado": false,
+  "rechazado": true,
+  "nota": "rechazado 20-dic-2026: blanco plano sin textura"
  }
 ]
