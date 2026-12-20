@@ -153,3 +153,11 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   negras con dibujo + BBS con labio cromado, calavera roja, sin tomas negras) -> SUBIDO https://youtube.com/shorts/tJZcEy9YQVE ("usado": true).
   Se dispararon DOS subidas a la vez (otra sesión 14:19:58 y esta 14:20:22): el guard "subir.py hoy" frenó la segunda. Ya no quedan
   coches modificados libres: edits.yml fallará hasta configurar luces de otro (350Z RB es el más cercano: calavera OK, faros sin emisor).
+- Sin coches 15..20-dic-2026 (5 días sin subir; el dueño: "SIEMPRE 2 al día"): edits.yml excluía PARA SIEMPRE todo coche del historial aunque se
+  hubiera rechazado, y nadie aprobaba coches nuevos. Ahora el historial solo bloquea 48 h ("usado"/"rechazado": true = fuera para siempre),
+  hay 3er render de colchón (12:17 UTC) y hay que tener SIEMPRE >= 6 coches modificados listos (sin "revisar_luces").
+  20-dic: búsqueda grande (busquedas/20261220-2045.json) + stills de 30 (revision-20261220-2217): aprobado Camaro LS-DC (listo) y 11 más con
+  "girar" (el reveal salía por atrás) + "revisar_luces" hasta verificar luces: 650S LB, Hoonicorn, NSX-GT, Lexus SC GT500, Huracán GT3, R34 GT500,
+  GT-R SDC, Evo X TA, Viper ACR, Silvia Tokyo, RX-7 VeilSide (calavera rosa: falta mica_roja). Rechazados: RB S14 y NSX wb (blanco plano sin textura),
+  S15 LB (camuflaje facetado), Chiron wb (coche inclinado/cámara rota), GT-R GT3 vecarz (textura sucia). 350Z RB: rines/llantas negras invisibles y faros
+  tapados de blanco -> no usar. Sketchfab da 429 si bajan muchos a la vez (6 stills sin modelo: CAR vacío -> "min() arg is an empty sequence").

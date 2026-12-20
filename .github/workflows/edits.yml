@@ -3,6 +3,7 @@ name: Edit de coche (Blender)
 on:
   schedule:            # 2 edits al día (cada uno ~5 h; uno a la vez por la concurrencia de abajo). Subir: solo con aprobación del dueño
     - cron: "17 6 * * *"
+    - cron: "17 12 * * *"   # 3er render de colchón (20-dic-2026): el dueño quiere 2 subidas AL DÍA siempre y algunos edits se rechazan
     - cron: "17 18 * * *"
   push:
     paths: ["edits/disparar.txt"]   # cambiar este archivo = render completo de un coche al azar
@@ -78,7 +79,11 @@ jobs:
           uid, liv, esc = sys.argv[1], sys.argv[2], sys.argv[3]
           if not uid:
               # el dueño (6-dic-2026): NUNCA repetir coche. Fuera todo modelo ya renderizado (historial) o marcado "usado".
-              usados = {x.get("modelo") for x in H} | {x["uid"] for x in M if x.get("usado")}
+              # 20-dic-2026: el historial solo bloquea 48 h (edit en revisión); un coche renderizado y RECHAZADO vuelve a la fila
+              # cuando se arregla (antes se perdía para siempre y se acabaron los coches). "rechazado": true = fuera para siempre.
+              import datetime as _dt
+              _lim = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(hours=48)).strftime("%Y-%m-%d %H:%M")
+              usados = {x.get("modelo") for x in H if (x.get("fecha") or "") >= _lim} | {x["uid"] for x in M if x.get("usado") or x.get("rechazado")}
               cand = [x for x in M if x["uid"] not in usados and x.get("modificado") and x.get("aprobado") and not x.get("revisar_luces")]   # sin luces configuradas = no
               if not cand:
                   sys.stderr.write("::error::no quedan coches MODIFICADOS sin usar en modelos.json: hay que aprobar modelos nuevos\n"); sys.exit(1)

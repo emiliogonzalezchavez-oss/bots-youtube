@@ -641,5 +641,338 @@
   "licencia": "CC BY 4.0",
   "aprobado": false,
   "nota": "rechazado 7-dic-2026: livery de triángulos falsa e interior rojo brillando"
+ },
+ {
+  "uid": "e9c677d1c6a3454ebb4746a160129386",
+  "nombre": "Chevrolet Camaro LS-DC Widebody",
+  "titulo": "Camaro LS-DC™️",
+  "autor": "SDC PERFORMANCE™️",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "jdm": false,
+  "tags": [
+   "camaro",
+   "widebody",
+   "drift",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217)",
+  "escenario": "estudio"
+ },
+ {
+  "uid": "22de601a2b5c41d58f7ec39a122e6bca",
+  "nombre": "McLaren 650S Liberty Walk",
+  "titulo": "2015 McLaren 650S LB★PERFORMANCE Body Kit",
+  "autor": "Ddiaz Design",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "jdm": false,
+  "tags": [
+   "mclaren",
+   "libertywalk",
+   "lbworks",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar",
+  "escenario": "estudio",
+  "girar": true,
+  "revisar_luces": true
+ },
+ {
+  "uid": "6d357b4c3fec4cee932d94de83333b40",
+  "nombre": "Ford Mustang Hoonicorn",
+  "titulo": "Hoonicorn V2 Rigged Blender",
+  "autor": "Speed12",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "jdm": false,
+  "tags": [
+   "hoonicorn",
+   "mustang",
+   "hoonigan",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar",
+  "escenario": "estudio",
+  "girar": true,
+  "revisar_luces": true
+ },
+ {
+  "uid": "81e93a17257e436984c3c864448996cd",
+  "nombre": "Honda NSX-GT GT500",
+  "titulo": "2017 Honda NSX-GT GT500",
+  "autor": "JUSTGAME",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "jdm": true,
+  "tags": [
+   "nsx",
+   "supergt",
+   "gt500",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar",
+  "escenario": "estudio",
+  "girar": true,
+  "revisar_luces": true
+ },
+ {
+  "uid": "ec57a69a412848a78c6010b5fa99873b",
+  "nombre": "Lexus SC430 GT500",
+  "titulo": "Lexus SC GT500 | www.vecarz.com",
+  "autor": "vecarz",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "jdm": true,
+  "tags": [
+   "lexus",
+   "supergt",
+   "gt500",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar",
+  "escenario": "estudio",
+  "girar": true,
+  "revisar_luces": true
+ },
+ {
+  "uid": "f8a58f112f544a4f96f2281e0f26eccd",
+  "nombre": "Lamborghini Huracan GT3 EVO2",
+  "titulo": "2023 Lamborghini Huracán GT3 EVO2",
+  "autor": "Dave Love SketchFab",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "jdm": false,
+  "tags": [
+   "huracan",
+   "gt3",
+   "lamborghini",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar",
+  "escenario": "estudio",
+  "girar": true,
+  "revisar_luces": true
+ },
+ {
+  "uid": "1a42d6f4ca6d4bdeb72158bb678487ea",
+  "nombre": "Nissan Skyline R34 GT500",
+  "titulo": "1999 - Nissan Skyline GT-R BNR34 NISMO GT500",
+  "autor": "Free Vehicle Archive",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "jdm": true,
+  "tags": [
+   "r34",
+   "skyline",
+   "gt500",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar",
+  "escenario": "estudio",
+  "girar": true,
+  "revisar_luces": true
+ },
+ {
+  "uid": "d31d50c7306a49c19412e11e48ceb0b7",
+  "nombre": "Nissan GT-R R35 Tuning",
+  "titulo": "( FREE ) Tuning Nissan GT-R SDC",
+  "autor": "SDC PERFORMANCE™️",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "jdm": true,
+  "tags": [
+   "gtr",
+   "r35",
+   "jdm",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar",
+  "escenario": "estudio",
+  "girar": true,
+  "revisar_luces": true
+ },
+ {
+  "uid": "8d23e1aabcf740f295c9cfcb3140c5f2",
+  "nombre": "Mitsubishi Evo X Time Attack",
+  "titulo": "Mitsubishi lancer evolution X time attack car",
+  "autor": "the 86 guy",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "jdm": true,
+  "tags": [
+   "evo",
+   "lancerevolution",
+   "timeattack",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar",
+  "escenario": "estudio",
+  "girar": true,
+  "revisar_luces": true
+ },
+ {
+  "uid": "9d5068fe0cd54d2bb23db46464e09edd",
+  "nombre": "Dodge Viper ACR Extreme Aero",
+  "titulo": "Dodge Viper ACR Extreme Aero",
+  "autor": "Casacade Models",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "jdm": false,
+  "tags": [
+   "viper",
+   "acr",
+   "dodge",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar",
+  "escenario": "estudio",
+  "girar": true,
+  "revisar_luces": true
+ },
+ {
+  "uid": "dfd2d5191b444f8789df3df18c6134c5",
+  "nombre": "Nissan Silvia S14 Tokyo",
+  "titulo": "Silvia TOKYO™️",
+  "autor": "SDC PERFORMANCE™️",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "jdm": true,
+  "tags": [
+   "silvia",
+   "s14",
+   "drift",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar",
+  "escenario": "estudio",
+  "girar": true,
+  "revisar_luces": true
+ },
+ {
+  "uid": "25c8f83edab0404db891436c537d7087",
+  "nombre": "Mazda RX-7 VeilSide Fortune",
+  "titulo": "1997 VeilSide Fortune Mazda RX-7 FD Tokyo Drift",
+  "autor": "VTDAT23",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "jdm": true,
+  "tags": [
+   "rx7",
+   "veilside",
+   "tokyodrift",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar",
+  "escenario": "estudio",
+  "revisar_luces": true
  }
 ]
