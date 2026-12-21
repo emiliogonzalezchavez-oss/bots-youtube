@@ -163,3 +163,4 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   tapados de blanco -> no usar. Verificado con girar (revision-20261220-2320): LISTOS Hoonicorn y Silvia Tokyo (evitar faro), Huracán GT3
   (evitar calavera: la toma encuadra la ventila). Siguen con revisar_luces (luces oscuras, faltan mats): R34 GT500, 650S LB, NSX-GT, Lexus SC,
   Viper, Evo X, GT-R SDC (+ panel blanco atrás), WRX, Aventador LB, 296 GT3. Rechazados marcados "rechazado": true en modelos.json. Sketchfab da 429 si bajan muchos a la vez (6 stills sin modelo: CAR vacío -> "min() arg is an empty sequence").
+- Revisión 21-dic-2026 (mañana): 20261221-0453 (Camaro LS-DC e9c677d1) NO se subió: falló verificar_edit (frames negros 72-77 = toma "rueda" 3 se va a negro). 20261221-1228 (Huracán GT3 EVO2 f8a58f11) pasó verificar_edit y revisión de cerca -> subido.
