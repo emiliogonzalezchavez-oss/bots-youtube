@@ -1,0 +1,21 @@
+EXPOSICION {"faro_on_0": {"mediana": 110.0, "gamma": 1.0, "quemado_pct": 1.112}, "linea_1": {"mediana": 63.0, "gamma": 1.0, "quemado_pct": 0.043}, "rueda_2": {"mediana": 47.0, "gamma": 1.0, "quemado_pct": 0.026}, "linea_3": {"mediana": 49.0, "gamma": 1.0, "quemado_pct": 0.273}, "reveal34_4": {"mediana": 65.0, "gamma": 1.0, "quemado_pct": 0.238}, "faro_5": {"mediana": 89.0, "gamma": 1.0, "quemado_pct": 0.038}, "orbita90_6": {"mediana": 39.0, "gamma": 1.0, "quemado_pct": 0.051}, "rueda_7": {"mediana": 53.0, "gamma": 1.0, "quemado_pct": 0.128}, "cenital_gira_8": {"mediana": 19.0, "gamma": 1.4, "quemado_pct": 0.102}, "linea_9": {"mediana": 61.0, "gamma": 1.0, "quemado_pct": 0.09}, "perfil_10": {"mediana": 40.0, "gamma": 1.0, "quemado_pct": 0.146}, "faro_11": {"mediana": 104.0, "gamma": 1.0, "quemado_pct": 0.628}, "frente34_12": {"mediana": 69.0, "gamma": 1.0, "quemado_pct": 1.758}, "rueda_13": {"mediana": 48.0, "gamma": 1.0, "quemado_pct": 0.051}, "trasera_14": {"mediana": 45.0, "gamma": 1.0, "quemado_pct": 0.062}, "faro_on_15": {"mediana": 114.0, "gamma": 1.0, "quemado_pct": 1.177}}
+AUDIO original: I=-4.49 LUFS TP=2.46 dBTP LRA=3.2
+CHECK OK  duracion 15-20 s: 15.8
+CHECK OK  frame 0 no blanco/negro y con detalle: media 38 std 58 alto 226
+CHECK OK  sin frames blancos fuera del flash: []
+CHECK OK  sin frames negros: []
+CHECK OK  loop: ultimo frame = frame 0: 2.2
+CHECK OK  audio -14 LUFS (+-1): -14.04
+CHECK OK  true peak <= -1 dBTP: -5.98
+CHECK OK  movimiento: frames casi quietos < 25%: 16.7
+CHECK OK  color (no blanco y negro): 0.16
+CHECK OK  toma minima >= 0.4 s: 0.867
+CHECK OK  cortes en beat (+-1 frame): 0.48
+CHECK OK  gancho 0.5-1 s: 0.9
+CHECK OK  flash solo en el drop (<=1): 1
+CHECK OK  drop de la música = corte del reveal (+-0.12 s): -0.107
+CHECK OK  loop de audio parejo (inicio vs final, +-3 dB): -2.4
+CHECK OK  sin fade: final >= drop -4 dB: 3.6
+CHECK OK  tomas con exposicion corregida: {'cenital_gira_8': {'mediana': 19.0, 'gamma': 1.4, 'quemado_pct': 0.102}}
+VERIFICACION OK
+LISTO ../out/edit.mp4 (15.79 s, color neutro)
