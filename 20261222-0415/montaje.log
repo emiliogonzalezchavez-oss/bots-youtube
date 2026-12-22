@@ -1,0 +1,20 @@
+EXPOSICION {"calavera_on_0": {"mediana": 54.0, "gamma": 1.0, "quemado_pct": 0.023}, "rueda_1": {"mediana": 40.0, "gamma": 1.0, "quemado_pct": 0.0}, "linea_2": {"mediana": 78.0, "gamma": 1.0, "quemado_pct": 0.379}, "faro_3": {"mediana": 95.0, "gamma": 1.0, "quemado_pct": 0.02}, "reveal34_4": {"mediana": 36.0, "gamma": 1.0, "quemado_pct": 0.006}, "calavera_5": {"mediana": 45.0, "gamma": 1.0, "quemado_pct": 0.066}, "frente_6": {"mediana": 73.0, "gamma": 1.0, "quemado_pct": 0.025}, "rueda_7": {"mediana": 55.0, "gamma": 1.0, "quemado_pct": 0.309}, "trasera_8": {"mediana": 45.0, "gamma": 1.0, "quemado_pct": 0.133}, "linea_9": {"mediana": 90.0, "gamma": 1.0, "quemado_pct": 0.151}, "frente34_10": {"mediana": 58.0, "gamma": 1.0, "quemado_pct": 0.004}, "faro_11": {"mediana": 81.0, "gamma": 1.0, "quemado_pct": 0.129}, "orbita90_12": {"mediana": 41.0, "gamma": 1.0, "quemado_pct": 0.051}, "calavera_13": {"mediana": 70.0, "gamma": 1.0, "quemado_pct": 0.015}, "cenital_gira_14": {"mediana": 20.0, "gamma": 1.374, "quemado_pct": 0.092}, "rueda_15": {"mediana": 40.0, "gamma": 1.0, "quemado_pct": 0.0}, "calavera_on_16": {"mediana": 54.0, "gamma": 1.0, "quemado_pct": 0.023}}
+AUDIO original: I=-4.75 LUFS TP=0.44 dBTP LRA=1.8
+CHECK OK  duracion 15-20 s: 16.633
+CHECK OK  frame 0 no blanco/negro y con detalle: media 27 std 40 alto 176
+CHECK OK  sin frames blancos fuera del flash: []
+CHECK MAL sin frames negros: [46, 47, 48, 49, 50, 450, 451, 452, 469]
+CHECK OK  loop: ultimo frame = frame 0: 0.33
+CHECK OK  audio -14 LUFS (+-1): -14.01
+CHECK OK  true peak <= -1 dBTP: -8.77
+CHECK OK  movimiento: frames casi quietos < 25%: 16.7
+CHECK OK  color (no blanco y negro): 0.146
+CHECK OK  toma minima >= 0.4 s: 0.433
+CHECK OK  cortes en beat (+-1 frame): 0.49
+CHECK OK  gancho 0.5-1 s: 0.933
+CHECK OK  flash solo en el drop (<=1): 1
+CHECK OK  drop de la música = corte del reveal (+-0.12 s): -0.035
+CHECK OK  loop de audio parejo (inicio vs final, +-3 dB): 1.1
+CHECK OK  sin fade: final >= drop -4 dB: -0.5
+CHECK OK  tomas con exposicion corregida: {'cenital_gira_14': {'mediana': 20.0, 'gamma': 1.374, 'quemado_pct': 0.092}}
+FALLÓ LA VERIFICACIÓN: sin frames negros
