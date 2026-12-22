@@ -286,8 +286,9 @@ jobs:
           echo "Guardado en renders/$D"
           [ -e out/FALLO_VERIFICACION ] && { echo "::error::El edit NO pasó la verificación (ver montaje.log)"; exit 1; } || true
       - name: Historial (no repetir canción/coche/color/secuencia)
-        if: ${{ success() && needs.plan.outputs.preview != 'true' }}
-        run: |
+        if: ${{ !cancelled() && needs.plan.outputs.preview != 'true' }}   # 22-dic-2026: también si falló la verificación (si no, el plan
+        run: |                                                              # siguiente elegía OTRA VEZ el mismo coche fallado: Camaro x4)
+          [ -f out/plan.json ] || { echo "sin out/plan.json: no hay historial que escribir"; exit 0; }
           # en un clon limpio y con reintentos: si otro edit lo cambió al mismo tiempo se vuelve a leer y se agrega encima
           for n in 1 2 3 4; do
             rm -rf h && git clone -q --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" h
