@@ -666,7 +666,10 @@
    "shorts"
   ],
   "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217)",
-  "escenario": "estudio"
+  "escenario": "estudio",
+  "evitar": [
+   "rueda"
+  ]
  },
  {
   "uid": "22de601a2b5c41d58f7ec39a122e6bca",
