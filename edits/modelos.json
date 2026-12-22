@@ -669,7 +669,8 @@
   "escenario": "estudio",
   "evitar": [
    "rueda"
-  ]
+  ],
+  "usado": true
  },
  {
   "uid": "22de601a2b5c41d58f7ec39a122e6bca",
