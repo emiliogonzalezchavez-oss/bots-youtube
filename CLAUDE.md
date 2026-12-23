@@ -171,3 +171,4 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
 - Revisión 22-dic-2026 (noche): 20261222-1831 (Silvia S14 Tokyo dfd2d519, edits.yml 51077252156) sin edit.mp4: Blender se cayó (crash tras importar el glTF) en 4 pedazos
   (tomas 2, 7, 8) y el paso salió OK con mp4 de 48 bytes ("| tail" ocultaba el error) -> montaje "moov atom not found". Ahora edits/render_toma.sh valida la salida
   (mp4 con moov / jpg >= 1 KB) y reintenta Blender 3 veces (edits.yml y retocar.yml). Silvia: retocar.yml con base_run 51077252156 tomas 2,7,8.
+- Revisión 22-dic-2026 (noche): 20261223-0229 (Hoonicorn 6d357b4c, edits.yml 51148156938) pasó verificar_edit y revisión de cerca -> SUBIDO https://youtube.com/shorts/1ukzFbLRF3o ("usado": true). Retoque Silvia = retocar.yml 51228645244 (en cola detrás de edits.yml 51195020390).
