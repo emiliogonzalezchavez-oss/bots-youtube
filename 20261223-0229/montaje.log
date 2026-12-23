@@ -1,0 +1,21 @@
+EXPOSICION {"calavera_on_0": {"mediana": 41.0, "gamma": 1.0, "quemado_pct": 0.004}, "linea_1": {"mediana": 40.0, "gamma": 1.0, "quemado_pct": 0.025}, "rueda_2": {"mediana": 46.0, "gamma": 1.0, "quemado_pct": 0.027}, "linea_3": {"mediana": 37.0, "gamma": 1.0, "quemado_pct": 0.029}, "reveal34_4": {"mediana": 66.0, "gamma": 1.0, "quemado_pct": 0.087}, "rueda_5": {"mediana": 44.0, "gamma": 1.0, "quemado_pct": 0.16}, "perfil_6": {"mediana": 29.0, "gamma": 1.174, "quemado_pct": 0.015}, "linea_7": {"mediana": 35.0, "gamma": 1.0, "quemado_pct": 0.005}, "cenital_gira_8": {"mediana": 23.0, "gamma": 1.299, "quemado_pct": 0.025}, "calavera_9": {"mediana": 46.0, "gamma": 1.0, "quemado_pct": 0.417}, "trasera_10": {"mediana": 36.0, "gamma": 1.0, "quemado_pct": 0.033}, "rueda_11": {"mediana": 42.0, "gamma": 1.0, "quemado_pct": 0.019}, "orbita90_12": {"mediana": 30.0, "gamma": 1.0, "quemado_pct": 0.025}, "linea_13": {"mediana": 36.0, "gamma": 1.0, "quemado_pct": 0.094}, "frente_14": {"mediana": 54.0, "gamma": 1.0, "quemado_pct": 0.192}, "calavera_15": {"mediana": 45.0, "gamma": 1.0, "quemado_pct": 0.051}, "perfil_16": {"mediana": 23.0, "gamma": 1.299, "quemado_pct": 0.002}, "rueda_17": {"mediana": 44.0, "gamma": 1.0, "quemado_pct": 0.163}, "calavera_on_18": {"mediana": 41.0, "gamma": 1.0, "quemado_pct": 0.004}}
+AUDIO original: I=-4.75 LUFS TP=0.44 dBTP LRA=1.8
+CHECK OK  duracion 15-20 s: 16.633
+CHECK OK  frame 0 no blanco/negro y con detalle: media 18 std 34 alto 163
+CHECK OK  sin frames blancos fuera del flash: []
+CHECK OK  sin frames negros: []
+CHECK OK  loop: ultimo frame = frame 0: 0.75
+CHECK OK  audio -14 LUFS (+-1): -14.01
+CHECK OK  true peak <= -1 dBTP: -8.77
+CHECK OK  movimiento: frames casi quietos < 25%: 16.7
+CHECK OK  color (no blanco y negro): 0.247
+CHECK OK  toma minima >= 0.4 s: 0.467
+CHECK OK  cortes en beat (+-1 frame): 0.49
+CHECK OK  gancho 0.5-1 s: 0.933
+CHECK OK  flash solo en el drop (<=1): 1
+CHECK OK  drop de la música = corte del reveal (+-0.12 s): -0.035
+CHECK OK  loop de audio parejo (inicio vs final, +-3 dB): 1.1
+CHECK OK  sin fade: final >= drop -4 dB: -0.5
+CHECK OK  tomas con exposicion corregida: {'perfil_6': {'mediana': 29.0, 'gamma': 1.174, 'quemado_pct': 0.015}, 'cenital_gira_8': {'mediana': 23.0, 'gamma': 1.299, 'quemado_pct': 0.025}, 'perfil_16': {'mediana': 23.0, 'gamma': 1.299, 'quemado_pct': 0.002}}
+VERIFICACION OK
+LISTO ../out/edit.mp4 (16.625 s, color calido)
