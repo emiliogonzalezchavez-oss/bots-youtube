@@ -244,9 +244,7 @@ jobs:
           EXTRA=""; [ "${{ needs.plan.outputs.preview }}" = "true" ] && EXTRA="--still"; [ -n "${{ matrix.rango }}" ] && EXTRA="--rango ${{ matrix.rango }}"
           FRONT=$(python3 -c "import json;m={x['uid']:x for x in json.load(open('edits/modelos.json'))};print(m.get('${{ needs.plan.outputs.modelo }}',{}).get('frente','auto'))")
           GIRAR=$(python3 -c "import json;m={x['uid']:x for x in json.load(open('edits/modelos.json'))};print('--girar' if m.get('${{ needs.plan.outputs.modelo }}',{}).get('girar') else '')")
-          ~/blender/blender -b -noaudio -P edits/blender_edit.py -- --plan plan.json --shot ${{ matrix.toma }} \
-            --car "$CAR" --uid "${{ needs.plan.outputs.modelo }}" --front "$FRONT" $GIRAR --out salida $EXTRA 2>&1 | grep -vE "^Fra:|Sample" | tail -40
-          ls -la salida
+          bash edits/render_toma.sh --plan plan.json --shot ${{ matrix.toma }} --car "$CAR" --uid "${{ needs.plan.outputs.modelo }}" --front "$FRONT" $GIRAR $EXTRA   # reintenta si Blender se cae
       - uses: actions/upload-artifact@v4
         with: { name: "toma-${{ matrix.toma }}-${{ strategy.job-index }}", path: salida/ }
 
