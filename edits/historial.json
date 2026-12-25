@@ -549,5 +549,35 @@
   "escenario": "estudio",
   "formato": "normal",
   "lugar": null
+ },
+ {
+  "fecha": "2026-12-25 11:34",
+  "modelo": "25c8f83edab0404db891436c537d7087",
+  "livery": "serie",
+  "color": "serie",
+  "cancion": "MUPP - X2",
+  "gancho": "calavera_on",
+  "tomas": [
+   "calavera_on",
+   "linea",
+   "rueda",
+   "linea",
+   "reveal34",
+   "calavera",
+   "cenital_gira",
+   "rueda",
+   "frente",
+   "linea",
+   "trasera",
+   "calavera",
+   "perfil",
+   "rueda",
+   "frente34",
+   "linea",
+   "calavera_on"
+  ],
+  "escenario": "estudio",
+  "formato": "normal",
+  "lugar": null
  }
 ]
