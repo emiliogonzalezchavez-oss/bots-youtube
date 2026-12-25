@@ -767,16 +767,15 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats)",
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats) | 25-dic-2026: LISTO, luces/llantas/rines revisados de cerca (revision-20261225-0230 y -0322)",
   "escenario": "estudio",
   "girar": true,
-  "revisar_luces": true,
   "mats": {
    "mica_roja_on": [
     "redglass"
    ],
    "fuerza": {
-    "mica_roja_on": 0.12
+    "mica_roja_on": 0.3
    },
    "rin_acabado": {
     "mats": [
@@ -876,10 +875,9 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats)",
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats) | 25-dic-2026: LISTO, luces/llantas/rines revisados de cerca (revision-20261225-0230 y -0322)",
   "escenario": "estudio",
   "girar": true,
-  "revisar_luces": true,
   "mats": {
    "calavera_tex": [
     "Lights"
@@ -1061,9 +1059,8 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar",
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar | 25-dic-2026: LISTO, luces/llantas/rines revisados de cerca (revision-20261225-0230 y -0322)",
   "escenario": "estudio",
-  "revisar_luces": true,
   "mats": {
    "faro": [
     "headlight_L",
@@ -1152,10 +1149,9 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2258: reveal salía por atrás -> girar); falta verificar luces",
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2258: reveal salía por atrás -> girar); falta verificar luces | 25-dic-2026: LISTO, luces/llantas/rines revisados de cerca (revision-20261225-0230 y -0322)",
   "escenario": "estudio",
   "girar": true,
-  "revisar_luces": true,
   "mats": {
    "faro_calavera_tex": [
     "Lamborghini_LBAventadorLP7004RewardGold_2011LightA_Material"
@@ -1197,10 +1193,9 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2258: reveal salía por atrás -> girar); falta verificar luces",
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2258: reveal salía por atrás -> girar); falta verificar luces | 25-dic-2026: LISTO, luces/llantas/rines revisados de cerca (revision-20261225-0230 y -0322)",
   "escenario": "estudio",
   "girar": true,
-  "revisar_luces": true,
   "mats": {
    "calavera_tex": [
     "EXT_Emissive_Light_Rear"
@@ -1212,12 +1207,19 @@
     "Lamp"
    ],
    "fuerza": {
-    "calavera_tex": 0.6,
+    "calavera_tex": 0.2,
     "faro_tex": 0.6,
     "faro": 4.0
    },
-   "sin_pasarruedas": true
-  }
+   "sin_pasarruedas": true,
+   "mica_roja": [
+    "EXT_Glass_Emissive_Rear"
+   ]
+  },
+  "evitar": [
+   "calavera_on",
+   "calavera"
+  ]
  },
  {
   "uid": "15c1111d9c5149d4ab81cbbe2e04c7e7",
