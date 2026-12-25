@@ -1456,10 +1456,14 @@ def ruedas_reales():
         # forro del pasarruedas: arco detrás/arriba de la llanta + tapa interior (no se ve hueco negro infinito)
         import bmesh
         bm = bmesh.new(); seg = 40; Rr = R + 0.035; ww = wt + 0.05
+        # 25-dic-2026: el forro llegaba 2.5 cm MÁS AFUERA que la llanta: en salpicaderas recortadas (Ferrari 296 GT3) se veía un
+        # arco negro encima de la carrocería. Ahora termina 5 cm adentro de la cara de la llanta. "sin_pasarruedas": el modelo trae el suyo
+        afuera = max(0.2, 1.0 - 0.075 / ww)
+        poner_forro = not OVR.get("sin_pasarruedas")
         anillos = []
         for i in range(seg + 1):
             t = math.radians(8 + 164 * i / seg)
-            anillos.append([bm.verts.new((c.x + Rr * math.cos(t), c.y + lado * (yy - 0.5) * ww, c.z + Rr * math.sin(t))) for yy in (0.0, 1.0)])
+            anillos.append([bm.verts.new((c.x + Rr * math.cos(t), c.y + lado * (yy - 0.5) * ww, c.z + Rr * math.sin(t))) for yy in (0.0, afuera)])
         for i in range(seg):
             bm.faces.new((anillos[i][0], anillos[i + 1][0], anillos[i + 1][1], anillos[i][1]))
         yin = c.y - lado * (ww / 2)
@@ -1468,7 +1472,8 @@ def ruedas_reales():
         for i in range(40):
             bm.faces.new((cen_v, circ[i], circ[(i + 1) % 40]))
         me = bpy.data.meshes.new("Pasarruedas"); bm.to_mesh(me); bm.free()
-        ob = link(bpy.data.objects.new("Pasarruedas", me)); ob.data.materials.append(mat_pr)
+        if poner_forro:
+            ob = link(bpy.data.objects.new("Pasarruedas", me)); ob.data.materials.append(mat_pr)
         # rin del eje delantero = referencia para que los 4 sean iguales
         rines_g = [o for o in obs if not any(k in txt(o) for k in K_LL + ("brake", "caliper", "disc", "rotor", "lug", "nut", "bolt"))]
         if c.x > cx and rines_g and rin_frente is None:

@@ -1079,7 +1079,8 @@
     "calavera": 1.6,
     "faro": 2.0
    },
-   "prisma": true
+   "prisma": true,
+   "sin_pasarruedas": true
   },
   "evitar": [
    "faro_on",
@@ -1214,7 +1215,8 @@
     "calavera_tex": 0.6,
     "faro_tex": 0.6,
     "faro": 4.0
-   }
+   },
+   "sin_pasarruedas": true
   }
  },
  {
