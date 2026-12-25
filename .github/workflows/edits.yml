@@ -176,8 +176,8 @@ jobs:
           shots = json.load(open("plan.json"))["shots"]
           if os.environ["PREV"] == "true":
               m = [{"toma": i, "rango": ""} for i in range(len(shots))]
-          else:  # cada toma en pedazos de 12 frames -> muchos servidores en paralelo
-              m = [{"toma": i, "rango": f"{a}-{min(a + 11, s['frames'])}"} for i, s in enumerate(shots) for a in range(1, s["frames"] + 1, 12)]
+          else:  # pedazos de 6 frames (25-dic-2026: de 12 tardaban hasta 4 h en el RX-7 y si la máquina moría se perdía todo)
+              m = [{"toma": i, "rango": f"{a}-{min(a + 5, s['frames'])}"} for i, s in enumerate(shots) for a in range(1, s["frames"] + 1, 6)]
           print("tomas=" + json.dumps(m))
           PY
       - name: Bajar modelo (una sola vez)
@@ -302,3 +302,24 @@ jobs:
             (cd h && git -c user.name=github-actions -c user.email=actions@github.com commit -qam "historial: edit" && git push -q) && break
             sleep $((n * 7))
           done
+
+  # 25-dic-2026: "runner lost communication" mata 1-2 pedazos de cada pocos edits (R35, Camaro, RX-7) y el edit entero quedaba sin
+  # montar hasta que alguien lo viera. Ahora se rehacen SOLO esas tomas con retocar.yml, sin esperar a nadie.
+  rescate:
+    needs: [plan, render, montar]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.render.result == 'failure' && needs.plan.outputs.preview != 'true' }}
+    runs-on: ubuntu-latest
+    permissions: { contents: read, actions: write }
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: "${{ needs.plan.outputs.sha }}" }
+      - uses: actions/download-artifact@v4
+        with: { name: plan }
+      - name: Lanzar retocar.yml con las tomas perdidas
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          for p in 1 2 3; do gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs?per_page=100&page=$p" --jq '.jobs[]|{name,conclusion}'; done | jq -s . > jobs.json
+          C=$(python3 edits/rescate.py jobs.json plan.json); echo "tomas perdidas: $C"
+          [ "$C" = "{}" ] && { echo "nada que rescatar"; exit 0; }
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/retocar.yml/dispatches" -f ref=main -f "inputs[base_run]=${{ github.run_id }}" -f "inputs[cambios]=$C"
+          echo "::warning::murieron pedazos; retocar.yml rehace $C"

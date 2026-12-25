@@ -184,3 +184,6 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   `prisma` para discos rojos lisos. (6) bajar_modelo.sh reintenta con el 429 de Sketchfab. (7) Los stills de revisar_modelos salen ya igual que el edit.
   LISTOS: RX-7 VeilSide, R34 GT500, Aventador LB, NSX-GT, 296 GT3. Bloqueados: Silvia (rines), Viper (rosa, faro de ojo), 650S (logos pixelados), WRX (falta still).
 - Un edit rechazado por culpa del coche se marca "revisar_luces" el mismo día: el historial solo lo bloquea 48 h (Silvia se re-renderizó el 24-dic).
+- Máquinas caídas (25-dic-2026): "runner lost communication" mató el pedazo (3, 1-12) del RX-7 tras 2 h (igual que R35 y Camaro). Ahora edits.yml tiene el
+  job `rescate`: si muere un pedazo, lanza solo retocar.yml con esas tomas (edits/rescate.py). Pedazos de 6 frames en vez de 12 (tardaban hasta 4 h).
+  20261225-0419 (Silvia) NO se sube: coche bloqueado y frames negros. probar_plan con canciones reales: 960 de 960 planes OK.

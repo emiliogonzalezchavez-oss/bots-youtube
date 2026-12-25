@@ -40,7 +40,7 @@ jobs:
           nombres = [s["name"] for s in p["shots"]]
           assert all(nombres[k] != nombres[k + 1] for k in range(len(nombres) - 1)), nombres
           json.dump(p, open("plan.json", "w"), indent=1)
-          m = [{"toma": i, "rango": f"{a}-{min(a + 11, p['shots'][i]['frames'])}"} for i in c for a in range(1, p["shots"][i]["frames"] + 1, 12)]
+          m = [{"toma": i, "rango": f"{a}-{min(a + 5, p['shots'][i]['frames'])}"} for i in c for a in range(1, p["shots"][i]["frames"] + 1, 6)]
           print("tomas=" + json.dumps(m)); print("modelo=" + p["modelo_uid"])
           PY
       - uses: actions/upload-artifact@v4

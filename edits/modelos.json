@@ -1107,7 +1107,7 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2258: reveal salía por atrás -> girar); falta verificar luces",
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2258: reveal salía por atrás -> girar); falta verificar luces | 25-dic-2026: calavera OK (mica_roja_on 0.12); sigue bloqueado: pintura plana tipo primer, sin discos de freno y salpicadera poligonal",
   "escenario": "estudio",
   "girar": true,
   "revisar_luces": true,
