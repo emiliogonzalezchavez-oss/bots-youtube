@@ -187,3 +187,5 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
 - Máquinas caídas (25-dic-2026): "runner lost communication" mató el pedazo (3, 1-12) del RX-7 tras 2 h (igual que R35 y Camaro). Ahora edits.yml tiene el
   job `rescate`: si muere un pedazo, lanza solo retocar.yml con esas tomas (edits/rescate.py). Pedazos de 6 frames en vez de 12 (tardaban hasta 4 h).
   20261225-0419 (Silvia) NO se sube: coche bloqueado y frames negros. probar_plan con canciones reales: 960 de 960 planes OK.
+- Revisión 25-dic-2026 (mañana): 20261225-1317-retoque (RX-7 VeilSide 25c8f83e, base 51717343484 + toma 3 rehecha) pasó verificar_edit y revisión de cerca -> SUBIDO
+  https://youtube.com/shorts/De9tac2miYs ("usado": true, JDM Legends #4). Primer edit con los arreglos de llantas/luces/pasarruedas: comparar el look de los siguientes con este.
