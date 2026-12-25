@@ -603,7 +603,19 @@ def _luz_ovr():
         elif g in ("faro", "drl", "calavera"):
             ec.default_value = {"faro": (0.95, 0.97, 1.0, 1), "drl": (0.92, 0.96, 1.0, 1), "calavera": (1.0, 0.004, 0.002, 1)}[g]
             es.default_value = float(fz.get(g, {"faro": 4.0, "drl": 5.0, "calavera": 4.0}[g]))
-            LUCES.append((es, es.default_value))
+            if g == "calavera" and OVR.get("prisma"):
+                # 25-dic-2026: disco rojo liso (RX-7) = se ve plano. Lente prismático: celdas de ~7 mm con centro brillante y orillas oscuras
+                Lk = nt_.links.new
+                geo = nt_.nodes.new("ShaderNodeNewGeometry"); vo = nt_.nodes.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 140.0
+                vo.inputs["Randomness"].default_value = 0.0; Lk(geo.outputs["Position"], vo.inputs["Vector"])
+                mr_ = nt_.nodes.new("ShaderNodeMapRange"); mr_.inputs["From Min"].default_value = 0.1; mr_.inputs["From Max"].default_value = 0.65
+                mr_.inputs["To Min"].default_value = 1.0; mr_.inputs["To Max"].default_value = 0.12; Lk(vo.outputs["Distance"], mr_.inputs["Value"])
+                mul = nt_.nodes.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; mul.inputs[1].default_value = es.default_value
+                Lk(mr_.outputs["Result"], mul.inputs[0]); Lk(mul.outputs[0], es)
+                p.inputs["Base Color"].default_value = (0.25, 0.002, 0.001, 1)
+                LUCES.append((mul.inputs[1], mul.inputs[1].default_value))
+            else:
+                LUCES.append((es, es.default_value))
         elif g == "faro_calavera":   # mismo material adelante y atrás: blanco frío en x>0 (frente), rojo atrás
             Lk = nt_.links.new
             geo = nt_.nodes.new("ShaderNodeNewGeometry"); sx = nt_.nodes.new("ShaderNodeSeparateXYZ"); Lk(geo.outputs["Position"], sx.inputs[0])
@@ -938,6 +950,13 @@ for m in bpy.data.materials:
     if p_ and "reflector" in m.name.lower() and not p_.inputs["Base Color"].is_linked:
         p_.inputs["Base Color"].default_value = (0.22, 0.22, 0.23, 1); p_.inputs["Roughness"].default_value = 0.18
 
+# 25-dic-2026: rin de textura negra sobre fondo negro (R34 GT500, Silvia) = agujero negro. "rin_acabado": {"mats": [...], "color", "metal", "rough"}
+_RA = OVR.get("rin_acabado") or {}
+for m in bpy.data.materials:
+    if _RA and bsdf(m) and (m.name in _RA["mats"] or m.name.split(".0")[0] in _RA["mats"]):
+        color_fijo(bsdf(m), _RA.get("color", (0.16, 0.16, 0.17)), _RA.get("metal", 1.0), _RA.get("rough", 0.28)); rines.add(m.name)
+        print("RIN acabado:", m.name)
+
 for o in meshes(objs):
     if any(sl.material and sl.material.name in pintura for sl in o.material_slots):
         for pg in o.data.polygons:
@@ -970,7 +989,7 @@ for m in bpy.data.materials:
                                      if any(sl.material == m for sl in o.material_slots)))) and not tiene(nm, ("rim",)):
         material_llanta(m)          # banda/costado + polvo por cavidades
     elif m.name in rines or (tiene(nm, ("rim", "wheel")) and not any(k in nm for k in ("tire", "tyre", "rubber"))):
-        ensuciar(m, p, (0.13, 0.11, 0.09), 0.7, 0.05, 14.0)        # brake dust en los rines
+        ensuciar(m, p, (0.13, 0.11, 0.09), OVR.get("polvo_rin", 0.7), 0.05, 14.0)        # brake dust en los rines
     elif any(k in nm for k in ("disc", "rotor")):
         ensuciar(m, p, (0.12, 0.07, 0.04), 0.5, 0.2, 20.0)           # discos con óxido ligero
     elif any(k in nm for k in K_VENT) and not any(k in nm for k in K_LUZ):

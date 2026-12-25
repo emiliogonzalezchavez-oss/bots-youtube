@@ -695,7 +695,7 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats)",
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats) | 25-dic-2026: luces OK con faro_calavera_tex; sigue bloqueado: logos pixelados de cerca y tapa plana en la rueda trasera",
   "escenario": "estudio",
   "girar": true,
   "revisar_luces": true,
@@ -776,7 +776,17 @@
     "redglass"
    ],
    "fuerza": {
-    "mica_roja_on": 0.7
+    "mica_roja_on": 0.12
+   },
+   "rin_acabado": {
+    "mats": [
+     "Material.002"
+    ],
+    "color": [
+     0.12,
+     0.12,
+     0.13
+    ]
    }
   },
   "evitar": [
@@ -876,6 +886,16 @@
    ],
    "fuerza": {
     "calavera_tex": 6.0
+   },
+   "rin_acabado": {
+    "mats": [
+     "material_26"
+    ],
+    "color": [
+     0.16,
+     0.16,
+     0.17
+    ]
    }
   },
   "evitar": [
@@ -962,7 +982,7 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats)",
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats) | 25-dic-2026: calavera OK; sigue bloqueado: pintura lavada a rosa y faro tipo ojo",
   "escenario": "estudio",
   "girar": true,
   "revisar_luces": true,
@@ -1056,10 +1076,15 @@
     "ext_headlights_glass"
    ],
    "fuerza": {
-    "calavera": 1.5,
-    "faro": 4.0
-   }
-  }
+    "calavera": 1.6,
+    "faro": 2.0
+   },
+   "prisma": true
+  },
+  "evitar": [
+   "faro_on",
+   "faro"
+  ]
  },
  {
   "uid": "08296bc950364621b6174a3078bb19e0",
@@ -1096,7 +1121,7 @@
     "Clear"
    ],
    "fuerza": {
-    "mica_roja_on": 0.7
+    "mica_roja_on": 0.12
    }
   },
   "evitar": [
@@ -1140,8 +1165,13 @@
    "fuerza": {
     "faro_calavera_tex": 1.5,
     "mica_roja_on": 0.6
-   }
-  }
+   },
+   "polvo_rin": 0.12
+  },
+  "evitar": [
+   "faro_on",
+   "faro"
+  ]
  },
  {
   "uid": "b2dcbf78f04a4e108321f7cdfc2a5c44",
@@ -1181,7 +1211,7 @@
     "Lamp"
    ],
    "fuerza": {
-    "calavera_tex": 1.6,
+    "calavera_tex": 0.6,
     "faro_tex": 0.6,
     "faro": 4.0
    }
