@@ -698,7 +698,19 @@
   "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats)",
   "escenario": "estudio",
   "girar": true,
-  "revisar_luces": true
+  "revisar_luces": true,
+  "mats": {
+   "faro_calavera_tex": [
+    "McLaren_LB650SReward_2015LightA_Material"
+   ],
+   "mica_roja_on": [
+    "RED_GLASS"
+   ],
+   "fuerza": {
+    "faro_calavera_tex": 1.5,
+    "mica_roja_on": 0.6
+   }
+  }
  },
  {
   "uid": "6d357b4c3fec4cee932d94de83333b40",
@@ -758,7 +770,18 @@
   "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats)",
   "escenario": "estudio",
   "girar": true,
-  "revisar_luces": true
+  "revisar_luces": true,
+  "mats": {
+   "mica_roja_on": [
+    "redglass"
+   ],
+   "fuerza": {
+    "mica_roja_on": 0.7
+   }
+  },
+  "evitar": [
+   "faro_on"
+  ]
  },
  {
   "uid": "ec57a69a412848a78c6010b5fa99873b",
@@ -846,7 +869,19 @@
   "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats)",
   "escenario": "estudio",
   "girar": true,
-  "revisar_luces": true
+  "revisar_luces": true,
+  "mats": {
+   "calavera_tex": [
+    "Lights"
+   ],
+   "fuerza": {
+    "calavera_tex": 6.0
+   }
+  },
+  "evitar": [
+   "faro_on",
+   "faro"
+  ]
  },
  {
   "uid": "d31d50c7306a49c19412e11e48ceb0b7",
@@ -930,7 +965,26 @@
   "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats)",
   "escenario": "estudio",
   "girar": true,
-  "revisar_luces": true
+  "revisar_luces": true,
+  "mats": {
+   "mica_roja_on": [
+    "Translucent_Glass_Tinted_1"
+   ],
+   "apagar": [
+    "f_light1"
+   ],
+   "calavera": [
+    "tail_light"
+   ],
+   "faro_tex": [
+    "f_light_g1"
+   ],
+   "fuerza": {
+    "calavera": 1.5,
+    "mica_roja_on": 0.5,
+    "faro_tex": 3.0
+   }
+  }
  },
  {
   "uid": "dfd2d5191b444f8789df3df18c6134c5",
@@ -955,13 +1009,14 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); luces OK con girar (calavera roja; faro blanco plano -> evitar) 20-dic",
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); luces OK con girar (calavera roja; faro blanco plano -> evitar) 20-dic | 24-dic-2026: bloqueada: rines/llantas negras invisibles en TODAS las tomas (retoque 20261223-1448)",
   "escenario": "estudio",
   "girar": true,
   "evitar": [
    "faro_on",
    "faro"
-  ]
+  ],
+  "revisar_luces": true
  },
  {
   "uid": "25c8f83edab0404db891436c537d7087",
@@ -988,7 +1043,23 @@
   ],
   "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); falta verificar luces con girar",
   "escenario": "estudio",
-  "revisar_luces": true
+  "revisar_luces": true,
+  "mats": {
+   "faro": [
+    "headlight_L",
+    "headlight_R"
+   ],
+   "calavera": [
+    "tailight"
+   ],
+   "mica": [
+    "ext_headlights_glass"
+   ],
+   "fuerza": {
+    "calavera": 1.5,
+    "faro": 4.0
+   }
+  }
  },
  {
   "uid": "08296bc950364621b6174a3078bb19e0",
@@ -1016,7 +1087,21 @@
   "nota": "aprobado 20-dic-2026 (stills revision-20261220-2258: reveal salía por atrás -> girar); falta verificar luces",
   "escenario": "estudio",
   "girar": true,
-  "revisar_luces": true
+  "revisar_luces": true,
+  "mats": {
+   "mica_roja_on": [
+    "material"
+   ],
+   "mica": [
+    "Clear"
+   ],
+   "fuerza": {
+    "mica_roja_on": 0.7
+   }
+  },
+  "evitar": [
+   "faro_on"
+  ]
  },
  {
   "uid": "94a4c0fcd6e2456dbe6d4f10b872b828",
@@ -1044,7 +1129,19 @@
   "nota": "aprobado 20-dic-2026 (stills revision-20261220-2258: reveal salía por atrás -> girar); falta verificar luces",
   "escenario": "estudio",
   "girar": true,
-  "revisar_luces": true
+  "revisar_luces": true,
+  "mats": {
+   "faro_calavera_tex": [
+    "Lamborghini_LBAventadorLP7004RewardGold_2011LightA_Material"
+   ],
+   "mica_roja_on": [
+    "RED_GLASS"
+   ],
+   "fuerza": {
+    "faro_calavera_tex": 1.5,
+    "mica_roja_on": 0.6
+   }
+  }
  },
  {
   "uid": "b2dcbf78f04a4e108321f7cdfc2a5c44",
@@ -1072,7 +1169,23 @@
   "nota": "aprobado 20-dic-2026 (stills revision-20261220-2258: reveal salía por atrás -> girar); falta verificar luces",
   "escenario": "estudio",
   "girar": true,
-  "revisar_luces": true
+  "revisar_luces": true,
+  "mats": {
+   "calavera_tex": [
+    "EXT_Emissive_Light_Rear"
+   ],
+   "faro_tex": [
+    "EXT_Emissive_Light_Front"
+   ],
+   "faro": [
+    "Lamp"
+   ],
+   "fuerza": {
+    "calavera_tex": 1.6,
+    "faro_tex": 0.6,
+    "faro": 4.0
+   }
+  }
  },
  {
   "uid": "15c1111d9c5149d4ab81cbbe2e04c7e7",

@@ -559,11 +559,11 @@ except Exception as e:
     print("sin overrides", e)
 
 # 14-dic-2026: luces configuradas a mano en modelos.json -> "mats": {"faro": [...], "drl": [...], "calavera": [...],
-# "mica": [...], "mica_roja": [...], "apagar": [...]} (nombres de material tal cual del dump; ".001" etc. también cuentan).
+# "mica": [...], "mica_roja": [...], "mica_roja_on": [...], "calavera_tex"/"faro_tex"/"faro_calavera_tex": [...], "apagar": [...]} (nombres de material tal cual del dump; ".001" etc. también cuentan).
 # Se aplica DESPUÉS de luz_mat y manda sobre lo automático. Color fijo (sin textura): una textura de atlas como emisión se ve
 # como disco plano.
 def _luz_ovr():
-    grupos = {k: set(OVR.get(k, [])) for k in ("faro", "drl", "calavera", "faro_calavera", "mica", "mica_roja", "apagar")}
+    grupos = {k: set(OVR.get(k, [])) for k in ("faro", "drl", "calavera", "faro_calavera", "calavera_tex", "faro_tex", "faro_calavera_tex", "mica", "mica_roja", "mica_roja_on", "apagar")}
     if not any(grupos.values()):
         return
     fz = OVR.get("fuerza", {})
@@ -580,7 +580,27 @@ def _luz_ovr():
         for l in list(es.links) + list(ec.links):
             nt_.links.remove(l)
         es.default_value = 0.0
-        if g in ("faro", "drl", "calavera"):
+        if g in ("calavera_tex", "faro_tex", "faro_calavera_tex"):
+            # 24-dic-2026: luces en un atlas/textura: brilla la PROPIA textura (se ven los aros/LEDs/reflectores) teñida de rojo
+            # atrás y blanco frío adelante, en vez de un panel plano de un solo color
+            Lk = nt_.links.new; bc = p.inputs["Base Color"]
+            tinte = nt_.nodes.new("ShaderNodeMix"); tinte.data_type = "RGBA"
+            tinte.inputs[6].default_value = (1.0, 0.004, 0.002, 1); tinte.inputs[7].default_value = (0.95, 0.97, 1.0, 1)
+            if g == "faro_calavera_tex":
+                geo = nt_.nodes.new("ShaderNodeNewGeometry"); sx = nt_.nodes.new("ShaderNodeSeparateXYZ"); Lk(geo.outputs["Position"], sx.inputs[0])
+                fr = nt_.nodes.new("ShaderNodeMath"); fr.operation = "GREATER_THAN"; fr.inputs[1].default_value = 0.0
+                Lk(sx.outputs["X"], fr.inputs[0]); Lk(fr.outputs[0], tinte.inputs[0])
+            else:
+                tinte.inputs[0].default_value = 1.0 if g == "faro_tex" else 0.0
+            bw = nt_.nodes.new("ShaderNodeSeparateColor")
+            if bc.is_linked: Lk(bc.links[0].from_socket, bw.inputs[0])
+            else: bw.inputs[0].default_value = bc.default_value
+            mxc = nt_.nodes.new("ShaderNodeMath"); mxc.operation = "MAXIMUM"; Lk(bw.outputs[0], mxc.inputs[0]); Lk(bw.outputs[1], mxc.inputs[1])
+            pw = nt_.nodes.new("ShaderNodeMath"); pw.operation = "POWER"; pw.inputs[1].default_value = 1.5; Lk(mxc.outputs[0], pw.inputs[0])   # más contraste
+            mul = nt_.nodes.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; mul.inputs[1].default_value = float(fz.get(g, 2.0))
+            Lk(pw.outputs[0], mul.inputs[0]); Lk(mul.outputs[0], es); Lk(tinte.outputs[2], ec)
+            LUCES.append((mul.inputs[1], mul.inputs[1].default_value))
+        elif g in ("faro", "drl", "calavera"):
             ec.default_value = {"faro": (0.95, 0.97, 1.0, 1), "drl": (0.92, 0.96, 1.0, 1), "calavera": (1.0, 0.004, 0.002, 1)}[g]
             es.default_value = float(fz.get(g, {"faro": 4.0, "drl": 5.0, "calavera": 4.0}[g]))
             LUCES.append((es, es.default_value))
@@ -594,7 +614,7 @@ def _luz_ovr():
             mul = nt_.nodes.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; mul.inputs[0].default_value = 1.0
             mul.inputs[1].default_value = float(fz.get("faro_calavera", 4.0)); Lk(mul.outputs[0], es)
             LUCES.append((mul.inputs[1], mul.inputs[1].default_value))
-        elif g in ("mica", "mica_roja"):
+        elif g in ("mica", "mica_roja", "mica_roja_on"):
             for k in ("Base Color", "Alpha", "Transmission Weight"):
                 for l in list(p.inputs[k].links):
                     nt_.links.remove(l)
@@ -602,6 +622,8 @@ def _luz_ovr():
             p.inputs["Base Color"].default_value = (1, 1, 1, 1) if g == "mica" else (*OVR.get("color_mica_roja", (0.45, 0.004, 0.002)), 1)
             p.inputs["Alpha"].default_value = 1.0; p.inputs["Transmission Weight"].default_value = 1.0
             p.inputs["Roughness"].default_value = 0.03; p.inputs["Metallic"].default_value = 0.0; p.inputs["IOR"].default_value = 1.5
+            if g == "mica_roja_on":   # calavera sin LEDs modelados: vidrio rojo que además brilla (se sigue viendo el reflector de adentro)
+                ec.default_value = (1.0, 0.0, 0.0, 1); es.default_value = float(fz.get(g, 0.6)); LUCES.append((es, es.default_value))
         print(f"LUZOVR {m.name}: {g} emis={es.default_value}")
 
 def bsdf_(m):
@@ -804,7 +826,9 @@ def material_llanta(m):
     L_(cav.outputs[0], suma.inputs[0]); L_(abajo.outputs["Result"], suma.inputs[2])
     nz = _n(nt, "ShaderNodeTexNoise", i_Scale=35.0, i_Detail=4.0); L_(tc.outputs["Object"], nz.inputs["Vector"])
     nzm = _n(nt, "ShaderNodeMapRange", i_From_Min=0.35, i_From_Max=0.65, i_To_Min=0.55, i_To_Max=1.0); L_(nz.outputs["Fac"], nzm.inputs["Value"])
-    pol = _n(nt, "ShaderNodeMath", operation="MULTIPLY", use_clamp=True); L_(suma.outputs[0], pol.inputs[0]); L_(nzm.outputs["Result"], pol.inputs[1])
+    pol0 = _n(nt, "ShaderNodeMath", operation="MULTIPLY", use_clamp=True); L_(suma.outputs[0], pol0.inputs[0]); L_(nzm.outputs["Result"], pol0.inputs[1])
+    # 24-dic-2026: con el polvo al 100% las llantas salían beige tipo yeso (Hoonicorn, R34, Lexus, RX-7). Hule negro con polvo leve.
+    pol = _n(nt, "ShaderNodeMath", operation="MULTIPLY"); pol.inputs[1].default_value = PLAN.get("polvo_llanta", 0.22); L_(pol0.outputs[0], pol.inputs[0])
     mix = _n(nt, "ShaderNodeMix", data_type="RGBA"); L_(pol.outputs[0], mix.inputs["Factor"])
     bc = p.inputs["Base Color"]
     if bc.is_linked:
@@ -1740,6 +1764,11 @@ if _heads:
     FARO = (_b.x - 0.15, -Y * 0.7, (_a.z + _b.z) / 2)
 CALAVERA = (B + 0.25, -Y * 0.72, Z * 0.58)
 RUEDA = (F - L * 0.2, -Y, Z * 0.27)
+if ESC == "estudio" and SHOT["name"] in ("rueda", "rueda_lenta", "rueda_gira"):
+    # 24-dic-2026: la tira de ese lado queda atrás del coche y la rueda delantera (rin negro) salía negra: Camaro x3, Silvia.
+    # Softbox propio, arriba y del lado de la cámara: dibuja el borde de los rayos, el labio y las letras de la llanta.
+    _ly = 1 if SHOT.get("lado") == "der" else -1
+    softbox("RellenoRueda", (RUEDA[0] + 0.5, _ly * (Y + 1.9), 1.7), 1.5, 0.8, 150, (RUEDA[0], _ly * Y, RUEDA[2]))
 
 
 def lerp(a, b, k):

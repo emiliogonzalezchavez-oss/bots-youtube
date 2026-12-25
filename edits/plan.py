@@ -13,7 +13,7 @@ Uso: python plan.py musica.mp3 plan.json [--seg 16] [--esc estudio] [--color neu
                                           [--popups 0] [--evitar a,b] [--hist edits/historial.json]
      python plan.py --puntaje musica.mp3 [--seg 16]   -> JSON con puntaje y si la canción cumple las reglas
 """
-import argparse, json, os, random, sys
+import argparse, json, math, os, random, sys
 import librosa
 import numpy as np
 
@@ -209,7 +209,11 @@ for intento in range(400):
         continue
     ab = set(ABIERTAS) | set(ESPECIALES) | {"reveal34"}
     malos = any(nombres[k] == nombres[k + 1] or (nombres[k] in ab and nombres[k + 1] in ab) for k in range(len(nombres) - 1))
-    if not malos and nombres != ult.get("tomas"):
+    # 24-dic-2026: el tempo promedio puede dar >= 0.4 s por beat y aun así venir un beat suelto más corto (DANÇA DO VERÃO: 11 frames
+    # = 0.367 s) -> el plan se caía en el assert de edits.yml. Se mide cada toma con los beats REALES, en frames ya redondeados.
+    kb = [sum(n for _, n in seq[:i]) for i in range(len(seq) + 1)]
+    corta = any(round(T[kb[i + 1]] * FPS) - round(T[kb[i]] * FPS) < math.ceil(0.4 * FPS) for i in range(len(seq)))
+    if not malos and not corta and nombres != ult.get("tomas"):
         break
 else:
     sys.exit("no salió una secuencia sin repetir detalles (máx 4 por tipo)")

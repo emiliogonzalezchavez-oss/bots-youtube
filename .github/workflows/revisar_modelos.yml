@@ -49,12 +49,22 @@ jobs:
         env: { SKETCHFAB_TOKEN: "${{ secrets.SKETCHFAB_TOKEN }}" }
         run: echo "CAR=$(bash edits/bajar_modelo.sh ${{ matrix.uid }} m)" >> $GITHUB_ENV
       - name: Stills
-        env: { VARIANTES: "${{ inputs.variantes }}" }
+        env: { VARIANTES: "${{ inputs.variantes }}", SKETCHFAB_TOKEN: "${{ secrets.SKETCHFAB_TOKEN }}" }
         run: |
           LIV="${{ inputs.livery }}"
           if [ "$LIV" = "variado" ]; then LIV=$(python3 -c "import json;m={x['uid']:x for x in json.load(open('edits/modelos.json'))};print((m.get('${{ matrix.uid }}',{}).get('estilos') or ['gt3_blanco'])[0])"); fi
           echo "{\"id\":\"${{ matrix.uid }}_$LIV\",\"livery\":\"$LIV\",\"fps\":30,\"shots\":[]}" > p.json
-          python3 -c "import json;p=json.load(open('p.json'));p['shots']=[{'name':t.strip(),'frames':30} for t in '${{ inputs.tomas }}'.split(',')];json.dump(p,open('p.json','w'))"
+          # 24-dic-2026: los stills salían distintos del edit (sin la llanta real, sin AgX Punchy, otra exposición). Ahora = edits.yml/plan.py
+          LL=$(bash edits/bajar_modelo.sh 07ffafa14c0348738edff992999511f9 m/llanta || true); echo "llanta real: $LL"
+          LLANTA="$LL" python3 - <<'PY'
+          import json, os
+          EXPO = {"faro": -0.3, "faro_on": -0.3, "calavera": -0.5, "calavera_on": -0.5, "popup": -0.3, "perfil": -0.3}   # = plan.py
+          p = json.load(open("p.json")); p["livery"] = p["livery"] or "serie"
+          p["shots"] = [{"name": t.strip().split("/")[0], "frames": 30, "exposure": EXPO.get(t.strip().split("/")[0], -0.15),
+                         **({"lado": "der"} if t.strip().endswith("/der") else {})} for t in "${{ inputs.tomas }}".split(",")]
+          if os.environ["LLANTA"] and os.path.getsize(os.environ["LLANTA"]) > 0: p["llanta_archivo"] = os.environ["LLANTA"]
+          json.dump(p, open("p.json", "w"))
+          PY
           bash edits/bajar_estudio.sh m/estudio.hdr && python3 -c "import json;p=json.load(open('p.json'));p['hdri_estudio']='m/estudio.hdr';json.dump(p,open('p.json','w'))" || true
           cat p.json
           GIRAR=$(python3 -c "import json;m={x['uid']:x for x in json.load(open('edits/modelos.json'))};print('--girar' if m.get('${{ matrix.uid }}',{}).get('girar') else '')")

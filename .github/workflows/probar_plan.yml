@@ -43,8 +43,11 @@ jobs:
                                                    "--popups", "1" if mo.get("popups") else "0", "--evitar", ",".join(mo.get("evitar", [])),
                                                    "--semilla", str(sem)], capture_output=True, text=True)
                               if r2.returncode == 0:
-                                  ok += 1
                                   pl = json.load(open("p.json")); from collections import Counter
+                                  F = pl["formula"]   # las MISMAS reglas que el assert de edits.yml (24-dic: aquí no se revisaban)
+                                  if not (15 <= F["duracion_s"] <= 18 and F["toma_min_s"] >= 0.4 and F["error_corte_frames"] <= 1 and 0.5 <= F["gancho_s"] <= 1.0 and F["loop"]):
+                                      mal += 1; print("     FALLA fórmula", mo.get("titulo"), esc, sem, F); continue
+                                  ok += 1
                                   c = Counter((s["name"], s.get("lado"), s.get("invertir")) for s in pl["shots"][1:-1] if s["name"] not in ("reveal34","orbita90","cenital_gira","frente34","perfil","trasera","frente"))
                                   rep = [k for k, v in c.items() if v > 1]
                                   if rep: print("     REPETIDA misma toma/ángulo", mo.get("titulo"), esc, sem, rep)
