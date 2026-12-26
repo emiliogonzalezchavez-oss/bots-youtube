@@ -206,4 +206,4 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
 - Gancho sin luces (26-dic-2026): si faro_on y calavera_on están en "evitar", plan.py caía a HOOKS y ponía el gancho EVITADO (probado: salía calavera_on).
   Ahora el gancho es trasera/frente34 (push-in, como el R34 subido) y antes del loop va un detalle. Probado con audio sintético: 60/60 planes OK y ninguna toma evitada.
   Ojo: evitar los 4 (faro_on,faro,calavera_on,calavera) deja solo rueda/linea y plan.py falla (máx 4 por tipo): para coches sin luces evitar SOLO los ganchos.
-  Lexus SC430 GT500: LISTO con evitar faro_on,calavera_on (close-ups apagados se ven reales). Evo X: rin bronce OK; probando lamp como mica (bloque blanco en la calavera).
+  Lexus SC430 GT500: LISTO con evitar faro_on,calavera_on (close-ups apagados se ven reales). Evo X TA: LISTO (lamp+revese_light como mica, rin_acabado bronce; revision-20261226-1445).

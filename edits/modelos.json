@@ -956,10 +956,9 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats) | 26-dic-2026: rin_acabado bronce OK (revision-20261226-1352); calavera con bloque blanco plano junto al rojo -> lamp también como mica (falta still)",
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats) | 26-dic-2026: rin_acabado bronce OK (revision-20261226-1352); calavera con bloque blanco plano junto al rojo -> lamp también como mica (falta still) | 26-dic-2026: LISTO (revision-20261226-1445): calavera roja encendida, reversa = vidrio claro con reflector cromado, faros de vidrio oscuro, rin bronce limpio",
   "escenario": "estudio",
   "girar": true,
-  "revisar_luces": true,
   "mats": {
    "calavera": [
     "tail_light"
