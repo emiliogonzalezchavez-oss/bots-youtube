@@ -1,0 +1,21 @@
+EXPOSICION {"calavera_on_0": {"mediana": 113.0, "gamma": 1.0, "quemado_pct": 0.049}, "rueda_1": {"mediana": 35.0, "gamma": 1.0, "quemado_pct": 0.005}, "linea_2": {"mediana": 92.0, "gamma": 1.0, "quemado_pct": 0.054}, "rueda_3": {"mediana": 39.0, "gamma": 1.0, "quemado_pct": 0.123}, "reveal34_4": {"mediana": 48.0, "gamma": 1.0, "quemado_pct": 0.021}, "calavera_5": {"mediana": 114.0, "gamma": 1.0, "quemado_pct": 0.015}, "perfil_6": {"mediana": 56.0, "gamma": 1.0, "quemado_pct": 0.055}, "linea_7": {"mediana": 85.0, "gamma": 1.0, "quemado_pct": 0.09}, "orbita90_8": {"mediana": 39.0, "gamma": 1.0, "quemado_pct": 0.026}, "rueda_9": {"mediana": 35.0, "gamma": 1.0, "quemado_pct": 0.025}, "frente34_10": {"mediana": 38.0, "gamma": 1.0, "quemado_pct": 0.055}, "calavera_11": {"mediana": 99.0, "gamma": 1.0, "quemado_pct": 0.235}, "cenital_gira_12": {"mediana": 21.0, "gamma": 1.348, "quemado_pct": 0.064}, "linea_13": {"mediana": 77.0, "gamma": 1.0, "quemado_pct": 0.068}, "frente_14": {"mediana": 64.0, "gamma": 1.0, "quemado_pct": 0.283}, "calavera_on_15": {"mediana": 113.0, "gamma": 1.0, "quemado_pct": 0.049}}
+AUDIO original: I=-4.75 LUFS TP=0.44 dBTP LRA=1.8
+CHECK OK  duracion 15-20 s: 16.633
+CHECK OK  frame 0 no blanco/negro y con detalle: media 39 std 54 alto 171
+CHECK OK  sin frames blancos fuera del flash: []
+CHECK OK  sin frames negros: []
+CHECK OK  loop: ultimo frame = frame 0: 0.56
+CHECK OK  audio -14 LUFS (+-1): -14.01
+CHECK OK  true peak <= -1 dBTP: -8.77
+CHECK OK  movimiento: frames casi quietos < 25%: 16.7
+CHECK OK  color (no blanco y negro): 0.232
+CHECK OK  toma minima >= 0.4 s: 0.9
+CHECK OK  cortes en beat (+-1 frame): 0.49
+CHECK OK  gancho 0.5-1 s: 0.933
+CHECK OK  flash solo en el drop (<=1): 1
+CHECK OK  drop de la música = corte del reveal (+-0.12 s): -0.035
+CHECK OK  loop de audio parejo (inicio vs final, +-3 dB): 1.1
+CHECK OK  sin fade: final >= drop -4 dB: -0.5
+CHECK OK  tomas con exposicion corregida: {'cenital_gira_12': {'mediana': 21.0, 'gamma': 1.348, 'quemado_pct': 0.064}}
+VERIFICACION OK
+LISTO ../out/edit.mp4 (16.625 s, color calido)
