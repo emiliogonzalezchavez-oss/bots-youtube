@@ -24,14 +24,17 @@ for i, s in enumerate(plan["shots"]):
     px = np.frombuffer(raw, np.uint8)
     suj = px[px > 12]
     med = float(np.median(suj)) if suj.size > 1000 else 85.0
+    p95 = float(np.percentile(suj, 95)) if suj.size > 1000 else 255.0
     g = 1.0
     # 6-dic-2026: el dueño vio los edits "lavados" (subirlos a ~85 los dejó planos y grises). Look de antes: oscuro y con contraste.
     # Solo se rescatan tomas casi negras (<30 -> 40) y se bajan las quemadas (>170 -> 150).
-    if med < 30:
+    # 25-dic-2026: en la cenital el piso gris (>12) es casi todo el cuadro -> mediana 20 aunque el coche esté bien expuesto (p95 191);
+    # el gamma 1.37 dejó el rojo SALMÓN (R34 GT500). Solo se rescata si la toma entera es oscura (p95 < 120).
+    if med < 30 and p95 < 120:
         g = min(1.4, np.log(med / 255) / np.log(40 / 255))
     elif med > 170:
         g = max(0.75, np.log(med / 255) / np.log(150 / 255))
-    expo[s["name"] + f"_{i}"] = {"mediana": round(med, 1), "gamma": round(float(g), 3), "quemado_pct": round(float((px >= 252).mean() * 100), 3)}
+    expo[s["name"] + f"_{i}"] = {"mediana": round(med, 1), "gamma": round(float(g), 3), "p95": round(p95, 1), "quemado_pct": round(float((px >= 252).mean() * 100), 3)}
     vf = []
     if abs(g - 1) > 0.04:
         vf.append(f"eq=gamma={g:.3f}")
