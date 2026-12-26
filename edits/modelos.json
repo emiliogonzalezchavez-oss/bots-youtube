@@ -815,26 +815,13 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats)",
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats) | 26-dic-2026: LISTO sin luces encendidas (calaveras/faros en el atlas de la carrocería, calavera_tex en los planos no prende nada); stills revision-20261226-0249/-1352: reveal, trasera, rueda y close-ups apagados reales -> gancho abierto (trasera/frente34)",
   "escenario": "estudio",
   "girar": true,
-  "revisar_luces": true,
-  "mats": {
-   "calavera_tex": [
-    "2800021Mtl",
-    "3001Mtl",
-    "Ln9Mtl",
-    "Ln6Mtl"
-   ],
-   "faro_tex": [
-    "Ln5Mtl",
-    "2001Mtl"
-   ],
-   "fuerza": {
-    "calavera_tex": 1.5,
-    "faro_tex": 1.5
-   }
-  }
+  "evitar": [
+   "faro_on",
+   "calavera_on"
+  ]
  },
  {
   "uid": "f8a58f112f544a4f96f2281e0f26eccd",
@@ -969,7 +956,7 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats)",
+  "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats) | 26-dic-2026: rin_acabado bronce OK (revision-20261226-1352); calavera con bloque blanco plano junto al rojo -> lamp también como mica (falta still)",
   "escenario": "estudio",
   "girar": true,
   "revisar_luces": true,
@@ -978,7 +965,8 @@
     "tail_light"
    ],
    "mica": [
-    "revese_light"
+    "revese_light",
+    "lamp"
    ],
    "fuerza": {
     "calavera": 1.6

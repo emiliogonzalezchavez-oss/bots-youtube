@@ -164,9 +164,12 @@ EXPO = {"faro": -0.3, "faro_on": -0.3, "calavera": -0.5, "calavera_on": -0.5, "p
 
 
 def armar():
-    hooks = [h for h in HOOKS if h not in evitar and h != ult.get("gancho")] or [h for h in HOOKS if h not in evitar] or HOOKS
+    # 26-dic-2026: coche sin luces que sirvan (faro_on y calavera_on en 'evitar', p. ej. Lexus SC430 con luces en el atlas): antes caía a
+    # HOOKS y salía el gancho EVITADO (calavera apagada/plana). Ahora gancho = toma abierta con push-in (trasera/frente34, como el R34 subido).
+    hooks = [h for h in HOOKS if h not in evitar and h != ult.get("gancho")] or [h for h in HOOKS if h not in evitar] \
+        or [h for h in ("trasera", "frente34") if h not in evitar] or HOOKS
     hook = "popup" if A.popups else rnd.choice(hooks)   # los pop-ups subiendo y encendiéndose son el mejor gancho
-    base_hook = {"faro_on": "faro", "calavera_on": "calavera", "rueda_lenta": "rueda", "popup": "faro"}[hook]
+    base_hook = {"faro_on": "faro", "calavera_on": "calavera", "rueda_lenta": "rueda", "popup": "faro"}.get(hook, hook)
     dets = [x for x in DETALLES if x not in evitar and x != base_hook]
     rnd.shuffle(dets)
     seq = [(hook, HOOK_B)] + [(dets[k % len(dets)], n) for k, n in enumerate(build)] + [("reveal34", REVEAL_B)]
@@ -194,6 +197,9 @@ def armar():
                 post[k] = (esp.pop(), n); break
         else:
             break
+    if hook in ABIERTAS and post and post[-1][0] not in DETALLES and dpost:   # gancho abierto: antes del loop va un detalle (nunca 2 abiertas seguidas)
+        prev = post[-2][0] if len(post) > 1 else ""
+        post[-1] = (next((d for d in dpost if d != prev), dpost[0]), post[-1][1])
     seq += post + [(hook, FINAL_B)]
     return hook, seq
 
