@@ -818,7 +818,23 @@
   "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats)",
   "escenario": "estudio",
   "girar": true,
-  "revisar_luces": true
+  "revisar_luces": true,
+  "mats": {
+   "calavera_tex": [
+    "2800021Mtl",
+    "3001Mtl",
+    "Ln9Mtl",
+    "Ln6Mtl"
+   ],
+   "faro_tex": [
+    "Ln5Mtl",
+    "2001Mtl"
+   ],
+   "fuerza": {
+    "calavera_tex": 1.5,
+    "faro_tex": 1.5
+   }
+  }
  },
  {
   "uid": "f8a58f112f544a4f96f2281e0f26eccd",
@@ -956,7 +972,34 @@
   "nota": "aprobado 20-dic-2026 (stills revision-20261220-2217); girar OK (revision-20261220-2320); luces sin configurar (faltan mats)",
   "escenario": "estudio",
   "girar": true,
-  "revisar_luces": true
+  "revisar_luces": true,
+  "mats": {
+   "calavera": [
+    "tail_light"
+   ],
+   "mica": [
+    "revese_light"
+   ],
+   "fuerza": {
+    "calavera": 1.6
+   },
+   "rin_acabado": {
+    "mats": [
+     "Rim_volk"
+    ],
+    "color": [
+     0.32,
+     0.19,
+     0.07
+    ],
+    "metal": 1.0,
+    "rough": 0.3
+   }
+  },
+  "evitar": [
+   "faro_on",
+   "faro"
+  ]
  },
  {
   "uid": "9d5068fe0cd54d2bb23db46464e09edd",
