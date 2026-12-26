@@ -198,3 +198,8 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
 - Pocos coches (25-dic-2026 noche): listos solo NSX-GT, 296 GT3 y R34 (retoque). Dump de materiales (revisar_modelos 51878793131): Silvia rines = Material.025/029 negros
   (candidatos a `rin_acabado`), Evo X TA trae tail_light/revese_light/lamp emisivos, Lexus SC430 = todo en atlas de textura. Stills calavera_on,faro_on,reveal34,trasera,rueda
   de los 3 en revisar_modelos 51878807421 (renders/revision-*): FALTA mirarlos y desbloquear (los artifacts no se pueden bajar desde la sesión: usar la rama renders).
+- Revisión 26-dic-2026 (mañana): 20261226-1008-retoque (R34 GT500, retocar 51878563271) y 20261226-0833 (Ferrari 296 GT3, edits.yml 51861044074) pasaron verificar_edit y revisión
+  de cerca -> SUBIDOS https://youtube.com/shorts/8RDespXdCKU (JDM Legends #5) y https://youtube.com/shorts/oxHTBPugK98 ("usado": true). El cron de 06:17 UTC no disparó
+  (otra vez): lanzado edits.yml 51949556433 a mano (NSX-GT, último coche listo). Revisados stills revision-20261226-0249: Lexus SC430 = muy real pero calaveras/faros apagados
+  (atlas) -> probando calavera_tex/faro_tex; Evo X TA = reversa blanca plana, faro de disco blanco, rin con textura oxidada -> mica en reversa, rin_acabado bronce, evitar faro.
+  Silvia: Material.025/029 abarcan toda la rueda (llanta+rin), no sirven para rin_acabado -> sigue bloqueada. WRX: bloqueado por pintura/salpicadera, no por luces.
