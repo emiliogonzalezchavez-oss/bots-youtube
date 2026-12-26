@@ -189,3 +189,9 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   20261225-0419 (Silvia) NO se sube: coche bloqueado y frames negros. probar_plan con canciones reales: 960 de 960 planes OK.
 - Revisión 25-dic-2026 (mañana): 20261225-1317-retoque (RX-7 VeilSide 25c8f83e, base 51717343484 + toma 3 rehecha) pasó verificar_edit y revisión de cerca -> SUBIDO
   https://youtube.com/shorts/De9tac2miYs ("usado": true, JDM Legends #4). Primer edit con los arreglos de llantas/luces/pasarruedas: comparar el look de los siguientes con este.
+- Revisión 25-dic-2026 (noche): 20261225-1927 (R34 GT500 1a42d6f4, edits.yml 51791288279) pasó verificar_edit pero NO se subió: tomas calavera/calavera_on (gancho) a 85-100 mm
+  enseñan la mica facetada (modelo low-poly atrás) y calcas pixeleadas a pantalla completa; la cenital salió SALMÓN: montar.sh subía gamma 1.37 porque el piso gris (>12)
+  hacía mediana 20 aunque el coche estaba bien expuesto. Arreglo: el rescate de tomas oscuras ahora exige también p95 < 120 (probado: piso gris ya no sube, toma oscura sí).
+  retocar.yml (base 51791288279): 0 y 15 -> trasera, 5 -> linea, 11 -> rueda (+ re-montaje con montar.sh nuevo).
+- Revisión 25-dic-2026 (noche): 20261226-0136 (Aventador LB 94a4c0fc, edits.yml 51831372966) pasó verificar_edit y revisión de cerca (calaveras LED rojas, Forgiato + Pirelli,
+  reveal real) -> SUBIDO https://youtube.com/shorts/rCqx_rKcXUk ("usado": true). Retoque R34 = retocar.yml 51878563271 (en cola detrás de edits.yml 51861044074).
