@@ -195,3 +195,6 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   retocar.yml (base 51791288279): 0 y 15 -> trasera, 5 -> linea, 11 -> rueda (+ re-montaje con montar.sh nuevo).
 - Revisión 25-dic-2026 (noche): 20261226-0136 (Aventador LB 94a4c0fc, edits.yml 51831372966) pasó verificar_edit y revisión de cerca (calaveras LED rojas, Forgiato + Pirelli,
   reveal real) -> SUBIDO https://youtube.com/shorts/rCqx_rKcXUk ("usado": true). Retoque R34 = retocar.yml 51878563271 (en cola detrás de edits.yml 51861044074).
+- Pocos coches (25-dic-2026 noche): listos solo NSX-GT, 296 GT3 y R34 (retoque). Dump de materiales (revisar_modelos 51878793131): Silvia rines = Material.025/029 negros
+  (candidatos a `rin_acabado`), Evo X TA trae tail_light/revese_light/lamp emisivos, Lexus SC430 = todo en atlas de textura. Stills calavera_on,faro_on,reveal34,trasera,rueda
+  de los 3 en revisar_modelos 51878807421 (renders/revision-*): FALTA mirarlos y desbloquear (los artifacts no se pueden bajar desde la sesión: usar la rama renders).
