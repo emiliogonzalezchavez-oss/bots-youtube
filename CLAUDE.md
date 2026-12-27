@@ -207,3 +207,6 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   Ahora el gancho es trasera/frente34 (push-in, como el R34 subido) y antes del loop va un detalle. Probado con audio sintético: 60/60 planes OK y ninguna toma evitada.
   Ojo: evitar los 4 (faro_on,faro,calavera_on,calavera) deja solo rueda/linea y plan.py falla (máx 4 por tipo): para coches sin luces evitar SOLO los ganchos.
   Lexus SC430 GT500: LISTO con evitar faro_on,calavera_on (close-ups apagados se ven reales). Evo X TA: LISTO (lamp+revese_light como mica, rin_acabado bronce; revision-20261226-1445).
+- Revisión 26-dic-2026 (noche): 20261226-1928 (NSX-GT GT500 81e93a17, edits.yml 51949556433) pasó verificar_edit y revisión de cerca (reveal real, rines + calipers rojos, faros LED en carcasa negra)
+  -> SUBIDO https://youtube.com/shorts/Ul7lswAwoJw (JDM Legends #6, "usado": true). Ojo: en el gancho calavera_on la mica roja NO cambia al "encender" (rojo medido igual en frames 0/14/27): se ve real pero sin efecto.
+  Quedan listos solo Lexus SC430 (renderizando, edits.yml 51984296976) y Evo X TA: stills revisar_modelos 52033079451 (RWB, GT300, Evo IX, M4, E34, R35 Tuning) para desbloquear con gancho abierto.

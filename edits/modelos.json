@@ -790,7 +790,8 @@
   },
   "evitar": [
    "faro_on"
-  ]
+  ],
+  "usado": true
  },
  {
   "uid": "ec57a69a412848a78c6010b5fa99873b",
