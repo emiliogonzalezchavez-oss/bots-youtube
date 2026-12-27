@@ -213,3 +213,9 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
 - Revisión 27-dic-2026 (madrugada): 20261227-0044 (Lexus SC430 GT500 ec57a69a, edits.yml 51984296976, gancho frente34) pasó verificar_edit y revisión de cerca -> SUBIDO
   https://youtube.com/shorts/nZ8UTMWETVU (JDM Legends #7, "usado": true). El título salió con "| www.vecarz.com" (titulo de Sketchfab): metadatos.py ahora limpia URLs,
   "(FREE)", "Rigged", "Blender" (probado con los 4 títulos sucios de modelos.json). Stills (6 modelos) + render (16) = 20 máquinas: la subida esperó 50 min en cola -> lanzar stills de <= 3 modelos mientras hay render.
+- Stills 27-dic-2026 (revision-20261227-0218): E34 Stance LISTO (faro redondo real, BBS; calavera = paneles planos -> evitar faro_on,calavera_on,calavera + escenario estudio;
+  probado plan.py con evitar de 3: 30/30 planes OK, gancho trasera). Siguen bloqueados: GT300 (rin con textura pixeleada -> falta rin_acabado), RWB (faro y calavera planos),
+  Evo IX (faro con X amarilla, calavera de cuadros), M4 (faro gris/calavera blanca). R35 Tuning d31d50c7 -> "rechazado" (aro cian de caricatura, panel blanco interior).
+  OJO edits.yml alterna a EXTERIOR si el último fue estudio y el modelo no trae "escenario": poner "escenario": "estudio" a los coches revisados solo en estudio.
+  Stills de coches NUEVOS (busquedas/20261220-2045, sin probar): Senna Crxw wb, BMW e38 Cyberbody, E36 Street, Civic Type R '98 -> revisar_modelos 52044585220 (falta mirarlos y darlos de alta).
+  No usar: 992 GT3 R (= 911, ya salió), Aventador SVJ Katana y Huracán Black-Panther (Aventador/Huracán ya salieron).
