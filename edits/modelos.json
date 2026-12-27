@@ -327,13 +327,14 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie) | 27-dic-2026 (revision-20261227-0218): reveal/trasera/calavera reales, pero el RIN tiene textura pixeleada (manchas tipo camuflaje) -> falta mats.rin_acabado; faro oscuro. Sigue con revisar_luces | 27-dic-2026: dump (revisar_modelos 52110205987): rin = rims_chromes (textura) -> rin_acabado grafito; faro en atlas -> evitar faro_on/faro; falta still",
+  "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie) | 27-dic-2026 (revision-20261227-0218): reveal/trasera/calavera reales, pero el RIN tiene textura pixeleada (manchas tipo camuflaje) -> falta mats.rin_acabado; faro oscuro. Sigue con revisar_luces | 27-dic-2026: dump (revisar_modelos 52110205987): rin = rims_chromes (textura) -> rin_acabado grafito; faro en atlas -> evitar faro_on/faro; falta still | 27-dic-2026 (revision-20261227-1430): rin grafito OK pero el centro/birlos siguen con textura pixeleada y el labio facetado en la toma rueda; evitar rueda rompe plan.py (máx 4 por tipo) -> probando 19_-_Default en rin_acabado",
   "revisar_luces": true,
   "girar": true,
   "mats": {
    "rin_acabado": {
     "mats": [
-     "rims_chromes"
+     "rims_chromes",
+     "19_-_Default"
     ],
     "color": [
      0.05,
@@ -1417,7 +1418,6 @@
   "locacion": "tokio",
   "prioridad": 1,
   "escenario": "estudio",
-  "revisar_luces": true,
   "uid": "b9604dd71c6546ec842702682019492a",
   "nombre": "Honda Civic Type R EK9",
   "titulo": "Honda Civic Type R -98 (Free Asset)",
@@ -1438,7 +1438,7 @@
    "caredit",
    "shorts"
   ],
-  "nota": "27-dic-2026 (revision-20261227-0400): muy real (pintura, faro de vidrio con reflectores, rin TE37 + Pirelli, bajo), pero frente/atrás al revés (reveal34 salía por atrás) -> girar; calavera = vidrio transparente vacío -> evitar calavera. Falta still con girar"
+  "nota": "27-dic-2026 (revision-20261227-0400): muy real (pintura, faro de vidrio con reflectores, rin TE37 + Pirelli, bajo), pero frente/atrás al revés (reveal34 salía por atrás) -> girar; calavera = vidrio transparente vacío -> evitar calavera. Falta still con girar | 27-dic-2026: LISTO con girar (revision-20261227-1430): reveal34 de frente real, rin TE37 + Pirelli, faro de vidrio con reflectores, calaveras ahumadas (oscuras) bien de lejos; evitar faro_on/calavera_on/calavera (probado plan.py 30/30 OK)"
  },
  {
   "frente": "auto",
