@@ -23,4 +23,4 @@ jobs:
           mkdir -p /tmp/i && cp vista.jpg lista.txt /tmp/i/
           if git fetch -q origin renders:renders 2>/dev/null; then git switch -q renders; else git switch -q --orphan renders; fi
           D=inspeccion/${{ inputs.uid }}; mkdir -p "$D"; cp /tmp/i/* "$D"/
-          git add inspeccion; git commit -qm "inspeccion ${{ inputs.uid }}"; git push -q origin renders
+          git add inspeccion; git commit -qm "inspeccion ${{ inputs.uid }}"; { ok=0; for i in 1 2 3 4 5; do git push -q origin renders && { ok=1; break; }; sleep $((i*7)); git pull -q --rebase origin renders; done; [ $ok = 1 ]; }   # 27-dic-2026: reintenta si otro run empujó a renders a la vez

@@ -35,4 +35,4 @@ jobs:
           cp res.json /tmp/res.json
           if git fetch -q origin renders:renders 2>/dev/null; then git switch -q renders; else git switch -q --orphan renders; fi
           mkdir -p busquedas; D=busquedas/$(date -u +%Y%m%d-%H%M).json; cp /tmp/res.json "$D"
-          git add busquedas; git commit -qm "busqueda"; git push -q origin renders; echo "$D"
+          git add busquedas; git commit -qm "busqueda"; { ok=0; for i in 1 2 3 4 5; do git push -q origin renders && { ok=1; break; }; sleep $((i*7)); git pull -q --rebase origin renders; done; [ $ok = 1 ]; }; echo "$D"   # 27-dic-2026: reintenta si otro run empujó a renders a la vez

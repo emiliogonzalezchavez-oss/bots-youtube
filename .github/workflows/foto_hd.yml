@@ -95,4 +95,4 @@ jobs:
           mkdir -p /tmp/f && cp *_hd.jpg /tmp/f/
           if git fetch -q origin renders:renders 2>/dev/null; then git switch -q renders; else git switch -q --orphan renders; fi
           D=foto-$(date -u +%Y%m%d-%H%M); mkdir -p "$D"; cp /tmp/f/*.jpg "$D"/
-          git add "$D"; git commit -qm "foto $D"; git push -q origin renders; echo "$D"
+          git add "$D"; git commit -qm "foto $D"; { ok=0; for i in 1 2 3 4 5; do git push -q origin renders && { ok=1; break; }; sleep $((i*7)); git pull -q --rebase origin renders; done; [ $ok = 1 ]; }; echo "$D"   # 27-dic-2026: reintenta si otro run empujó a renders a la vez
