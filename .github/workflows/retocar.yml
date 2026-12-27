@@ -54,6 +54,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      max-parallel: 16   # 27-dic-2026: sin esto el retoque tomaba los 20 runners y tapaba stills/subidas
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.tomas) }}
     steps:

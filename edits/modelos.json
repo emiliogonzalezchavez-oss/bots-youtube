@@ -1332,5 +1332,120 @@
   "aprobado": false,
   "rechazado": true,
   "nota": "rechazado 20-dic-2026: blanco plano sin textura"
+ },
+ {
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "revisar_luces": true,
+  "uid": "5d1f14a4b68b47c8aa65b7a8f1bb4c5a",
+  "nombre": "McLaren Senna Widebody",
+  "titulo": "18' McLaren Senna Crxw Widebody Kit (Animated)",
+  "autor": "crxw.cgi",
+  "licencia": "CC BY 4.0",
+  "jdm": false,
+  "tags": [
+   "mclaren",
+   "senna",
+   "widebody",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "27-dic-2026 (revision-20261227-0400): pintura y faros LED muy reales, pero la llanta es textura beige ahumada del modelo (no la cambió el pack) y las tomas trasera/calavera_on encuadran el frente (no se ve la cola). Falta arreglar llanta y encuadre trasero"
+ },
+ {
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "revisar_luces": true,
+  "uid": "13d0a12ecda04317b96ce1e618300412",
+  "nombre": "BMW E36 Street",
+  "titulo": "BMW 3-Series e36 [Street]",
+  "autor": "Black Snow",
+  "licencia": "CC BY 4.0",
+  "jdm": false,
+  "tags": [
+   "bmw",
+   "e36",
+   "stance",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "27-dic-2026 (revision-20261227-0400): carrocería y ojos de ángel bien, pero el rin cromado sale ondulado/deformado con birlos azules y la calavera salmón con panel blanco. Falta rin_acabado y mica_roja"
+ },
+ {
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "revisar_luces": true,
+  "uid": "b9604dd71c6546ec842702682019492a",
+  "nombre": "Honda Civic Type R EK9",
+  "titulo": "Honda Civic Type R -98 (Free Asset)",
+  "autor": "tiedtke",
+  "licencia": "CC BY 4.0",
+  "jdm": true,
+  "girar": true,
+  "evitar": [
+   "faro_on",
+   "calavera_on",
+   "calavera"
+  ],
+  "tags": [
+   "civic",
+   "typer",
+   "ek9",
+   "jdm",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "27-dic-2026 (revision-20261227-0400): muy real (pintura, faro de vidrio con reflectores, rin TE37 + Pirelli, bajo), pero frente/atrás al revés (reveal34 salía por atrás) -> girar; calavera = vidrio transparente vacío -> evitar calavera. Falta still con girar"
+ },
+ {
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "revisar_luces": true,
+  "uid": "ff3d4b9cc7b6425f86cd7bca9c5f7ac6",
+  "nombre": "BMW E38 Cyberbody",
+  "titulo": "BMW e38 Cyberbody",
+  "autor": "INANIS",
+  "licencia": "CC BY 4.0",
+  "jdm": false,
+  "tags": [
+   "bmw",
+   "e38",
+   "widebody",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "27-dic-2026 (revision-20261227-0400): livery con logos grandes de marcas reales (Monster, Supreme, Hot Wheels) y calavera = aro rojo plano de caricatura; faro oscuro. No usar sin revisar"
  }
 ]
