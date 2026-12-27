@@ -225,5 +225,5 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   `retoque` (base edits.yml + tomas de retocar, fuera de la cola de renders): 20261227-1500-retoque -> SUBIDO https://youtube.com/shorts/y1mlo0EeME4 (JDM Legends #8, "usado": true).
   OJO: un edits.yml despachado a mano queda "pending" y el cron lo CANCELA (solo cabe 1 pendiente por grupo de concurrencia); rerun-failed-jobs de retocar también espera detrás del render.
 - Coches 27-dic-2026: Civic Type R EK9 (b9604dd7) LISTO (girar, evitar faro_on/calavera_on/calavera; revision-20261227-1430). Nuevos con revisar_luces: Senna wb (llanta beige de textura, cola sin encuadre),
-  E36 Street (rin cromo deformado, calavera salmón), E38 Cyberbody (logos Monster/Supreme). GT300: rin_acabado en rims_chromes arregla los rayos, el centro seguía pixeleado -> probando 19_-_Default.
+  E36 Street (rin cromo deformado, calavera salmón), E38 Cyberbody (logos Monster/Supreme). GT300: rin_acabado en rims_chromes arregla los rayos, el centro sigue pixeleado (19_-_Default es la llanta, no sirve) -> sigue bloqueado.
   "evitar" con rueda (faro_on,faro,rueda) hace fallar plan.py 30/30 (máx 4 por tipo): nunca evitar rueda.

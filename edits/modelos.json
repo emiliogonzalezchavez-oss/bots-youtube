@@ -327,14 +327,13 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie) | 27-dic-2026 (revision-20261227-0218): reveal/trasera/calavera reales, pero el RIN tiene textura pixeleada (manchas tipo camuflaje) -> falta mats.rin_acabado; faro oscuro. Sigue con revisar_luces | 27-dic-2026: dump (revisar_modelos 52110205987): rin = rims_chromes (textura) -> rin_acabado grafito; faro en atlas -> evitar faro_on/faro; falta still | 27-dic-2026 (revision-20261227-1430): rin grafito OK pero el centro/birlos siguen con textura pixeleada y el labio facetado en la toma rueda; evitar rueda rompe plan.py (máx 4 por tipo) -> probando 19_-_Default en rin_acabado",
+  "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie) | 27-dic-2026 (revision-20261227-0218): reveal/trasera/calavera reales, pero el RIN tiene textura pixeleada (manchas tipo camuflaje) -> falta mats.rin_acabado; faro oscuro. Sigue con revisar_luces | 27-dic-2026: dump (revisar_modelos 52110205987): rin = rims_chromes (textura) -> rin_acabado grafito; faro en atlas -> evitar faro_on/faro; falta still | 27-dic-2026 (revision-20261227-1430): rin grafito OK pero el centro/birlos siguen con textura pixeleada y el labio facetado en la toma rueda; evitar rueda rompe plan.py (máx 4 por tipo) -> probando 19_-_Default en rin_acabado | 27-dic-2026 (revision-20261227-1503): 19_-_Default = la LLANTA (salió metálica facetada), quitado; el centro del rin sigue pixeleado (textura de otro material sin identificar) -> sigue bloqueado",
   "revisar_luces": true,
   "girar": true,
   "mats": {
    "rin_acabado": {
     "mats": [
-     "rims_chromes",
-     "19_-_Default"
+     "rims_chromes"
     ],
     "color": [
      0.05,
