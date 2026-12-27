@@ -227,3 +227,5 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
 - Coches 27-dic-2026: Civic Type R EK9 (b9604dd7) LISTO (girar, evitar faro_on/calavera_on/calavera; revision-20261227-1430). Nuevos con revisar_luces: Senna wb (llanta beige de textura, cola sin encuadre),
   E36 Street (rin cromo deformado, calavera salmón), E38 Cyberbody (logos Monster/Supreme). GT300: rin_acabado en rims_chromes arregla los rayos, el centro sigue pixeleado (19_-_Default es la llanta, no sirve) -> sigue bloqueado.
   "evitar" con rueda (faro_on,faro,rueda) hace fallar plan.py 30/30 (máx 4 por tipo): nunca evitar rueda.
+  Listos tras el E34 (renderizando, edits.yml 52114869859): solo Civic EK9. Búsqueda nueva busquedas/20261227-1506.json (136 sin revisar); stills de Mustang GT Drift Spec 0312ea78,
+  JDM style Drift Car 67613c6c y McLaren 720s LB 97ea6542 en revisar_modelos 52127588392 (FALTA mirarlos y darlos de alta). No usar E30 stance e622086e (E30 ya salió).
