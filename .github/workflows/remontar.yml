@@ -1,9 +1,12 @@
 name: Remontar edit
 # Vuelve a montar un edit usando los pedazos ya renderizados de otro run (sin re-renderizar).
+# 27-dic-2026: con "retoque" junta las tomas base del run de edits.yml + las re-renderizadas de un run de retocar.yml
+# (sirve cuando el montaje del retoque se perdió). NO está en la cola "edits-render": no espera detrás de renders.
 on:
   workflow_dispatch:
     inputs:
       run_id: { description: "ID del run de edits con las tomas", required: true }
+      retoque: { description: "ID de un run de retocar.yml cuyas tomas nuevas (y plan) reemplazan las del run base (opcional)", default: "" }
 permissions: { contents: write, actions: read }
 jobs:
   montar:
@@ -11,14 +14,31 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
-        with: { path: arte, pattern: "toma-*", merge-multiple: true, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
+        with: { path: base, pattern: "toma-*", merge-multiple: true, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
       - uses: actions/download-artifact@v4
         with: { path: arte, name: plan, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.retoque != '' }}
+        with: { path: nuevo, pattern: "toma-*", merge-multiple: true, run-id: "${{ inputs.retoque }}", github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.retoque != '' }}
+        with: { path: arte, name: plan, run-id: "${{ inputs.retoque }}", github-token: "${{ github.token }}" }
+      - run: for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && pip install -q numpy && break || (echo "apt intento $i falló"; sleep 15); done
       - name: Montar
         run: |
-          mkdir -p out && cp arte/plan.json out/
-          (cd arte && mkdir -p tomas && mv toma_*.mp4 tomas/ && bash ../edits/montar.sh plan.json tomas ../out/edit.mp4)
+          mkdir -p out arte/tomas
+          if [ -d nuevo ]; then
+            IDX=$(ls nuevo | sed -nE 's/^toma_([0-9]+)_.*\.mp4$/\1/p' | sort -u)
+            [ -n "$IDX" ] || { echo "::error::el run de retoque no trae tomas"; exit 1; }
+            echo "tomas del retoque: $IDX"
+            for i in $IDX; do rm -f base/toma_${i}_*.mp4; done
+            mv nuevo/toma_*.mp4 arte/tomas/
+          fi
+          mv base/toma_*.mp4 arte/tomas/
+          cp arte/plan.json out/
+          (cd arte && bash ../edits/montar.sh plan.json tomas ../out/edit.mp4) 2>&1 | tee out/montaje.log
+          cp arte/exposicion.json out/ 2>/dev/null || true
+          grep -q "VERIFICACION OK" out/montaje.log || touch out/FALLO_VERIFICACION
           ls -la out
       - uses: actions/upload-artifact@v4
         with: { name: edit-final, path: out }
@@ -26,6 +46,7 @@ jobs:
         run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
           if git fetch -q origin renders:renders 2>/dev/null; then git switch -q renders; else git switch -q --orphan renders; fi
-          D=$(date -u +%Y%m%d-%H%M); mkdir -p "$D"; cp out/* "$D"/
+          D=$(date -u +%Y%m%d-%H%M); [ -n "${{ inputs.retoque }}" ] && D="$D-retoque"; mkdir -p "$D"; cp out/* "$D"/
           git add "$D"; git commit -qm "render $D"; { ok=0; for i in 1 2 3 4 5; do git push -q origin renders && { ok=1; break; }; sleep $((i*7)); git pull -q --rebase origin renders; done; [ $ok = 1 ]; }   # 27-dic-2026: reintenta si otro run empujó a renders a la vez
           echo "Guardado en renders/$D"
+          [ -e out/FALLO_VERIFICACION ] && { echo "::error::El edit NO pasó la verificación"; exit 1; } || true
