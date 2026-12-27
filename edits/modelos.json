@@ -822,7 +822,8 @@
   "evitar": [
    "faro_on",
    "calavera_on"
-  ]
+  ],
+  "usado": true
  },
  {
   "uid": "f8a58f112f544a4f96f2281e0f26eccd",

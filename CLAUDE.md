@@ -210,3 +210,6 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
 - Revisión 26-dic-2026 (noche): 20261226-1928 (NSX-GT GT500 81e93a17, edits.yml 51949556433) pasó verificar_edit y revisión de cerca (reveal real, rines + calipers rojos, faros LED en carcasa negra)
   -> SUBIDO https://youtube.com/shorts/Ul7lswAwoJw (JDM Legends #6, "usado": true). Ojo: en el gancho calavera_on la mica roja NO cambia al "encender" (rojo medido igual en frames 0/14/27): se ve real pero sin efecto.
   Quedan listos solo Lexus SC430 (renderizando, edits.yml 51984296976) y Evo X TA: stills revisar_modelos 52033079451 (RWB, GT300, Evo IX, M4, E34, R35 Tuning) para desbloquear con gancho abierto.
+- Revisión 27-dic-2026 (madrugada): 20261227-0044 (Lexus SC430 GT500 ec57a69a, edits.yml 51984296976, gancho frente34) pasó verificar_edit y revisión de cerca -> SUBIDO
+  https://youtube.com/shorts/nZ8UTMWETVU (JDM Legends #7, "usado": true). El título salió con "| www.vecarz.com" (titulo de Sketchfab): metadatos.py ahora limpia URLs,
+  "(FREE)", "Rigged", "Blender" (probado con los 4 títulos sucios de modelos.json). Stills (6 modelos) + render (16) = 20 máquinas: la subida esperó 50 min en cola -> lanzar stills de <= 3 modelos mientras hay render.

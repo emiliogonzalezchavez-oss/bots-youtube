@@ -25,7 +25,17 @@ COLOR = {"camaleon": "Chameleon", "nardo_mate": "Matte Nardo", "satin_morado": "
          "morado": "Purple", "morado_oro": "Purple & Gold", "negro_oro": "Black & Gold", "naranja": "Orange", "gt3_blanco": "White",
          "rojo_blanco": "Red & White", "negro_mate": "Matte Black", "oro": "Gold", "naranja_bronce": "Orange & Bronze", "blanco_bronce": "White & Bronze"}
 color = COLOR.get(p.get("livery", ""), "")   # distingue el mismo coche con otra pintura (AE86 panda: el clásico, sin color)
-titulo = f"{m.get('titulo') or m.get('nombre', 'Car')}{' ' + color if color else ''} {emoji}"
+import re
+def limpiar_titulo(t):
+    """26-dic-2026: el título de Sketchfab traía basura ("Lexus SC GT500 | www.vecarz.com", "( FREE ) ...", "Rigged Blender")
+    y salió así en YouTube. Quita URLs/dominios, etiquetas de Sketchfab y separadores sueltos."""
+    t = re.sub(r"(https?://\S+|www\.\S+|\b\S+\.(com|net|org|io|ru)\b)", " ", t, flags=re.I)
+    t = re.sub(r"[\(\[]\s*(free|rigged|low ?poly|game ?ready|wip)\s*[\)\]]", " ", t, flags=re.I)
+    t = re.sub(r"\b(free|rigged|blender|low ?poly|game ?ready|sketchfab|download)\b", " ", t, flags=re.I)
+    t = re.sub(r"\s+", " ", t).strip(" |-–—_:,·")
+    t = re.sub(r"(\s*[|\-–—]\s*)+$", "", t).strip()
+    return t
+titulo = f"{limpiar_titulo(m.get('titulo') or '') or limpiar_titulo(m.get('nombre', '')) or 'Car'}{' ' + color if color else ''} {emoji}"
 if m.get("jdm") and A.numero_serie:
     titulo += f" | JDM Legends #{A.numero_serie}"
 tags = (m.get("tags") or ["caredit", "carsofyoutube", "shorts"])[:5]
