@@ -327,9 +327,28 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie) | 27-dic-2026 (revision-20261227-0218): reveal/trasera/calavera reales, pero el RIN tiene textura pixeleada (manchas tipo camuflaje) -> falta mats.rin_acabado; faro oscuro. Sigue con revisar_luces",
+  "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie) | 27-dic-2026 (revision-20261227-0218): reveal/trasera/calavera reales, pero el RIN tiene textura pixeleada (manchas tipo camuflaje) -> falta mats.rin_acabado; faro oscuro. Sigue con revisar_luces | 27-dic-2026: dump (revisar_modelos 52110205987): rin = rims_chromes (textura) -> rin_acabado grafito; faro en atlas -> evitar faro_on/faro; falta still",
   "revisar_luces": true,
-  "girar": true
+  "girar": true,
+  "mats": {
+   "rin_acabado": {
+    "mats": [
+     "rims_chromes"
+    ],
+    "color": [
+     0.05,
+     0.05,
+     0.055
+    ],
+    "metal": 1.0,
+    "rough": 0.35
+   }
+  },
+  "evitar": [
+   "faro_on",
+   "faro"
+  ],
+  "escenario": "estudio"
  },
  {
   "uid": "16c28f5b3ed24991ac3d1208f4a8bc1f",
