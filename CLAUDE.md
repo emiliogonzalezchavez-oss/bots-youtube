@@ -219,3 +219,11 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   OJO edits.yml alterna a EXTERIOR si el último fue estudio y el modelo no trae "escenario": poner "escenario": "estudio" a los coches revisados solo en estudio.
   Stills de coches NUEVOS (busquedas/20261220-2045, sin probar): Senna Crxw wb, BMW e38 Cyberbody, E36 Street, Civic Type R '98 -> revisar_modelos 52044585220 (falta mirarlos y darlos de alta).
   No usar: 992 GT3 R (= 911, ya salió), Aventador SVJ Katana y Huracán Black-Panther (Aventador/Huracán ya salieron).
+- Revisión 27-dic-2026 (mañana): 20261227-0659 (Evo X TA 8d23e1aa, edits.yml 52014520753) pasó verificar_edit pero NO se subió: gancho calavera_on y tomas calavera a pantalla completa con aro BLANCO plano
+  alrededor de la mica, facetas low-poly y mica rosa. retocar.yml 52110013704 (0,15 -> trasera, 5 -> frente34, 11 -> rueda) pasó la verificación pero el push a renders fue RECHAZADO (revisar_modelos empujó
+  a la vez) y se perdió. Arreglo: todos los workflows reintentan el push a renders con pull --rebase (probado con 2 clones), retocar.yml max-parallel 16 (tomaba los 20 runners) y remontar.yml acepta
+  `retoque` (base edits.yml + tomas de retocar, fuera de la cola de renders): 20261227-1500-retoque -> SUBIDO https://youtube.com/shorts/y1mlo0EeME4 (JDM Legends #8, "usado": true).
+  OJO: un edits.yml despachado a mano queda "pending" y el cron lo CANCELA (solo cabe 1 pendiente por grupo de concurrencia); rerun-failed-jobs de retocar también espera detrás del render.
+- Coches 27-dic-2026: Civic Type R EK9 (b9604dd7) LISTO (girar, evitar faro_on/calavera_on/calavera; revision-20261227-1430). Nuevos con revisar_luces: Senna wb (llanta beige de textura, cola sin encuadre),
+  E36 Street (rin cromo deformado, calavera salmón), E38 Cyberbody (logos Monster/Supreme). GT300: rin_acabado en rims_chromes arregla los rayos, el centro seguía pixeleado -> probando 19_-_Default.
+  "evitar" con rueda (faro_on,faro,rueda) hace fallar plan.py 30/30 (máx 4 por tipo): nunca evitar rueda.

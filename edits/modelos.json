@@ -1014,7 +1014,8 @@
   "evitar": [
    "faro_on",
    "faro"
-  ]
+  ],
+  "usado": true
  },
  {
   "uid": "9d5068fe0cd54d2bb23db46464e09edd",
