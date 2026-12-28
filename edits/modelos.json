@@ -1523,7 +1523,15 @@
    "caredit",
    "shorts"
   ],
-  "nota": "27-dic-2026 (revision-20261227-1627): pintura naranja, rin Konig + Advan reales, widebody; faros y calaveras = paneles BLANCOS planos (también en reveal34) -> faltan mats de luces (1.0M caras)"
+  "nota": "27-dic-2026 (revision-20261227-1627): pintura naranja, rin Konig + Advan reales, widebody; faros y calaveras = paneles BLANCOS planos (también en reveal34) -> faltan mats de luces (1.0M caras) | dump 28-dic: luces en atlas LightA (emis 4.0 = blanco plano) -> faro_calavera_tex",
+  "mats": {
+   "faro_calavera_tex": [
+    "Ford_MustangGTFastbackTNR0_2018LightA_Material"
+   ],
+   "fuerza": {
+    "faro_calavera_tex": 1.5
+   }
+  }
  },
  {
   "frente": "auto",
@@ -1550,6 +1558,18 @@
    "caredit",
    "shorts"
   ],
-  "nota": "27-dic-2026 (revision-20261227-1627): negro, rin + Pirelli bien, reveal ok; calavera_on y faro_on sin ninguna luz (todo negro) -> faltan mats de luces (dump)"
+  "nota": "27-dic-2026 (revision-20261227-1627): negro, rin + Pirelli bien, reveal ok; calavera_on y faro_on sin ninguna luz (todo negro) -> faltan mats de luces (dump) | dump 28-dic: mismo esquema que Aventador LB (LightA atlas + RED_GLASS) -> mats iguales",
+  "mats": {
+   "faro_calavera_tex": [
+    "McLaren_720STNR2_2017LightA_Material1"
+   ],
+   "mica_roja_on": [
+    "RED_GLASS"
+   ],
+   "fuerza": {
+    "faro_calavera_tex": 1.5,
+    "mica_roja_on": 0.6
+   }
+  }
  }
 ]
