@@ -786,5 +786,35 @@
   "escenario": "estudio",
   "formato": "normal",
   "lugar": null
+ },
+ {
+  "fecha": "2026-12-28 03:21",
+  "modelo": "b9604dd71c6546ec842702682019492a",
+  "livery": "serie",
+  "color": "serie",
+  "cancion": "MUPP - X2",
+  "gancho": "trasera",
+  "tomas": [
+   "trasera",
+   "linea",
+   "rueda",
+   "faro",
+   "reveal34",
+   "faro",
+   "cenital_gira",
+   "linea",
+   "trasera",
+   "rueda",
+   "orbita90",
+   "faro",
+   "perfil",
+   "linea",
+   "frente",
+   "rueda",
+   "trasera"
+  ],
+  "escenario": "estudio",
+  "formato": "normal",
+  "lugar": null
  }
 ]
