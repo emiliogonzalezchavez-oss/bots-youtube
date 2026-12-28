@@ -57,6 +57,20 @@ DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 tomas.mp4)
 # el audio dura EXACTO lo que dicen los compases del plan (si las tomas difieren > 1 frame, algo está mal)
 python3 -c "import sys;d,p=float('$DUR'),float('$DURP');sys.exit(0 if p==0 or abs(d-p)<=1.5/30 else f'tomas {d:.3f}s vs plan {p:.3f}s')"
 [ "$DURP" != "0" ] && DUR=$DURP
+# 28-dic-2026: coche blanco + rines grises + estudio negro con grade neutro = video casi blanco y negro (Civic EK9: color 0.044,
+# verificar_edit lo frenó). Si las tomas casi no tienen color, se usa el grade calido (el look de nov) en vez de neutro.
+if [ "$COLOR" != "calido" ]; then
+  SAT0=$(python3 - <<'PY'
+import subprocess, numpy as np
+raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "tomas.mp4", "-vf", "select='not(mod(n,3))',scale=108:192,format=rgb24",
+                      "-vsync", "0", "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+rgb = np.frombuffer(raw, np.uint8).reshape(-1, 192, 108, 3).astype(np.float32)
+mx, mn = rgb.max(axis=3), rgb.min(axis=3)
+print(round(float(((mx - mn) / np.maximum(mx, 1))[mx > 30].mean()), 3) if (mx > 30).any() else 0.0)
+PY
+)
+  if python3 -c "import sys;sys.exit(0 if float('$SAT0') < 0.10 else 1)"; then echo "COLOR auto: tomas casi sin color (sat $SAT0) -> calido"; COLOR=calido; else echo "COLOR $COLOR (sat tomas $SAT0)"; fi
+fi
 case "$COLOR" in
   calido) GRADE="colorbalance=rm=0.05:bm=-0.04:rh=0.08:bh=-0.06,eq=contrast=1.10:saturation=1.15" ;;   # = look de nov (el que gustó)
   *)      GRADE="eq=contrast=1.08:saturation=1.12" ;;   # neutro (mono/teal ya no existen: el color nunca se pierde)
