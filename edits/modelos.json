@@ -1570,5 +1570,38 @@
     "faro_calavera_tex": 1.5
    }
   }
+ },
+ {
+  "uid": "eb3b4310304948ec8eaa4447080d2380",
+  "nombre": "Nissan 180SX Itasha",
+  "titulo": "Nissan Silvia 180sx [Free]",
+  "autor": "Black Snow",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": false,
+  "rechazado": true,
+  "nota": "rechazado 28-dic-2026 (revision-20261228-0206): livery de personaje de anime (itasha, IP ajena) y calaveras blancas planas"
+ },
+ {
+  "uid": "04870150cc864ddf9cc69e235662ced0",
+  "nombre": "Nissan Silvia S15 D-Lux",
+  "titulo": "Nissan Silvia S15 D-Lux",
+  "autor": "yan555",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": false,
+  "rechazado": true,
+  "nota": "rechazado 28-dic-2026 (revision-20261228-0206): cofre y puertas abiertos, todo blanco liso low-poly, rines blancos planos"
+ },
+ {
+  "uid": "ad0f4b9f560d40208da48b6f8b744682",
+  "nombre": "Chevrolet Corvette C8 Pandem",
+  "titulo": "2020 Pandem Corvette C8 Rocket Bunny",
+  "autor": "Ddiaz Design",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": false,
+  "rechazado": true,
+  "nota": "rechazado 28-dic-2026 (revision-20261228-0206): paneles blancos planos tipo plástico, sin faros/calaveras visibles, llanta con textura sucia"
  }
 ]

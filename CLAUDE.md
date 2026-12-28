@@ -229,3 +229,8 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   "evitar" con rueda (faro_on,faro,rueda) hace fallar plan.py 30/30 (máx 4 por tipo): nunca evitar rueda.
   Listos tras el E34 (renderizando, edits.yml 52114869859): solo Civic EK9. Búsqueda nueva busquedas/20261227-1506.json (136 sin revisar); stills de Mustang GT Drift Spec 0312ea78,
   JDM style Drift Car 67613c6c y McLaren 720s LB 97ea6542 en revisar_modelos 52127588392 (FALTA mirarlos y darlos de alta). No usar E30 stance e622086e (E30 ya salió).
+- Revisión 27-dic-2026 (noche): 20261227-2050 (BMW E34 Stance ffe1a3a1, edits.yml 52114869859, gancho frente34) pasó verificar_edit y revisión de cerca (BBS + calipers rojos, Pirelli, faros redondos)
+  -> SUBIDO https://youtube.com/shorts/gpDONYdL7FU ("usado": true). Renderizando Civic EK9 (edits.yml 52149718092). Coches nuevos (revision-20261227-1627 / 20261228-0153 / -0206):
+  LISTOS Supra MK4 Drift 67613c6c (evitar calavera_on/calavera: direccional ámbar encendida) y Mustang GT Drift 0312ea78 (luces en atlas LightA -> faro_calavera_tex 1.5 = calaveras rojas
+  secuenciales; faro = lente cromado facetado -> evitar faro_on/faro); ambos probados plan.py 30/30. 720S LB 97ea6542 sigue con revisar_luces (OJO: en modelos TNR "RED_GLASS" puede ser
+  un vidrio de VENTANA: mica_roja_on lo pintó de rojo; mirar x/z del dump antes de copiar mats de otro coche). Rechazados: 180SX itasha (personaje anime), S15 D-Lux, Corvette C8 Pandem.
