@@ -632,7 +632,8 @@
    "calavera_on",
    "calavera"
   ],
-  "escenario": "estudio"
+  "escenario": "estudio",
+  "usado": true
  },
  {
   "uid": "18348c1698f74d9db1497a791bd21a2f",
