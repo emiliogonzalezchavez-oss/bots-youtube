@@ -1466,5 +1466,89 @@
    "shorts"
   ],
   "nota": "27-dic-2026 (revision-20261227-0400): livery con logos grandes de marcas reales (Monster, Supreme, Hot Wheels) y calavera = aro rojo plano de caricatura; faro oscuro. No usar sin revisar"
+ },
+ {
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "licencia": "CC BY 4.0",
+  "uid": "67613c6c3f8941479fb38b2c3506d319",
+  "nombre": "Toyota Supra MK4 Drift",
+  "titulo": "JDM style Drift Car",
+  "autor": "SpatialNeglect",
+  "jdm": true,
+  "evitar": [
+   "calavera_on",
+   "calavera"
+  ],
+  "tags": [
+   "supra",
+   "mk4",
+   "jdm",
+   "drift",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "27-dic-2026 (revision-20261227-1627): LISTO: muy real (reveal34 de frente, faro de proyector con vidrio, rin malla bronce + caliper rojo, alerón GT, motor a la vista); calaveras redondas con una ámbar encendida (direccional) -> evitar calavera_on/calavera (probado plan.py 30/30 OK, gancho faro_on). Es A80, distinto del GR Supra A90 subido el 6-dic"
+ },
+ {
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "licencia": "CC BY 4.0",
+  "uid": "0312ea7877eb444e9849f523e700d1cc",
+  "nombre": "Ford Mustang GT Drift Spec",
+  "titulo": "Ford Mustang GT Drift Spec",
+  "autor": "blakebella",
+  "jdm": false,
+  "revisar_luces": true,
+  "tags": [
+   "mustang",
+   "drift",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "27-dic-2026 (revision-20261227-1627): pintura naranja, rin Konig + Advan reales, widebody; faros y calaveras = paneles BLANCOS planos (también en reveal34) -> faltan mats de luces (1.0M caras)"
+ },
+ {
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "licencia": "CC BY 4.0",
+  "uid": "97ea6542578c4ae1a0045c80551bd903",
+  "nombre": "McLaren 720S Liberty Walk",
+  "titulo": "2017 McLaren 720s LB★WORKS",
+  "autor": "Ddiaz Design",
+  "jdm": false,
+  "revisar_luces": true,
+  "tags": [
+   "mclaren",
+   "720s",
+   "libertywalk",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "27-dic-2026 (revision-20261227-1627): negro, rin + Pirelli bien, reveal ok; calavera_on y faro_on sin ninguna luz (todo negro) -> faltan mats de luces (dump)"
  }
 ]
