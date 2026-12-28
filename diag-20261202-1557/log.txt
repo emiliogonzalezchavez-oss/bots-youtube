@@ -1,0 +1,297 @@
+15:49:21 | INFO: Data are loaded, start creating Blender stuff
+15:49:21 | INFO: Blender create Mesh node Interior_Seatbelt_0
+15:49:21 | INFO: Blender create Mesh node Interior_InteriorPlastic2_0
+15:49:21 | INFO: Blender create Mesh node Interior_InteriorPlastic_0
+15:49:21 | INFO: Blender create Mesh node Interior_Interior_0
+15:49:21 | INFO: Blender create Mesh node SteeringWheel_SteeringWheel_0
+15:49:21 | INFO: Blender create Mesh node CarBody_Trim2_0
+15:49:21 | INFO: Blender create Mesh node CarBody_LampCovers_0
+15:49:21 | INFO: Blender create Mesh node CarBody_TailightFrame_0
+15:49:21 | INFO: Blender create Mesh node CarBody_Reflector_0
+15:49:21 | INFO: Blender create Mesh node CarBody_Windows_0
+15:49:21 | INFO: Blender create Mesh node CarBody_Primary_0
+15:49:21 | INFO: Blender create Mesh node CarBody_Secondary_0
+15:49:21 | INFO: Blender create Mesh node CarBody_Trim1_0
+15:49:21 | INFO: Blender create Mesh node CarBody_Trueno_0
+15:49:21 | INFO: Blender create Mesh node CarBody_Mirror_0
+15:49:21 | INFO: Blender create Mesh node CarBody_Shadow_0
+15:49:21 | INFO: Blender create Mesh node CarBody_LicensePlate_0
+15:49:21 | INFO: Blender create Mesh node Headlights_Trim2_0
+15:49:21 | INFO: Blender create Mesh node Headlights_LampCovers_0
+15:49:21 | INFO: Blender create Mesh node Headlights_Reflector_0
+15:49:21 | INFO: Blender create Mesh node Headlights_Primary_0
+15:49:21 | INFO: Blender create Mesh node FL_Wheel_Brake Disc_0
+15:49:21 | INFO: Blender create Mesh node FL_Wheel_TireMaterial_0
+15:49:22 | INFO: Blender create Mesh node FL_Wheel_RimMaterial_0
+15:49:22 | INFO: Blender create Mesh node FL_Caliper_BrakeCaliper_0
+15:49:22 | INFO: Blender create Mesh node FR_Wheel_Brake Disc_0
+15:49:22 | INFO: Blender create Mesh node FR_Wheel_TireMaterial_0
+15:49:22 | INFO: Blender create Mesh node FR_Wheel_RimMaterial_0
+15:49:22 | INFO: Blender create Mesh node FR_Caliper_BrakeCaliper_0
+15:49:22 | INFO: Blender create Mesh node RL_Caliper_BrakeCaliper_0
+15:49:22 | INFO: Blender create Mesh node RL_Wheel_Brake Disc_0
+15:49:22 | INFO: Blender create Mesh node RL_Wheel_TireMaterial_0
+15:49:22 | INFO: Blender create Mesh node RL_Wheel_RimMaterial_0
+15:49:22 | INFO: Blender create Mesh node RR_Wheel_Brake Disc_0
+15:49:22 | INFO: Blender create Mesh node RR_Wheel_TireMaterial_0
+15:49:22 | INFO: Blender create Mesh node RR_Wheel_RimMaterial_0
+15:49:22 | INFO: Blender create Mesh node RR_Caliper_BrakeCaliper_0
+15:49:22 | INFO: glTF import finished in 0.85s
+15:49:22 | INFO: Data are loaded, start creating Blender stuff
+15:49:22 | INFO: Blender create Mesh node Object_0
+15:49:22 | INFO: Blender create Mesh node Object_1
+15:49:22 | INFO: Blender create Mesh node Object_2
+15:49:22 | INFO: Blender create Mesh node Object_3
+15:49:22 | INFO: Blender create Mesh node Object_4
+15:49:22 | INFO: Blender create Mesh node Object_5
+15:49:22 | INFO: Blender create Mesh node Object_6
+15:49:22 | INFO: Blender create Mesh node Object_7
+15:49:22 | INFO: Blender create Mesh node Object_8
+15:49:23 | INFO: Blender create Mesh node Object_9
+15:49:23 | INFO: Blender create Mesh node Object_10
+15:49:23 | INFO: Blender create Mesh node Object_11
+15:49:23 | INFO: Blender create Mesh node Object_12
+15:49:23 | INFO: Blender create Mesh node Object_13
+15:49:23 | INFO: Blender create Mesh node Object_14
+15:49:23 | INFO: glTF import finished in 0.83s
+Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+Fra:26 Mem:252.35M (Peak 259.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Interior_Seatbelt_0
+Fra:26 Mem:252.36M (Peak 259.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Interior_InteriorPlastic_0
+Fra:26 Mem:254.70M (Peak 259.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | BarridoLuz
+Fra:26 Mem:254.71M (Peak 259.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Pasarruedas.003
+Fra:26 Mem:254.75M (Peak 259.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Pasarruedas.002
+Fra:26 Mem:254.77M (Peak 259.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Pasarruedas.001
+Fra:26 Mem:254.84M (Peak 259.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Pasarruedas
+Fra:26 Mem:254.96M (Peak 259.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tarjeta_RellenoFrente
+Fra:26 Mem:255.01M (Peak 259.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tarjeta_RimDer
+Fra:26 Mem:255.01M (Peak 259.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tarjeta_RimIzq
+Fra:26 Mem:255.01M (Peak 259.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tarjeta_Frente
+Fra:26 Mem:255.01M (Peak 259.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tarjeta_Contra
+Fra:26 Mem:255.01M (Peak 259.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tarjeta_TiraDer
+Fra:26 Mem:255.02M (Peak 259.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tarjeta_TiraIzq
+Fra:26 Mem:255.02M (Peak 259.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tarjeta_Cenital
+Fra:26 Mem:255.02M (Peak 259.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Curva
+Fra:26 Mem:255.72M (Peak 259.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Piso
+Fra:26 Mem:257.66M (Peak 259.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tire_real_3.002
+Fra:26 Mem:257.97M (Peak 259.27M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tire_real_3.001
+Fra:26 Mem:266.18M (Peak 266.76M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Interior_Interior_0
+Fra:26 Mem:266.29M (Peak 266.76M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | SteeringWheel_SteeringWheel_0
+Fra:26 Mem:273.28M (Peak 273.89M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tire_real_3
+Fra:26 Mem:285.54M (Peak 286.47M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | CarBody_Trim2_0
+Fra:26 Mem:299.59M (Peak 301.63M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | CarBody_LampCovers_0
+Fra:26 Mem:306.33M (Peak 308.64M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | CarBody_TailightFrame_0
+Fra:26 Mem:306.68M (Peak 308.64M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | CarBody_Reflector_0
+Fra:26 Mem:307.47M (Peak 308.64M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | CarBody_Windows_0
+Fra:26 Mem:307.73M (Peak 308.90M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | CarBody_Primary_0
+Fra:26 Mem:308.09M (Peak 309.71M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | CarBody_Secondary_0
+Fra:26 Mem:314.84M (Peak 314.84M) | Time:00:00.16 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | CarBody_Trim1_0
+Fra:26 Mem:328.08M (Peak 328.08M) | Time:00:00.18 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | CarBody_Trueno_0
+Fra:26 Mem:328.11M (Peak 328.11M) | Time:00:00.18 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | CarBody_Mirror_0
+Fra:26 Mem:331.30M (Peak 331.30M) | Time:00:00.19 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | CarBody_LicensePlate_0
+Fra:26 Mem:331.41M (Peak 331.41M) | Time:00:00.19 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Headlights_Trim2_0
+Fra:26 Mem:331.56M (Peak 333.52M) | Time:00:00.21 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tire_real_2.002
+Fra:26 Mem:331.66M (Peak 333.52M) | Time:00:00.21 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tire_real_2.001
+Fra:26 Mem:332.61M (Peak 333.52M) | Time:00:00.21 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Headlights_LampCovers_0
+Fra:26 Mem:325.42M (Peak 333.52M) | Time:00:00.22 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Headlights_Reflector_0
+Fra:26 Mem:325.65M (Peak 333.52M) | Time:00:00.22 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Headlights_Primary_0
+Fra:26 Mem:325.87M (Peak 333.52M) | Time:00:00.22 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FL_Wheel_Brake Disc_0
+Fra:26 Mem:325.54M (Peak 333.52M) | Time:00:00.22 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FL_Wheel_RimMaterial_0
+Fra:26 Mem:317.85M (Peak 333.52M) | Time:00:00.23 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FL_Caliper_BrakeCaliper_0
+Fra:26 Mem:322.12M (Peak 333.52M) | Time:00:00.23 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tire_real_2
+Fra:26 Mem:337.54M (Peak 337.65M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FR_Wheel_Brake Disc_0
+Fra:26 Mem:339.73M (Peak 340.00M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FR_Wheel_RimMaterial_0
+Fra:26 Mem:348.69M (Peak 349.49M) | Time:00:00.25 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | FR_Caliper_BrakeCaliper_0
+Fra:26 Mem:355.21M (Peak 356.28M) | Time:00:00.27 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | RL_Caliper_BrakeCaliper_0
+Fra:26 Mem:353.42M (Peak 356.28M) | Time:00:00.28 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | RL_Wheel_Brake Disc_0
+Fra:26 Mem:353.43M (Peak 356.28M) | Time:00:00.28 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | RL_Wheel_RimMaterial_0
+Fra:26 Mem:355.07M (Peak 356.28M) | Time:00:00.28 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | RR_Wheel_Brake Disc_0
+Fra:26 Mem:363.91M (Peak 364.22M) | Time:00:00.29 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | RR_Wheel_RimMaterial_0
+Fra:26 Mem:372.67M (Peak 374.79M) | Time:00:00.31 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | RR_Caliper_BrakeCaliper_0
+Fra:26 Mem:371.95M (Peak 374.79M) | Time:00:00.32 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tire_real_0
+Fra:26 Mem:372.22M (Peak 374.79M) | Time:00:00.32 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tire_real_0.001
+Fra:26 Mem:385.82M (Peak 386.42M) | Time:00:00.34 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tire_real_0.002
+Fra:26 Mem:385.92M (Peak 386.42M) | Time:00:00.35 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tire_real_1
+Fra:26 Mem:392.92M (Peak 395.51M) | Time:00:00.37 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tire_real_1.002
+Fra:26 Mem:393.15M (Peak 395.51M) | Time:00:00.37 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tire_real_1.001
+Fra:26 Mem:383.51M (Peak 398.14M) | Time:00:00.47 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:26 Mem:383.51M (Peak 398.14M) | Time:00:00.47 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Image_0
+Fra:26 Mem:383.51M (Peak 398.14M) | Time:00:00.47 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Image_1.001
+Fra:26 Mem:392.53M (Peak 398.14M) | Time:00:00.47 | Mem:1.00M, Peak:1.00M | Scene, ViewLayer | Updating Images | Loading Image_3
+Fra:26 Mem:390.52M (Peak 398.14M) | Time:00:00.47 | Mem:2.00M, Peak:2.00M | Scene, ViewLayer | Updating Images | Loading Image_4
+Fra:26 Mem:398.52M (Peak 399.53M) | Time:00:00.47 | Mem:3.00M, Peak:3.00M | Scene, ViewLayer | Updating Images | Loading Image_5
+Fra:26 Mem:402.52M (Peak 410.53M) | Time:00:00.48 | Mem:7.00M, Peak:7.00M | Scene, ViewLayer | Updating Images | Loading Image_31
+Fra:26 Mem:403.52M (Peak 410.53M) | Time:00:00.48 | Mem:8.00M, Peak:8.00M | Scene, ViewLayer | Updating Images | Loading Image_30
+Fra:26 Mem:404.52M (Peak 412.53M) | Time:00:00.48 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Images | Loading Image_6
+Fra:26 Mem:408.52M (Peak 412.53M) | Time:00:00.48 | Mem:13.00M, Peak:13.00M | Scene, ViewLayer | Updating Images | Loading Image_29
+Fra:26 Mem:420.54M (Peak 428.54M) | Time:00:00.49 | Mem:17.00M, Peak:17.00M | Scene, ViewLayer | Updating Images | Loading Image_7
+Fra:26 Mem:424.53M (Peak 432.54M) | Time:00:00.49 | Mem:21.00M, Peak:21.00M | Scene, ViewLayer | Updating Images | Loading Image_8
+Fra:26 Mem:420.52M (Peak 432.54M) | Time:00:00.49 | Mem:25.00M, Peak:25.00M | Scene, ViewLayer | Updating Images | Loading Image_28
+Fra:26 Mem:424.52M (Peak 432.54M) | Time:00:00.50 | Mem:29.00M, Peak:29.00M | Scene, ViewLayer | Updating Images | Loading Image_9
+Fra:26 Mem:428.52M (Peak 436.53M) | Time:00:00.50 | Mem:33.00M, Peak:33.00M | Scene, ViewLayer | Updating Images | Loading Image_10
+Fra:26 Mem:432.52M (Peak 440.53M) | Time:00:00.51 | Mem:37.00M, Peak:37.00M | Scene, ViewLayer | Updating Images | Loading Image_27
+Fra:26 Mem:436.52M (Peak 444.53M) | Time:00:00.51 | Mem:41.00M, Peak:41.00M | Scene, ViewLayer | Updating Images | Loading Image_11
+Fra:26 Mem:440.52M (Peak 448.53M) | Time:00:00.51 | Mem:45.00M, Peak:45.00M | Scene, ViewLayer | Updating Images | Loading Image_23
+Fra:26 Mem:444.52M (Peak 452.53M) | Time:00:00.52 | Mem:49.00M, Peak:49.00M | Scene, ViewLayer | Updating Images | Loading Image_12
+Fra:26 Mem:448.52M (Peak 456.53M) | Time:00:00.52 | Mem:53.00M, Peak:53.00M | Scene, ViewLayer | Updating Images | Loading Image_13
+Fra:26 Mem:460.53M (Peak 468.54M) | Time:00:00.53 | Mem:57.00M, Peak:57.00M | Scene, ViewLayer | Updating Images | Loading Image_14
+Fra:26 Mem:456.52M (Peak 468.54M) | Time:00:00.53 | Mem:61.00M, Peak:61.00M | Scene, ViewLayer | Updating Images | Loading Image_15
+Fra:26 Mem:460.52M (Peak 468.54M) | Time:00:00.53 | Mem:65.00M, Peak:65.00M | Scene, ViewLayer | Updating Images | Loading Image_22
+Fra:26 Mem:464.52M (Peak 472.53M) | Time:00:00.54 | Mem:69.00M, Peak:69.00M | Scene, ViewLayer | Updating Images | Loading Image_21
+Fra:26 Mem:466.52M (Peak 472.53M) | Time:00:00.54 | Mem:71.00M, Peak:71.00M | Scene, ViewLayer | Updating Images | Loading Image_20
+Fra:26 Mem:468.52M (Peak 476.53M) | Time:00:00.54 | Mem:75.00M, Peak:75.00M | Scene, ViewLayer | Updating Images | Loading Image_16
+Fra:26 Mem:480.53M (Peak 484.54M) | Time:00:00.55 | Mem:77.00M, Peak:77.00M | Scene, ViewLayer | Updating Images | Loading Image_19
+Fra:26 Mem:476.52M (Peak 484.54M) | Time:00:00.55 | Mem:81.00M, Peak:81.00M | Scene, ViewLayer | Updating Images | Loading Image_17
+Fra:26 Mem:480.52M (Peak 488.53M) | Time:00:00.55 | Mem:85.00M, Peak:85.00M | Scene, ViewLayer | Updating Images | Loading Image_18
+Fra:26 Mem:484.52M (Peak 508.55M) | Time:00:00.57 | Mem:101.00M, Peak:101.00M | Scene, ViewLayer | Waiting for render to start
+Fra:26 Mem:484.52M (Peak 508.55M) | Time:00:00.57 | Mem:101.00M, Peak:101.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:26 Mem:484.52M (Peak 508.55M) | Time:00:00.57 | Mem:101.00M, Peak:101.00M | Scene, ViewLayer | Updating Scene
+Fra:26 Mem:484.52M (Peak 508.55M) | Time:00:00.57 | Mem:101.00M, Peak:101.00M | Scene, ViewLayer | Updating Shaders
+Fra:26 Mem:484.64M (Peak 508.55M) | Time:00:00.57 | Mem:101.03M, Peak:101.03M | Scene, ViewLayer | Updating Procedurals
+Fra:26 Mem:484.64M (Peak 508.55M) | Time:00:00.57 | Mem:101.03M, Peak:101.03M | Scene, ViewLayer | Updating Background
+Fra:26 Mem:484.64M (Peak 508.55M) | Time:00:00.57 | Mem:101.03M, Peak:101.03M | Scene, ViewLayer | Updating Camera
+Fra:26 Mem:484.64M (Peak 508.55M) | Time:00:00.57 | Mem:101.03M, Peak:101.03M | Scene, ViewLayer | Updating Meshes Flags
+Fra:26 Mem:484.64M (Peak 508.55M) | Time:00:00.57 | Mem:101.03M, Peak:101.03M | Scene, ViewLayer | Updating Objects
+Fra:26 Mem:484.64M (Peak 508.55M) | Time:00:00.57 | Mem:101.03M, Peak:101.03M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:26 Mem:484.65M (Peak 508.55M) | Time:00:00.57 | Mem:101.05M, Peak:101.05M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:26 Mem:484.65M (Peak 508.55M) | Time:00:00.57 | Mem:101.05M, Peak:101.05M | Scene, ViewLayer | Updating Particle Systems
+Fra:26 Mem:484.65M (Peak 508.55M) | Time:00:00.57 | Mem:101.05M, Peak:101.05M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:26 Mem:484.65M (Peak 508.55M) | Time:00:00.57 | Mem:101.05M, Peak:101.05M | Scene, ViewLayer | Updating Meshes
+Fra:26 Mem:500.29M (Peak 508.55M) | Time:00:00.60 | Mem:101.05M, Peak:101.05M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:26 Mem:536.17M (Peak 536.17M) | Time:00:00.60 | Mem:101.06M, Peak:101.06M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:26 Mem:536.12M (Peak 536.17M) | Time:00:00.60 | Mem:136.87M, Peak:136.87M | Scene, ViewLayer | Updating Geometry BVH Plane.008 1/1 | Building BVH
+Fra:26 Mem:536.12M (Peak 536.17M) | Time:00:00.60 | Mem:136.87M, Peak:136.87M | Scene, ViewLayer | Updating Geometry BVH Plane.008 1/1 | Building BVH 0%
+Fra:26 Mem:536.12M (Peak 536.17M) | Time:00:00.60 | Mem:136.88M, Peak:136.88M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:26 Mem:536.12M (Peak 536.17M) | Time:00:00.60 | Mem:136.88M, Peak:136.88M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:26 Mem:536.12M (Peak 536.17M) | Time:00:00.74 | Mem:202.88M, Peak:234.17M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:26 Mem:536.12M (Peak 536.17M) | Time:00:00.74 | Mem:202.88M, Peak:234.17M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:26 Mem:576.98M (Peak 576.98M) | Time:00:00.75 | Mem:202.88M, Peak:234.17M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:26 Mem:576.98M (Peak 576.98M) | Time:00:00.75 | Mem:243.74M, Peak:243.74M | Scene, ViewLayer | Updating Objects Flags
+Fra:26 Mem:576.98M (Peak 576.98M) | Time:00:00.75 | Mem:243.74M, Peak:243.74M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:26 Mem:576.98M (Peak 576.98M) | Time:00:00.75 | Mem:243.74M, Peak:243.74M | Scene, ViewLayer | Updating Images
+Fra:26 Mem:557.98M (Peak 576.98M) | Time:00:00.75 | Mem:224.74M, Peak:243.74M | Scene, ViewLayer | Updating Images | Loading estudio.hdr
+Fra:26 Mem:589.98M (Peak 589.98M) | Time:00:00.77 | Mem:256.74M, Peak:256.74M | Scene, ViewLayer | Updating Camera Volume
+Fra:26 Mem:589.98M (Peak 589.98M) | Time:00:00.77 | Mem:256.74M, Peak:256.74M | Scene, ViewLayer | Updating Lookup Tables
+Fra:26 Mem:589.98M (Peak 589.98M) | Time:00:00.77 | Mem:256.82M, Peak:256.82M | Scene, ViewLayer | Updating Lights
+Fra:26 Mem:589.99M (Peak 589.99M) | Time:00:00.77 | Mem:256.82M, Peak:256.82M | Scene, ViewLayer | Updating Lights | Importance map
+Fra:26 Mem:654.02M (Peak 941.99M) | Time:00:01.42 | Mem:320.87M, Peak:480.83M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:26 Mem:656.05M (Peak 941.99M) | Time:00:01.48 | Mem:322.89M, Peak:480.83M | Scene, ViewLayer | Updating Integrator
+Fra:26 Mem:656.05M (Peak 941.99M) | Time:00:01.48 | Mem:322.89M, Peak:480.83M | Scene, ViewLayer | Updating Film
+Fra:26 Mem:656.05M (Peak 941.99M) | Time:00:01.48 | Mem:322.81M, Peak:480.83M | Scene, ViewLayer | Updating Lookup Tables
+Fra:26 Mem:656.05M (Peak 941.99M) | Time:00:01.48 | Mem:322.90M, Peak:480.83M | Scene, ViewLayer | Updating Baking
+Fra:26 Mem:656.05M (Peak 941.99M) | Time:00:01.48 | Mem:322.90M, Peak:480.83M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:26 Mem:656.05M (Peak 941.99M) | Time:00:01.48 | Mem:322.90M, Peak:480.83M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:26 Mem:656.05M (Peak 941.99M) | Time:00:01.48 | Mem:322.90M, Peak:480.83M | Scene, ViewLayer | Sample 0/48
+Fra:26 Mem:806.36M (Peak 941.99M) | Time:00:11.05 | Remaining:07:29.66 | Mem:473.19M, Peak:480.83M | Scene, ViewLayer | Sample 1/48
+Fra:26 Mem:806.36M (Peak 941.99M) | Time:00:43.33 | Remaining:05:59.89 | Mem:473.19M, Peak:480.83M | Scene, ViewLayer | Sample 5/48
+Fra:26 Mem:806.36M (Peak 941.99M) | Time:01:15.06 | Remaining:05:18.84 | Mem:473.19M, Peak:480.83M | Scene, ViewLayer | Sample 9/48
+Fra:26 Mem:806.36M (Peak 941.99M) | Time:01:47.20 | Remaining:04:44.63 | Mem:473.19M, Peak:480.83M | Scene, ViewLayer | Sample 13/48
+Fra:26 Mem:806.36M (Peak 941.99M) | Time:02:18.89 | Remaining:04:10.56 | Mem:473.19M, Peak:480.83M | Scene, ViewLayer | Sample 17/48
+Fra:26 Mem:806.36M (Peak 941.99M) | Time:02:51.11 | Remaining:03:38.10 | Mem:473.19M, Peak:480.83M | Scene, ViewLayer | Sample 21/48
+Fra:26 Mem:806.36M (Peak 941.99M) | Time:03:23.30 | Remaining:03:05.67 | Mem:473.19M, Peak:480.83M | Scene, ViewLayer | Sample 25/48
+Fra:26 Mem:806.36M (Peak 941.99M) | Time:03:55.21 | Remaining:02:33.13 | Mem:473.19M, Peak:480.83M | Scene, ViewLayer | Sample 29/48
+Fra:26 Mem:806.36M (Peak 941.99M) | Time:04:27.30 | Remaining:02:00.82 | Mem:473.19M, Peak:480.83M | Scene, ViewLayer | Sample 33/48
+Fra:26 Mem:806.36M (Peak 941.99M) | Time:04:59.03 | Remaining:01:28.46 | Mem:473.19M, Peak:480.83M | Scene, ViewLayer | Sample 37/48
+Fra:26 Mem:806.36M (Peak 941.99M) | Time:05:31.13 | Remaining:00:56.28 | Mem:473.19M, Peak:480.83M | Scene, ViewLayer | Sample 41/48
+Fra:26 Mem:806.36M (Peak 941.99M) | Time:06:02.91 | Remaining:00:24.09 | Mem:473.19M, Peak:480.83M | Scene, ViewLayer | Sample 45/48
+Fra:26 Mem:869.64M (Peak 964.57M) | Time:06:47.66 | Mem:473.19M, Peak:480.83M | Scene, ViewLayer | Sample 48/48
+Fra:26 Mem:869.64M (Peak 964.57M) | Time:06:47.66 | Mem:473.19M, Peak:480.83M | Scene, ViewLayer | Finished
+Saved: 'salida/still_x_04_reveal34.jpg'
+Time: 06:48.12 (Saving: 00:00.45)
+
+APOYO llantas=13 z_llanta=-0.004 z_min_total=-0.004
+LLANTA grupos 4 -> elegido con 3 piezas
+LLANTA pieza Object_7: descentrada 20.9 mm -> centrada
+LLANTA pieza Object_8: descentrada 19.3 mm -> centrada
+LLANTA pieza Object_9: descentrada 27.7 mm -> centrada
+LLANTA real: 4 llantas cambiadas (fuente in=0.862 out=1.055 w=0.571)
+LLANTAS aplastadas, vertices: 89316
+COCHE L=4.60 W=1.87 H=1.36 frente=-Y objetos=59
+PLACA sin texto: LicensePlate
+LUZFIX LampCovers: emis=0.0 cover=True drl=False
+LUZFIX TailightFrame: emis=0.0 cover=False drl=False
+MAT  11.592 m2  Trim2  emis=0.0 rough=0.50(tex) normal=si
+MAT  10.909 m2  Interior  emis=0.0 rough=0.50(tex) normal=si
+MAT   9.188 m2  InteriorPlastic  emis=0.0 rough=0.50(tex) normal=si
+MAT   8.746 m2  Primary  emis=0.0 rough=0.77 normal=no
+MAT   7.243 m2  Trim1  emis=0.0 rough=0.37 normal=no
+MAT   7.238 m2  Windows  emis=0.0 rough=0.00 normal=no
+MAT   5.545 m2  Tire_real_Material.072  emis=0.0 rough=1.00 normal=no
+MAT   3.743 m2  InteriorPlastic2  emis=0.0 rough=0.50(tex) normal=si
+MAT   3.184 m2  RimMaterial  emis=0.0 rough=0.50(tex) normal=si
+MAT   2.503 m2  Secondary  emis=0.0 rough=0.50 normal=no
+MAT   1.613 m2  Brake_Disc  emis=0.0 rough=0.50(tex) normal=no
+MAT   0.675 m2  LampCovers  emis=0.0 rough=0.00 normal=si
+MAT   0.428 m2  BrakeCaliper  emis=0.0 rough=0.25 normal=si
+MAT   0.394 m2  Tire_real_Material.071  emis=0.0 rough=1.00 normal=no
+MAT   0.379 m2  Reflector  emis=0.0 rough=0.00 normal=no
+MAT   0.235 m2  TailightFrame  emis=0.0 rough=0.58 normal=no
+MAT   0.194 m2  SteeringWheel  emis=0.0 rough=0.50(tex) normal=si
+MAT   0.183 m2  Seatbelt  emis=0.0 rough=0.50(tex) normal=si
+MAT   0.061 m2  LicensePlate  emis=0.0 rough=0.45 normal=si
+MAT   0.040 m2  Mirror  emis=0.0 rough=0.00 normal=no
+MAT   0.004 m2  Trueno  emis=0.0 rough=0.75 normal=no
+PINTURA ['Primary', 'Secondary'] RINES ['RimMaterial'] CALIPERS ['BrakeCaliper'] LIVERY panda
+DEFAULT->negro Trueno
+LLANTA Tire_real_Material.071 relieve/normal: True
+LLANTA Tire_real_Material.072 relieve/normal: False
+LLANTA TireMaterial relieve/normal: True
+VENTANA Windows clara
+HDRI estudio para reflejos: m/estudio.hdr
+LUCES POR ZONA en Reflector
+RINES iguales a: RimMaterial
+RUEDAS reales: 4 pasarruedas
+DIRECCION pedida -16 -> sin choque 0
+DIRECCION pedida -16 -> sin choque 0
+SIN BLUR en ruedas: 51
+DIAG rueda 0 FL_Wheel_Brake Disc_0 centro (1.37, 0.731, 0.334)
+DIAG rueda 1 FL_Wheel_RimMaterial_0 centro (1.37, 0.796, 0.334)
+DIAG rueda 2 FR_Wheel_Brake Disc_0 centro (1.37, -0.731, 0.334)
+DIAG rueda 3 FR_Wheel_RimMaterial_0 centro (1.37, -0.796, 0.334)
+DIAG rueda 4 RL_Wheel_Brake Disc_0 centro (-1.309, 0.731, 0.334)
+DIAG rueda 5 RL_Wheel_RimMaterial_0 centro (-1.309, 0.796, 0.334)
+DIAG rueda 6 RR_Wheel_Brake Disc_0 centro (-1.309, -0.731, 0.334)
+DIAG rueda 7 RR_Wheel_RimMaterial_0 centro (-1.309, -0.796, 0.334)
+DIAG rueda 8 Tire_real_0 centro (1.37, 0.807, 0.338)
+DIAG rueda 9 Tire_real_0.001 centro (1.37, 0.799, 0.338)
+DIAG rueda 10 Tire_real_0.002 centro (1.37, 0.938, 0.334)
+DIAG rueda 11 Tire_real_1 centro (1.369, -0.801, 0.338)
+DIAG rueda 12 Tire_real_1.001 centro (1.369, -0.795, 0.338)
+DIAG rueda 13 Tire_real_1.002 centro (1.369, -0.929, 0.334)
+DIAG rueda 14 Tire_real_2 centro (-1.309, 0.807, 0.338)
+DIAG rueda 15 Tire_real_2.001 centro (-1.309, 0.799, 0.338)
+DIAG rueda 16 Tire_real_2.002 centro (-1.309, 0.938, 0.334)
+DIAG rueda 17 Tire_real_3 centro (-1.31, -0.801, 0.338)
+DIAG rueda 18 Tire_real_3.001 centro (-1.31, -0.795, 0.338)
+DIAG rueda 19 Tire_real_3.002 centro (-1.31, -0.929, 0.334)
+DIAG obj FL_Wheel_Brake Disc_0 | mats ['Brake_Disc'] | min (1.194, 0.703, 0.159) max (1.545, 0.759, 0.51) | en RUEDAS True | en _ll True | padre Direccion
+DIAG obj FL_Wheel_RimMaterial_0 | mats ['RimMaterial'] | min (1.111, 0.654, 0.076) max (1.628, 0.939, 0.592) | en RUEDAS True | en _ll True | padre Direccion
+DIAG obj FL_Caliper_BrakeCaliper_0 | mats ['BrakeCaliper'] | min (1.476, 0.671, 0.247) max (1.566, 0.753, 0.44) | en RUEDAS False | en _ll False | padre Direccion
+DIAG obj FR_Wheel_Brake Disc_0 | mats ['Brake_Disc'] | min (1.194, -0.759, 0.159) max (1.545, -0.703, 0.51) | en RUEDAS True | en _ll True | padre Direccion.001
+DIAG obj FR_Wheel_RimMaterial_0 | mats ['RimMaterial'] | min (1.111, -0.939, 0.076) max (1.628, -0.654, 0.592) | en RUEDAS True | en _ll True | padre Direccion.001
+DIAG obj FR_Caliper_BrakeCaliper_0 | mats ['BrakeCaliper'] | min (1.476, -0.753, 0.247) max (1.566, -0.671, 0.44) | en RUEDAS False | en _ll False | padre Direccion.001
+DIAG obj RL_Caliper_BrakeCaliper_0 | mats ['BrakeCaliper'] | min (-1.203, 0.671, 0.247) max (-1.113, 0.753, 0.44) | en RUEDAS False | en _ll False | padre RL_Caliper
+DIAG obj RL_Wheel_Brake Disc_0 | mats ['Brake_Disc'] | min (-1.485, 0.703, 0.159) max (-1.134, 0.759, 0.51) | en RUEDAS True | en _ll True | padre RL_Wheel
+DIAG obj RL_Wheel_RimMaterial_0 | mats ['RimMaterial'] | min (-1.568, 0.654, 0.076) max (-1.051, 0.939, 0.592) | en RUEDAS True | en _ll True | padre RL_Wheel
+DIAG obj RR_Wheel_Brake Disc_0 | mats ['Brake_Disc'] | min (-1.485, -0.759, 0.159) max (-1.134, -0.703, 0.51) | en RUEDAS True | en _ll True | padre RR_Wheel
+DIAG obj RR_Wheel_RimMaterial_0 | mats ['RimMaterial'] | min (-1.568, -0.939, 0.076) max (-1.051, -0.654, 0.592) | en RUEDAS True | en _ll True | padre RR_Wheel
+DIAG obj RR_Caliper_BrakeCaliper_0 | mats ['BrakeCaliper'] | min (-1.203, -0.753, 0.247) max (-1.113, -0.671, 0.44) | en RUEDAS False | en _ll False | padre RR_Caliper
+DIAG obj Tire_real_0 | mats ['Tire_real_Material.072'] | min (1.032, 0.668, 0.003) max (1.708, 0.946, 0.674) | en RUEDAS True | en _ll True | padre Direccion
+DIAG obj Tire_real_0.001 | mats ['Tire_real_Material.072'] | min (1.031, 0.655, 0.003) max (1.709, 0.943, 0.674) | en RUEDAS True | en _ll True | padre Direccion
+DIAG obj Tire_real_0.002 | mats ['Tire_real_Material.071'] | min (1.053, 0.93, 0.017) max (1.687, 0.946, 0.651) | en RUEDAS True | en _ll True | padre Direccion
+DIAG obj Tire_real_1 | mats ['Tire_real_Material.072'] | min (1.031, -0.941, 0.003) max (1.707, -0.662, 0.674) | en RUEDAS True | en _ll True | padre Direccion.001
+DIAG obj Tire_real_1.001 | mats ['Tire_real_Material.072'] | min (1.031, -0.94, 0.003) max (1.708, -0.65, 0.674) | en RUEDAS True | en _ll True | padre Direccion.001
+DIAG obj Tire_real_1.002 | mats ['Tire_real_Material.071'] | min (1.053, -0.941, 0.017) max (1.686, -0.918, 0.651) | en RUEDAS True | en _ll True | padre Direccion.001
+DIAG obj Tire_real_2 | mats ['Tire_real_Material.072'] | min (-1.647, 0.668, 0.003) max (-0.971, 0.946, 0.674) | en RUEDAS True | en _ll True | padre CarRig
+DIAG obj Tire_real_2.001 | mats ['Tire_real_Material.072'] | min (-1.648, 0.655, 0.003) max (-0.97, 0.943, 0.674) | en RUEDAS True | en _ll True | padre CarRig
+DIAG obj Tire_real_2.002 | mats ['Tire_real_Material.071'] | min (-1.626, 0.93, 0.017) max (-0.992, 0.946, 0.651) | en RUEDAS True | en _ll True | padre CarRig
+DIAG obj Tire_real_3 | mats ['Tire_real_Material.072'] | min (-1.648, -0.941, 0.003) max (-0.972, -0.662, 0.674) | en RUEDAS True | en _ll True | padre CarRig
+DIAG obj Tire_real_3.001 | mats ['Tire_real_Material.072'] | min (-1.648, -0.94, 0.003) max (-0.971, -0.65, 0.674) | en RUEDAS True | en _ll True | padre CarRig
+DIAG obj Tire_real_3.002 | mats ['Tire_real_Material.071'] | min (-1.626, -0.941, 0.017) max (-0.993, -0.918, 0.651) | en RUEDAS True | en _ll True | padre CarRig
+DIAG obj Pasarruedas | mats ['Pasarruedas'] | min (0.999, 0.561, -0.036) max (1.74, 0.902, 0.705) | en RUEDAS False | en _ll False | padre None
+DIAG obj Pasarruedas.001 | mats ['Pasarruedas'] | min (0.999, -0.902, -0.036) max (1.74, -0.561, 0.705) | en RUEDAS False | en _ll False | padre None
+DIAG obj Pasarruedas.002 | mats ['Pasarruedas'] | min (-1.68, 0.561, -0.036) max (-0.939, 0.902, 0.705) | en RUEDAS False | en _ll False | padre None
+DIAG obj Pasarruedas.003 | mats ['Pasarruedas'] | min (-1.68, -0.902, -0.036) max (-0.939, -0.561, 0.705) | en RUEDAS False | en _ll False | padre None
+DOF f/ 3.0
+LISTO reveal34 53
+
+Blender quit

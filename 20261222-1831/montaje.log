@@ -1,0 +1,9 @@
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x5642fa9c0080] moov atom not found
+[concat @ 0x5642fa9b6f80] Impossible to open 'tomas/toma_02_0025-0026.mp4'
+[in#0/concat @ 0x5642fa9b6cc0] Error during demuxing: Invalid data found when processing input
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['ffmpeg', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', 'p7.txt', '-vf', "select='not(mod(n,3))',scale=270:480,format=gray", '-vsync', '0', '-f', 'rawvideo', '-']' returned non-zero exit status 183.

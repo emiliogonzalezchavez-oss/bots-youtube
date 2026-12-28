@@ -1,0 +1,137 @@
+{
+ "duracion 15-20 s": {
+  "ok": true,
+  "valor": 15.8
+ },
+ "frame 0 no blanco/negro y con detalle": {
+  "ok": true,
+  "valor": "media 30 std 32 alto 152"
+ },
+ "sin frames blancos fuera del flash": {
+  "ok": true,
+  "valor": []
+ },
+ "sin frames negros": {
+  "ok": false,
+  "valor": [
+   282,
+   283,
+   284,
+   285,
+   286,
+   287,
+   288,
+   289,
+   290,
+   291
+  ]
+ },
+ "loop: ultimo frame = frame 0": {
+  "ok": true,
+  "valor": 1.57
+ },
+ "audio -14 LUFS (+-1)": {
+  "ok": true,
+  "valor": -14.04
+ },
+ "true peak <= -1 dBTP": {
+  "ok": true,
+  "valor": -5.98
+ },
+ "movimiento: frames casi quietos < 25%": {
+  "ok": true,
+  "valor": 17.1
+ },
+ "color (no blanco y negro)": {
+  "ok": true,
+  "valor": 0.148
+ },
+ "toma minima >= 0.4 s": {
+  "ok": true,
+  "valor": 0.867
+ },
+ "cortes en beat (+-1 frame)": {
+  "ok": true,
+  "valor": 0.48
+ },
+ "gancho 0.5-1 s": {
+  "ok": true,
+  "valor": 0.9
+ },
+ "flash solo en el drop (<=1)": {
+  "ok": true,
+  "valor": 1
+ },
+ "drop de la m\u00fasica = corte del reveal (+-0.12 s)": {
+  "ok": true,
+  "valor": -0.107
+ },
+ "loop de audio parejo (inicio vs final, +-3 dB)": {
+  "ok": true,
+  "valor": -2.4
+ },
+ "sin fade: final >= drop -4 dB": {
+  "ok": true,
+  "valor": 3.6
+ },
+ "tomas con exposicion corregida": {
+  "ok": true,
+  "valor": {
+   "calavera_on_0": {
+    "mediana": 29.0,
+    "gamma": 1.174,
+    "quemado_pct": 0.004
+   },
+   "rueda_1": {
+    "mediana": 22.0,
+    "gamma": 1.323,
+    "quemado_pct": 0.03
+   },
+   "linea_2": {
+    "mediana": 28.0,
+    "gamma": 1.193,
+    "quemado_pct": 0.484
+   },
+   "rueda_3": {
+    "mediana": 28.0,
+    "gamma": 1.193,
+    "quemado_pct": 0.196
+   },
+   "linea_5": {
+    "mediana": 27.0,
+    "gamma": 1.212,
+    "quemado_pct": 0.08
+   },
+   "cenital_gira_6": {
+    "mediana": 20.0,
+    "gamma": 1.374,
+    "quemado_pct": 0.042
+   },
+   "calavera_7": {
+    "mediana": 28.0,
+    "gamma": 1.193,
+    "quemado_pct": 0.001
+   },
+   "rueda_9": {
+    "mediana": 29.0,
+    "gamma": 1.174,
+    "quemado_pct": 0.06
+   },
+   "linea_11": {
+    "mediana": 27.0,
+    "gamma": 1.212,
+    "quemado_pct": 0.328
+   },
+   "perfil_12": {
+    "mediana": 26.0,
+    "gamma": 1.233,
+    "quemado_pct": 0.001
+   },
+   "calavera_on_15": {
+    "mediana": 29.0,
+    "gamma": 1.174,
+    "quemado_pct": 0.005
+   }
+  }
+ }
+}

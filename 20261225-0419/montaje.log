@@ -1,0 +1,20 @@
+EXPOSICION {"calavera_on_0": {"mediana": 29.0, "gamma": 1.174, "quemado_pct": 0.004}, "rueda_1": {"mediana": 22.0, "gamma": 1.323, "quemado_pct": 0.03}, "linea_2": {"mediana": 28.0, "gamma": 1.193, "quemado_pct": 0.484}, "rueda_3": {"mediana": 28.0, "gamma": 1.193, "quemado_pct": 0.196}, "reveal34_4": {"mediana": 35.0, "gamma": 1.0, "quemado_pct": 0.22}, "linea_5": {"mediana": 27.0, "gamma": 1.212, "quemado_pct": 0.08}, "cenital_gira_6": {"mediana": 20.0, "gamma": 1.374, "quemado_pct": 0.042}, "calavera_7": {"mediana": 28.0, "gamma": 1.193, "quemado_pct": 0.001}, "frente_8": {"mediana": 59.0, "gamma": 1.0, "quemado_pct": 1.193}, "rueda_9": {"mediana": 29.0, "gamma": 1.174, "quemado_pct": 0.06}, "orbita90_10": {"mediana": 31.0, "gamma": 1.0, "quemado_pct": 0.136}, "linea_11": {"mediana": 27.0, "gamma": 1.212, "quemado_pct": 0.328}, "perfil_12": {"mediana": 26.0, "gamma": 1.233, "quemado_pct": 0.001}, "calavera_13": {"mediana": 45.0, "gamma": 1.0, "quemado_pct": 0.136}, "trasera_14": {"mediana": 33.0, "gamma": 1.0, "quemado_pct": 0.069}, "calavera_on_15": {"mediana": 29.0, "gamma": 1.174, "quemado_pct": 0.005}}
+AUDIO original: I=-4.49 LUFS TP=2.46 dBTP LRA=3.2
+CHECK OK  duracion 15-20 s: 15.8
+CHECK OK  frame 0 no blanco/negro y con detalle: media 30 std 32 alto 152
+CHECK OK  sin frames blancos fuera del flash: []
+CHECK MAL sin frames negros: [282, 283, 284, 285, 286, 287, 288, 289, 290, 291]
+CHECK OK  loop: ultimo frame = frame 0: 1.57
+CHECK OK  audio -14 LUFS (+-1): -14.04
+CHECK OK  true peak <= -1 dBTP: -5.98
+CHECK OK  movimiento: frames casi quietos < 25%: 17.1
+CHECK OK  color (no blanco y negro): 0.148
+CHECK OK  toma minima >= 0.4 s: 0.867
+CHECK OK  cortes en beat (+-1 frame): 0.48
+CHECK OK  gancho 0.5-1 s: 0.9
+CHECK OK  flash solo en el drop (<=1): 1
+CHECK OK  drop de la música = corte del reveal (+-0.12 s): -0.107
+CHECK OK  loop de audio parejo (inicio vs final, +-3 dB): -2.4
+CHECK OK  sin fade: final >= drop -4 dB: 3.6
+CHECK OK  tomas con exposicion corregida: {'calavera_on_0': {'mediana': 29.0, 'gamma': 1.174, 'quemado_pct': 0.004}, 'rueda_1': {'mediana': 22.0, 'gamma': 1.323, 'quemado_pct': 0.03}, 'linea_2': {'mediana': 28.0, 'gamma': 1.193, 'quemado_pct': 0.484}, 'rueda_3': {'mediana': 28.0, 'gamma': 1.193, 'quemado_pct': 0.196}, 'linea_5': {'mediana': 27.0, 'gamma': 1.212, 'quemado_pct': 0.08}, 'cenital_gira_6': {'mediana': 20.0, 'gamma': 1.374, 'quemado_pct': 0.042}, 'calavera_7': {'mediana': 28.0, 'gamma': 1.193, 'quemado_pct': 0.001}, 'rueda_9': {'mediana': 29.0, 'gamma': 1.174, 'quemado_pct': 0.06}, 'linea_11': {'mediana': 27.0, 'gamma': 1.212, 'quemado_pct': 0.328}, 'perfil_12': {'mediana': 26.0, 'gamma': 1.233, 'quemado_pct': 0.001}, 'calavera_on_15': {'mediana': 29.0, 'gamma': 1.174, 'quemado_pct': 0.005}}
+FALLÓ LA VERIFICACIÓN: sin frames negros

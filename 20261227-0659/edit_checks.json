@@ -1,0 +1,113 @@
+{
+ "duracion 15-20 s": {
+  "ok": true,
+  "valor": 16.633
+ },
+ "frame 0 no blanco/negro y con detalle": {
+  "ok": true,
+  "valor": "media 87 std 76 alto 198"
+ },
+ "sin frames blancos fuera del flash": {
+  "ok": true,
+  "valor": []
+ },
+ "sin frames negros": {
+  "ok": true,
+  "valor": []
+ },
+ "loop: ultimo frame = frame 0": {
+  "ok": true,
+  "valor": 0.59
+ },
+ "audio -14 LUFS (+-1)": {
+  "ok": true,
+  "valor": -14.01
+ },
+ "true peak <= -1 dBTP": {
+  "ok": true,
+  "valor": -8.77
+ },
+ "movimiento: frames casi quietos < 25%": {
+  "ok": true,
+  "valor": 16.7
+ },
+ "color (no blanco y negro)": {
+  "ok": true,
+  "valor": 0.213
+ },
+ "toma minima >= 0.4 s": {
+  "ok": true,
+  "valor": 0.9
+ },
+ "cortes en beat (+-1 frame)": {
+  "ok": true,
+  "valor": 0.49
+ },
+ "gancho 0.5-1 s": {
+  "ok": true,
+  "valor": 0.933
+ },
+ "flash solo en el drop (<=1)": {
+  "ok": true,
+  "valor": 1
+ },
+ "drop de la m\u00fasica = corte del reveal (+-0.12 s)": {
+  "ok": true,
+  "valor": -0.035
+ },
+ "loop de audio parejo (inicio vs final, +-3 dB)": {
+  "ok": true,
+  "valor": 1.1
+ },
+ "sin fade: final >= drop -4 dB": {
+  "ok": true,
+  "valor": -0.5
+ },
+ "tomas con exposicion corregida": {
+  "ok": true,
+  "valor": {
+   "calavera_on_0": {
+    "mediana": 197.0,
+    "gamma": 0.75,
+    "p95": 209.0,
+    "quemado_pct": 0.132
+   },
+   "linea_2": {
+    "mediana": 192.0,
+    "gamma": 0.75,
+    "p95": 225.0,
+    "quemado_pct": 0.681
+   },
+   "calavera_5": {
+    "mediana": 197.0,
+    "gamma": 0.75,
+    "p95": 206.0,
+    "quemado_pct": 0.181
+   },
+   "linea_7": {
+    "mediana": 194.0,
+    "gamma": 0.75,
+    "p95": 216.0,
+    "quemado_pct": 0.026
+   },
+   "calavera_11": {
+    "mediana": 191.0,
+    "gamma": 0.75,
+    "p95": 227.0,
+    "quemado_pct": 0.976
+   },
+   "linea_13": {
+    "mediana": 190.0,
+    "gamma": 0.75,
+    "p95": 221.0,
+    "quemado_pct": 0.652
+   },
+   "calavera_on_15": {
+    "mediana": 197.0,
+    "gamma": 0.75,
+    "p95": 209.0,
+    "quemado_pct": 0.133
+   }
+  }
+ }
+}
