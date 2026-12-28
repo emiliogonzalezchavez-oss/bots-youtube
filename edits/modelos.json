@@ -1691,7 +1691,6 @@
   "autor": "DisneyCars",
   "licencia": "CC BY 4.0",
   "jdm": false,
-  "revisar_luces": true,
   "mats": {
    "faro_calavera_tex": [
     "Lights1Mtl"
@@ -1712,6 +1711,9 @@
    "caredit",
    "shorts"
   ],
-  "nota": "28-dic-2026 (revision-20261228-1456): muy real (pintura roja glossy, faro LED con proyector, widebody LB con remaches, rin multi-rayo con labio naranja + Toyo), pero calaveras SALMÓN planas (RearLights1Mtl rojo transparente + atlas Lights1Mtl) -> probando faro_calavera_tex + mica_roja_on 0.2"
+  "nota": "28-dic-2026 (revision-20261228-1456): muy real (pintura roja glossy, faro LED con proyector, widebody LB con remaches, rin multi-rayo con labio naranja + Toyo), pero calaveras SALMÓN planas (RearLights1Mtl rojo transparente + atlas Lights1Mtl) -> probando faro_calavera_tex + mica_roja_on 0.2 | 28-dic-2026: LISTO (revision-20261228-1616): calaveras ROJO real con tiras LED (ya no salmón), faro ahumado real pero sin encender -> evitar faro_on (probado plan.py 30/30 OK, gancho calavera_on)",
+  "evitar": [
+   "faro_on"
+  ]
  }
 ]

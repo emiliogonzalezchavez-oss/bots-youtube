@@ -238,3 +238,8 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   "color" 0.044: coche blanco + rin gris + estudio negro con grade neutro = video B/N. Arreglo: montar.sh mide el color de las tomas y si sat < 0.10 usa el grade calido (remontar -> 20261228-1245: 0.159, OK).
   La toma cenital_gira del Civic se ve de juguete (techo blanco plano y vidrios negros planos) -> retocar.yml 52298099617 (6 -> frente34). Mustang Drift renderizando (edits.yml 52297180238, lanzado a mano: el cron de 06:17 no disparó).
   RWB 0e1f5e1c y GR Supra GT300 1666c351 -> "rechazado" (coche repetido: ya salieron 911 RWB y GR Supra). Stills de Challenger Demon off-road SDC (1.07M caras: pesado), Chaser widebody y 370Z RB Pandem (5k caras) en revisar_modelos.
+  Stills 28-dic (revision-20261228-1348/-1456/-1616): rechazados Challenger off-road (orugas de juguete), Chaser wb y 370Z RB (low-poly), GT86 RB (paneles planos). Corvette C8 Anderson 29f02ae1 con
+  revisar_luces (calaveras/faros = paneles blancos, coche negro oscuro). Audi RS5 LB f2bc62d0 LISTO: dump = atlas Lights1Mtl + mica RearLights1Mtl -> faro_calavera_tex 1.5 + mica_roja_on 0.2 = calavera roja
+  real (antes salmón); evitar faro_on (plan.py 30/30). OJO filtrar caras antes de pedir stills: < 40k = low-poly de caricatura, > 800k = pedazos de render eternos.
+  Mustang Drift (edits.yml 52297180238) tarda ~5.5 h (91 pedazos). El retoque del Civic (retocar 52298099617, pendiente detrás) lo CANCELA el cron de 18:17 si sigue pendiente:
+  si salió cancelado, relanzar retocar.yml base_run 52149718092 cambios {"6": "frente34"} (el montaje ya usa el grade calido automático).
