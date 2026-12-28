@@ -1636,5 +1636,82 @@
   "aprobado": false,
   "rechazado": true,
   "nota": "rechazado 28-dic-2026 (revision-20261228-1348): low-poly de caricatura (5k caras), rin sin detalle"
+ },
+ {
+  "uid": "76547ef6e6aa4a9f9d4ec5cdd33df25e",
+  "nombre": "Toyota GT86 Rocket Bunny",
+  "titulo": "GT86 Rocket Bunny",
+  "autor": "Conner_Dev",
+  "licencia": "CC BY 4.0",
+  "aprobado": false,
+  "rechazado": true,
+  "nota": "rechazado 28-dic-2026 (revision-20261228-1456): paneles blancos planos sin textura, salpicaderas negras planas, placa amarilla de relleno, rin beige"
+ },
+ {
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "uid": "29f02ae1a2ca4fa2aa53c6b0118e4502",
+  "nombre": "Chevrolet Corvette C8 Anderson Composites",
+  "titulo": "2020 Chevrolet Corvette C8 Anderson Composites",
+  "autor": "Ddiaz Design",
+  "licencia": "CC BY 4.0",
+  "jdm": false,
+  "revisar_luces": true,
+  "tags": [
+   "corvette",
+   "c8",
+   "andersoncomposites",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "28-dic-2026 (revision-20261228-1456): rin + Pirelli muy reales, pero coche NEGRO muy oscuro en reveal y calaveras/faros = paneles BLANCOS planos (sin rojo) -> faltan mats de luces (dump) antes de usarlo"
+ },
+ {
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "uid": "f2bc62d06e7e486c96d900c6b3971b42",
+  "nombre": "Audi RS5 Liberty Walk",
+  "titulo": "2013 Audi RS 5 Liberty Walk",
+  "autor": "DisneyCars",
+  "licencia": "CC BY 4.0",
+  "jdm": false,
+  "revisar_luces": true,
+  "mats": {
+   "faro_calavera_tex": [
+    "Lights1Mtl"
+   ],
+   "mica_roja_on": [
+    "RearLights1Mtl"
+   ],
+   "fuerza": {
+    "faro_calavera_tex": 1.5,
+    "mica_roja_on": 0.2
+   }
+  },
+  "tags": [
+   "audi",
+   "rs5",
+   "libertywalk",
+   "lbworks",
+   "caredit",
+   "shorts"
+  ],
+  "nota": "28-dic-2026 (revision-20261228-1456): muy real (pintura roja glossy, faro LED con proyector, widebody LB con remaches, rin multi-rayo con labio naranja + Toyo), pero calaveras SALMÓN planas (RearLights1Mtl rojo transparente + atlas Lights1Mtl) -> probando faro_calavera_tex + mica_roja_on 0.2"
  }
 ]
