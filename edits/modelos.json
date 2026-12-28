@@ -1606,5 +1606,35 @@
   "aprobado": false,
   "rechazado": true,
   "nota": "rechazado 28-dic-2026 (revision-20261228-0206): paneles blancos planos tipo plástico, sin faros/calaveras visibles, llanta con textura sucia"
+ },
+ {
+  "uid": "2c2d4cd37cc44de78d2b0a8c3ea4af8b",
+  "nombre": "Off-Road Dodge Challenger SRT Demon SDC",
+  "titulo": "Off-Road Dodge Challenger SRT Demon SDC",
+  "autor": "SDC PERFORMANCE™️",
+  "licencia": "CC BY 4.0",
+  "aprobado": false,
+  "rechazado": true,
+  "nota": "rechazado 28-dic-2026 (revision-20261228-1348): orugas tipo tanque de juguete/lego, pintura gris plana"
+ },
+ {
+  "uid": "4db76f3e60664e2b8e7d207b90c53055",
+  "nombre": "Toyota Chaser – Custom JDM Widebody",
+  "titulo": "Toyota Chaser – Custom JDM Widebody",
+  "autor": "CREATURELOGY",
+  "licencia": "CC BY 4.0",
+  "aprobado": false,
+  "rechazado": true,
+  "nota": "rechazado 28-dic-2026 (revision-20261228-1348): low-poly facetado (manchas blancas planas), rin oxidado"
+ },
+ {
+  "uid": "4ac53d19e4d144dca1b62abc761c613d",
+  "nombre": "VEHICLE - Nissan 370Z Rocket Bunny Pandem (2012)",
+  "titulo": "VEHICLE - Nissan 370Z Rocket Bunny Pandem (2012)",
+  "autor": "Thcyrax",
+  "licencia": "CC BY 4.0",
+  "aprobado": false,
+  "rechazado": true,
+  "nota": "rechazado 28-dic-2026 (revision-20261228-1348): low-poly de caricatura (5k caras), rin sin detalle"
  }
 ]
