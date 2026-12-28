@@ -300,8 +300,9 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie) | 27-dic-2026: reveal/perfil/rueda reales; faro = disco gris plano y calavera = barra salmón plana (las dos malas: no se pueden evitar los 4)",
-  "revisar_luces": true
+  "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie) | 27-dic-2026: reveal/perfil/rueda reales; faro = disco gris plano y calavera = barra salmón plana (las dos malas: no se pueden evitar los 4) | 28-dic-2026: rechazado = coche repetido (ya salieron 911 Carrera 4S y 911 Turbo RWB)",
+  "revisar_luces": true,
+  "rechazado": true
  },
  {
   "uid": "1666c35171b649a8a927da53bdadf228",
@@ -327,7 +328,7 @@
    "caredit",
    "shorts"
   ],
-  "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie) | 27-dic-2026 (revision-20261227-0218): reveal/trasera/calavera reales, pero el RIN tiene textura pixeleada (manchas tipo camuflaje) -> falta mats.rin_acabado; faro oscuro. Sigue con revisar_luces | 27-dic-2026: dump (revisar_modelos 52110205987): rin = rims_chromes (textura) -> rin_acabado grafito; faro en atlas -> evitar faro_on/faro; falta still | 27-dic-2026 (revision-20261227-1430): rin grafito OK pero el centro/birlos siguen con textura pixeleada y el labio facetado en la toma rueda; evitar rueda rompe plan.py (máx 4 por tipo) -> probando 19_-_Default en rin_acabado | 27-dic-2026 (revision-20261227-1503): 19_-_Default = la LLANTA (salió metálica facetada), quitado; el centro del rin sigue pixeleado (textura de otro material sin identificar) -> sigue bloqueado",
+  "nota": "aprobado 7-dic-2026 (still reveal34, livery de serie) | 27-dic-2026 (revision-20261227-0218): reveal/trasera/calavera reales, pero el RIN tiene textura pixeleada (manchas tipo camuflaje) -> falta mats.rin_acabado; faro oscuro. Sigue con revisar_luces | 27-dic-2026: dump (revisar_modelos 52110205987): rin = rims_chromes (textura) -> rin_acabado grafito; faro en atlas -> evitar faro_on/faro; falta still | 27-dic-2026 (revision-20261227-1430): rin grafito OK pero el centro/birlos siguen con textura pixeleada y el labio facetado en la toma rueda; evitar rueda rompe plan.py (máx 4 por tipo) -> probando 19_-_Default en rin_acabado | 27-dic-2026 (revision-20261227-1503): 19_-_Default = la LLANTA (salió metálica facetada), quitado; el centro del rin sigue pixeleado (textura de otro material sin identificar) -> sigue bloqueado | 28-dic-2026: rechazado = coche repetido (ya salieron GR Supra A90 el 6-dic)",
   "revisar_luces": true,
   "girar": true,
   "mats": {
@@ -348,7 +349,8 @@
    "faro_on",
    "faro"
   ],
-  "escenario": "estudio"
+  "escenario": "estudio",
+  "rechazado": true
  },
  {
   "uid": "16c28f5b3ed24991ac3d1208f4a8bc1f",

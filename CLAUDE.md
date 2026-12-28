@@ -234,3 +234,7 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   LISTOS Supra MK4 Drift 67613c6c (evitar calavera_on/calavera: direccional ámbar encendida) y Mustang GT Drift 0312ea78 (luces en atlas LightA -> faro_calavera_tex 1.5 = calaveras rojas
   secuenciales; faro = lente cromado facetado -> evitar faro_on/faro); ambos probados plan.py 30/30. 720S LB 97ea6542 sigue con revisar_luces (OJO: en modelos TNR "RED_GLASS" puede ser
   un vidrio de VENTANA: mica_roja_on lo pintó de rojo; mirar x/z del dump antes de copiar mats de otro coche). Rechazados: 180SX itasha (personaje anime), S15 D-Lux, Corvette C8 Pandem.
+- Revisión 28-dic-2026 (mañana): 20261228-1028 (Supra MK4 Drift 67613c6c) pasó todo -> SUBIDO https://youtube.com/shorts/yXYzE1wivR8 (JDM Legends #9, "usado": true). 20261228-0321 (Civic EK9 b9604dd7) falló
+  "color" 0.044: coche blanco + rin gris + estudio negro con grade neutro = video B/N. Arreglo: montar.sh mide el color de las tomas y si sat < 0.10 usa el grade calido (remontar -> 20261228-1245: 0.159, OK).
+  La toma cenital_gira del Civic se ve de juguete (techo blanco plano y vidrios negros planos) -> retocar.yml 52298099617 (6 -> frente34). Mustang Drift renderizando (edits.yml 52297180238, lanzado a mano: el cron de 06:17 no disparó).
+  RWB 0e1f5e1c y GR Supra GT300 1666c351 -> "rechazado" (coche repetido: ya salieron 911 RWB y GR Supra). Stills de Challenger Demon off-road SDC (1.07M caras: pesado), Chaser widebody y 370Z RB Pandem (5k caras) en revisar_modelos.
