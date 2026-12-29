@@ -1441,7 +1441,8 @@
    "caredit",
    "shorts"
   ],
-  "nota": "27-dic-2026 (revision-20261227-0400): muy real (pintura, faro de vidrio con reflectores, rin TE37 + Pirelli, bajo), pero frente/atrás al revés (reveal34 salía por atrás) -> girar; calavera = vidrio transparente vacío -> evitar calavera. Falta still con girar | 27-dic-2026: LISTO con girar (revision-20261227-1430): reveal34 de frente real, rin TE37 + Pirelli, faro de vidrio con reflectores, calaveras ahumadas (oscuras) bien de lejos; evitar faro_on/calavera_on/calavera (probado plan.py 30/30 OK)"
+  "nota": "27-dic-2026 (revision-20261227-0400): muy real (pintura, faro de vidrio con reflectores, rin TE37 + Pirelli, bajo), pero frente/atrás al revés (reveal34 salía por atrás) -> girar; calavera = vidrio transparente vacío -> evitar calavera. Falta still con girar | 27-dic-2026: LISTO con girar (revision-20261227-1430): reveal34 de frente real, rin TE37 + Pirelli, faro de vidrio con reflectores, calaveras ahumadas (oscuras) bien de lejos; evitar faro_on/calavera_on/calavera (probado plan.py 30/30 OK)",
+  "usado": true
  },
  {
   "frente": "auto",

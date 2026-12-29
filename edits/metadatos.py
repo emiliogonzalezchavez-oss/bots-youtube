@@ -30,8 +30,11 @@ def limpiar_titulo(t):
     """26-dic-2026: el título de Sketchfab traía basura ("Lexus SC GT500 | www.vecarz.com", "( FREE ) ...", "Rigged Blender")
     y salió así en YouTube. Quita URLs/dominios, etiquetas de Sketchfab y separadores sueltos."""
     t = re.sub(r"(https?://\S+|www\.\S+|\b\S+\.(com|net|org|io|ru)\b)", " ", t, flags=re.I)
-    t = re.sub(r"[\(\[]\s*(free|rigged|low ?poly|game ?ready|wip)\s*[\)\]]", " ", t, flags=re.I)
-    t = re.sub(r"\b(free|rigged|blender|low ?poly|game ?ready|sketchfab|download)\b", " ", t, flags=re.I)
+    # 29-dic-2026: "Honda Civic Type R -98 (Free Asset)" salió como "-98 ( Asset)": quitar el paréntesis ENTERO si trae una etiqueta
+    t = re.sub(r"[\(\[][^\)\]]*\b(free|rigged|low ?poly|game ?ready|wip|asset|model|3d)\b[^\)\]]*[\)\]]", " ", t, flags=re.I)
+    t = re.sub(r"\b(free|rigged|blender|low ?poly|game ?ready|sketchfab|download|asset)\b", " ", t, flags=re.I)
+    t = re.sub(r"[\(\[]\s*[\)\]]", " ", t)                      # paréntesis vacíos que hayan quedado
+    t = re.sub(r"(?<=[A-Za-z])\s+-(\d{2})\b", r" '\1", t)       # "Type R -98" -> "Type R '98"
     t = re.sub(r"\s+", " ", t).strip(" |-–—_:,·")
     t = re.sub(r"(\s*[|\-–—]\s*)+$", "", t).strip()
     return t

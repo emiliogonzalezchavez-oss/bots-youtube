@@ -249,3 +249,6 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   después de lanzar un retocar, revisar que no salió "cancelled" y relanzarlo (eso cancela el edits.yml pendiente, que sin coches listos iba a fallar igual).
   Stills revision-20261229-0158: Corvette C8 LB 9ceead2c (Ddiaz Design, TNR) muy real pero reveal por atrás (girar) y calaveras blancas -> dump: LightA atlas + red_glass (mica atrás, x+) -> mats como
   Aventador LB; C8 Anderson 29f02ae1 mismo esquema (TNR2) -> mismos mats + girar; stills de prueba en revisar_modelos 52429929434 (FALTA mirarlos y quitar revisar_luces). Rechazados Miata RB 396a7f52 (low-poly) y R35 RB 3e27164c (facetas).
+- Revisión 29-dic-2026 (madrugada): 20261229-0236-retoque (Civic EK9 b9604dd7, retocar 52418918371, cenital -> frente34) pasó todo -> SUBIDO https://youtube.com/shorts/b5nCwfiqzi4 (JDM Legends #10, "usado": true).
+  El título salió "Honda Civic Type R -98 ( Asset)" (titulo Sketchfab "-98 (Free Asset)"): metadatos.py ahora quita el paréntesis entero si trae free/asset/rigged... y "-98" -> "'98"
+  (probado con los 59 títulos de modelos.json: ninguno vacío ni roto). El token no puede editar títulos ya subidos.
