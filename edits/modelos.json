@@ -1674,7 +1674,7 @@
    "caredit",
    "shorts"
   ],
-  "nota": "28-dic-2026 (revision-20261228-1456): rin + Pirelli muy reales, pero coche NEGRO muy oscuro en reveal y calaveras/faros = paneles BLANCOS planos (sin rojo) -> faltan mats de luces (dump) antes de usarlo | dump 29-dic: mismo esquema que C8 LB (LightA atlas + red_glass atrás en x+, x+ = atrás) -> mats + girar, probando stills",
+  "nota": "28-dic-2026 (revision-20261228-1456): rin + Pirelli muy reales, pero coche NEGRO muy oscuro en reveal y calaveras/faros = paneles BLANCOS planos (sin rojo) -> faltan mats de luces (dump) antes de usarlo | dump 29-dic: mismo esquema que C8 LB (LightA atlas + red_glass atrás en x+, x+ = atrás) -> mats + girar, probando stills | 29-dic-2026 (revision-20261229-0311): con mats las calaveras ya son ROJAS reales y girar OK, pero sigue bloqueado: coche negro casi invisible y pieza blanca/gris arrugada en la toma de aire lateral (reveal y close-up), como el 720S",
   "mats": {
    "faro_calavera_tex": [
     "cChevrolet_CorvetteStingrayTNR2_2020LightA_Material1"
@@ -1757,8 +1757,7 @@
    "shorts"
   ],
   "girar": true,
-  "revisar_luces": true,
-  "nota": "29-dic-2026 (revision-20261229-0158): MUY real (rojo glossy, rin 5 rayos + Pirelli + caliper rojo, alerón LB), pero el reveal sale por ATRÁS (-> girar) y calaveras = paneles BLANCOS planos (faltan mats de luces: dump revisar_modelos 52429456068) | dump 29-dic: LightA atlas (emis 4) + red_glass en x+1.85..+2.23 z 0.75-0.88 (= mica de calavera atrás; x+ es atrás) -> mats como Aventador LB",
+  "nota": "29-dic-2026 (revision-20261229-0158): MUY real (rojo glossy, rin 5 rayos + Pirelli + caliper rojo, alerón LB), pero el reveal sale por ATRÁS (-> girar) y calaveras = paneles BLANCOS planos (faltan mats de luces: dump revisar_modelos 52429456068) | dump 29-dic: LightA atlas (emis 4) + red_glass en x+1.85..+2.23 z 0.75-0.88 (= mica de calavera atrás; x+ es atrás) -> mats como Aventador LB | 29-dic-2026: LISTO (revision-20261229-0311): con girar el reveal sale de frente; calavera_on = chevrons LED ROJOS reales; faro ahumado sin encender -> evitar faro_on (mismo evitar que Audi RS5 LB, plan.py 30/30)",
   "mats": {
    "faro_calavera_tex": [
     "cChevrolet_CorvetteStingrayTNR3_2020LightA_Material1"
@@ -1770,7 +1769,10 @@
     "faro_calavera_tex": 1.5,
     "mica_roja_on": 0.3
    }
-  }
+  },
+  "evitar": [
+   "faro_on"
+  ]
  },
  {
   "frente": "auto",

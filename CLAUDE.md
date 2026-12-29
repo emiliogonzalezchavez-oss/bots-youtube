@@ -252,3 +252,5 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
 - Revisión 29-dic-2026 (madrugada): 20261229-0236-retoque (Civic EK9 b9604dd7, retocar 52418918371, cenital -> frente34) pasó todo -> SUBIDO https://youtube.com/shorts/b5nCwfiqzi4 (JDM Legends #10, "usado": true).
   El título salió "Honda Civic Type R -98 ( Asset)" (titulo Sketchfab "-98 (Free Asset)"): metadatos.py ahora quita el paréntesis entero si trae free/asset/rigged... y "-98" -> "'98"
   (probado con los 59 títulos de modelos.json: ninguno vacío ni roto). El token no puede editar títulos ya subidos.
+- Stills 29-dic-2026 (revision-20261229-0311): Corvette C8 LB 9ceead2c LISTO (girar + faro_calavera_tex LightA 1.5 + mica_roja_on red_glass 0.3 = chevrons LED rojos; evitar faro_on). C8 Anderson 29f02ae1:
+  calaveras ya rojas pero sigue bloqueado (negro casi invisible + pieza blanca arrugada en la toma lateral, como 720S). Listos tras esto: Audi RS5 LB (retoque) y C8 LB -> faltan coches (meta >= 4).
