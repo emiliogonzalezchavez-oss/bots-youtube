@@ -1394,7 +1394,6 @@
   "locacion": "tokio",
   "prioridad": 1,
   "escenario": "estudio",
-  "revisar_luces": true,
   "uid": "13d0a12ecda04317b96ce1e618300412",
   "nombre": "BMW E36 Street",
   "titulo": "BMW 3-Series e36 [Street]",
@@ -1408,7 +1407,7 @@
    "caredit",
    "shorts"
   ],
-  "nota": "27-dic-2026 (revision-20261227-0400): carrocería y ojos de ángel bien, pero el rin cromado sale ondulado/deformado con birlos azules y la calavera salmón con panel blanco. Falta rin_acabado y mica_roja | 29-dic-2026: dump (revisar_modelos 52523126201): rin = BMWE36_felgen + wheel_19a (tex, birlos azules) -> rin_acabado plata satinado; calavera = E36_lights.001_tail (emis) + mica BMWE36_signal_L.003 (tex) -> calavera 2.0 + mica_roja_on 0.2 (falta still)",
+  "nota": "27-dic-2026 (revision-20261227-0400): carrocería y ojos de ángel bien, pero el rin cromado sale ondulado/deformado con birlos azules y la calavera salmón con panel blanco. Falta rin_acabado y mica_roja | 29-dic-2026: dump (revisar_modelos 52523126201): rin = BMWE36_felgen + wheel_19a (tex, birlos azules) -> rin_acabado plata satinado; calavera = E36_lights.001_tail (emis) + mica BMWE36_signal_L.003 (tex) -> calavera 2.0 + mica_roja_on 0.2 (falta still) | 29-dic-2026: LISTO (revision-20261229-1401): rin plata satinado limpio (ya no ondulado ni birlos azules), faro_on = ojos de ángel reales; calavera sigue salmón/plana -> evitar calavera_on,calavera (plan.py 30/30 OK, gancho faro_on)",
   "mats": {
    "calavera": [
     "E36_lights.001_tail"
@@ -1433,7 +1432,11 @@
     "metal": 1.0,
     "rough": 0.32
    }
-  }
+  },
+  "evitar": [
+   "calavera_on",
+   "calavera"
+  ]
  },
  {
   "frente": "auto",
@@ -1926,5 +1929,68 @@
   "jdm": false,
   "tags": [],
   "nota": "29-dic-2026 (revision-20261229-0427): RECHAZADO: rin de placas grises facetadas (low-poly), faros/calaveras blancos planos, coche negro casi invisible"
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "licencia": "CC BY 4.0",
+  "tags": [],
+  "uid": "879d88a38ad04e139154ce96f63d5f4f",
+  "nombre": "Nissan Silvia S15 LB Super Silhouette",
+  "titulo": "Nissan LB Super Silhouette Silvia S15 1999",
+  "autor": "VuckyZ",
+  "jdm": true,
+  "revisar_luces": true,
+  "nota": "29-dic-2026 (revision-20261229-1355): los 5 stills salen NEGROS (no se ve el coche; log COCHE W=3.19 H=1.82, 212 objetos = piezas sueltas/escala rara). Sin arreglar"
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "licencia": "CC BY 4.0",
+  "tags": [],
+  "uid": "dc1e3634001348b3a30e7ced88ed1db0",
+  "nombre": "Nissan GT-R R35 Aimgain",
+  "titulo": "Nissan GT-R R35 Aimgain x Stancenation Type 2",
+  "autor": "SeatedSofa12345",
+  "jdm": true,
+  "revisar_luces": true,
+  "nota": "29-dic-2026 (revision-20261229-1355): carrocería negra/dorada con alerón real, pero calaveras = círculos BLANCOS (no rojas), llanta beige manchada (textura), caliper morado; 549k caras. Faltan mats (dump)"
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "licencia": "CC BY 4.0",
+  "tags": [],
+  "uid": "4bce0e6640a143d1ad16c21a41017bbe",
+  "nombre": "Toyota Tacoma Pikes Peak",
+  "titulo": "1998 Toyota Tacoma Pikes Peak",
+  "autor": "Dave Love SketchFab",
+  "jdm": false,
+  "rechazado": true,
+  "nota": "29-dic-2026 (revision-20261229-1355): RECHAZADO: livery de logos grandes de marcas reales (Pennzoil, Hot Wheels, SolidWorks), textura pixeleada, faros paneles blancos planos"
  }
 ]
