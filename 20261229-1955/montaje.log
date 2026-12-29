@@ -1,0 +1,21 @@
+EXPOSICION {"faro_on_0": {"mediana": 53.0, "gamma": 1.0, "p95": 250.0, "quemado_pct": 3.113}, "linea_1": {"mediana": 55.0, "gamma": 1.0, "p95": 175.0, "quemado_pct": 0.027}, "rueda_2": {"mediana": 65.0, "gamma": 1.0, "p95": 217.0, "quemado_pct": 0.322}, "linea_3": {"mediana": 52.0, "gamma": 1.0, "p95": 166.0, "quemado_pct": 0.158}, "reveal34_4": {"mediana": 60.0, "gamma": 1.0, "p95": 177.0, "quemado_pct": 0.726}, "faro_5": {"mediana": 46.0, "gamma": 1.0, "p95": 216.0, "quemado_pct": 0.571}, "trasera_6": {"mediana": 47.0, "gamma": 1.0, "p95": 170.0, "quemado_pct": 0.11}, "rueda_7": {"mediana": 77.0, "gamma": 1.0, "p95": 219.0, "quemado_pct": 0.438}, "frente34_8": {"mediana": 78.0, "gamma": 1.0, "p95": 215.0, "quemado_pct": 0.967}, "linea_9": {"mediana": 51.0, "gamma": 1.0, "p95": 177.0, "quemado_pct": 0.035}, "cenital_gira_10": {"mediana": 20.0, "gamma": 1.0, "p95": 161.0, "quemado_pct": 0.006}, "faro_11": {"mediana": 40.0, "gamma": 1.0, "p95": 222.0, "quemado_pct": 2.296}, "orbita90_12": {"mediana": 46.0, "gamma": 1.0, "p95": 185.0, "quemado_pct": 0.171}, "rueda_13": {"mediana": 65.0, "gamma": 1.0, "p95": 213.0, "quemado_pct": 0.279}, "frente_14": {"mediana": 41.0, "gamma": 1.0, "p95": 206.0, "quemado_pct": 0.615}, "faro_on_15": {"mediana": 54.0, "gamma": 1.0, "p95": 248.0, "quemado_pct": 2.995}}
+AUDIO original: I=-4.49 LUFS TP=2.46 dBTP LRA=3.2
+CHECK OK  duracion 15-20 s: 15.8
+CHECK OK  frame 0 no blanco/negro y con detalle: media 41 std 57 alto 225
+CHECK OK  sin frames blancos fuera del flash: []
+CHECK OK  sin frames negros: []
+CHECK OK  loop: ultimo frame = frame 0: 2.06
+CHECK OK  audio -14 LUFS (+-1): -14.04
+CHECK OK  true peak <= -1 dBTP: -5.98
+CHECK OK  movimiento: frames casi quietos < 25%: 16.7
+CHECK OK  color (no blanco y negro): 0.554
+CHECK OK  toma minima >= 0.4 s: 0.767
+CHECK OK  cortes en beat (+-1 frame): 0.48
+CHECK OK  gancho 0.5-1 s: 0.9
+CHECK OK  flash solo en el drop (<=1): 1
+CHECK OK  drop de la música = corte del reveal (+-0.12 s): -0.107
+CHECK OK  loop de audio parejo (inicio vs final, +-3 dB): -2.4
+CHECK OK  sin fade: final >= drop -4 dB: 3.6
+CHECK OK  tomas con exposicion corregida: {}
+VERIFICACION OK
+LISTO ../out/edit.mp4 (15.79 s, color calido)
