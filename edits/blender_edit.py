@@ -962,33 +962,33 @@ for m in bpy.data.materials:
 # se vuelven metal pulido (conservan su color); la llanta (negra/blanca, sin saturación) no cambia.
 _RT = OVR.get("rin_tono") or {}
 for m in bpy.data.materials:
-    p_ = bsdf(m) if _RT else None
-    if not (p_ and (m.name in _RT["mats"] or m.name.split(".0")[0] in _RT["mats"]) and p_.inputs["Base Color"].is_linked):
+    _rt_p = bsdf(m) if _RT else None
+    if not (_rt_p and (m.name in _RT["mats"] or m.name.split(".0")[0] in _RT["mats"]) and _rt_p.inputs["Base Color"].is_linked):
         continue
-    nt = m.node_tree; L_ = nt.links.new
-    sep = nt.nodes.new("ShaderNodeSeparateColor"); sep.mode = "HSV"
-    L_(p_.inputs["Base Color"].links[0].from_socket, sep.inputs["Color"])
-    h0, h1 = _RT.get("hue", (0.02, 0.12))
-    def _op(op, a, b):
-        n = nt.nodes.new("ShaderNodeMath"); n.operation = op
+    _rt_nt = m.node_tree; _rt_L = _rt_nt.links.new
+    _rt_sep = _rt_nt.nodes.new("ShaderNodeSeparateColor"); _rt_sep.mode = "HSV"
+    _rt_L(_rt_p.inputs["Base Color"].links[0].from_socket, _rt_sep.inputs["Color"])
+    _rt_h0, _rt_h1 = _RT.get("hue", (0.02, 0.12))
+    def _rt_op(op, a, b):
+        n = _rt_nt.nodes.new("ShaderNodeMath"); n.operation = op
         for i, v in enumerate((a, b)):
             if isinstance(v, (int, float)):
                 n.inputs[i].default_value = v
             else:
-                L_(v, n.inputs[i])
+                _rt_L(v, n.inputs[i])
         return n.outputs[0]
-    mask = _op("MULTIPLY", _op("MULTIPLY", _op("GREATER_THAN", sep.outputs[0], h0), _op("LESS_THAN", sep.outputs[0], h1)),
-               _op("GREATER_THAN", sep.outputs[1], _RT.get("sat_min", 0.4)))
-    for k_, v_ in (("Metallic", _RT.get("metal", 1.0)), ("Roughness", _RT.get("rough", 0.18))):
-        mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "FLOAT"
-        L_(mask, mx.inputs["Factor"])
-        if p_.inputs[k_].is_linked:
-            src = p_.inputs[k_].links[0].from_socket; nt.links.remove(p_.inputs[k_].links[0]); L_(src, mx.inputs["A"])
+    _rt_mask = _rt_op("MULTIPLY", _rt_op("MULTIPLY", _rt_op("GREATER_THAN", _rt_sep.outputs[0], _rt_h0), _rt_op("LESS_THAN", _rt_sep.outputs[0], _rt_h1)),
+               _rt_op("GREATER_THAN", _rt_sep.outputs[1], _RT.get("sat_min", 0.4)))
+    for _rt_k, _rt_v in (("Metallic", _RT.get("metal", 1.0)), ("Roughness", _RT.get("rough", 0.18))):
+        _rt_mx = _rt_nt.nodes.new("ShaderNodeMix"); _rt_mx.data_type = "FLOAT"
+        _rt_L(_rt_mask, _rt_mx.inputs["Factor"])
+        if _rt_p.inputs[_rt_k].is_linked:
+            _rt_src = _rt_p.inputs[_rt_k].links[0].from_socket; _rt_nt.links.remove(_rt_p.inputs[_rt_k].links[0]); _rt_L(_rt_src, _rt_mx.inputs["A"])
         else:
-            mx.inputs["A"].default_value = p_.inputs[k_].default_value
-        mx.inputs["B"].default_value = v_
-        L_(mx.outputs["Result"], p_.inputs[k_])
-    print("RIN tono:", m.name, (h0, h1))
+            _rt_mx.inputs["A"].default_value = _rt_p.inputs[_rt_k].default_value
+        _rt_mx.inputs["B"].default_value = _rt_v
+        _rt_L(_rt_mx.outputs["Result"], _rt_p.inputs[_rt_k])
+    print("RIN tono:", m.name, (_rt_h0, _rt_h1))
 
 for o in meshes(objs):
     if any(sl.material and sl.material.name in pintura for sl in o.material_slots):
