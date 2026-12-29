@@ -1408,7 +1408,32 @@
    "caredit",
    "shorts"
   ],
-  "nota": "27-dic-2026 (revision-20261227-0400): carrocería y ojos de ángel bien, pero el rin cromado sale ondulado/deformado con birlos azules y la calavera salmón con panel blanco. Falta rin_acabado y mica_roja"
+  "nota": "27-dic-2026 (revision-20261227-0400): carrocería y ojos de ángel bien, pero el rin cromado sale ondulado/deformado con birlos azules y la calavera salmón con panel blanco. Falta rin_acabado y mica_roja | 29-dic-2026: dump (revisar_modelos 52523126201): rin = BMWE36_felgen + wheel_19a (tex, birlos azules) -> rin_acabado plata satinado; calavera = E36_lights.001_tail (emis) + mica BMWE36_signal_L.003 (tex) -> calavera 2.0 + mica_roja_on 0.2 (falta still)",
+  "mats": {
+   "calavera": [
+    "E36_lights.001_tail"
+   ],
+   "mica_roja_on": [
+    "BMWE36_signal_L.003"
+   ],
+   "fuerza": {
+    "calavera": 2.0,
+    "mica_roja_on": 0.2
+   },
+   "rin_acabado": {
+    "mats": [
+     "BMWE36_felgen",
+     "wheel_19a"
+    ],
+    "color": [
+     0.5,
+     0.5,
+     0.52
+    ],
+    "metal": 1.0,
+    "rough": 0.32
+   }
+  }
  },
  {
   "frente": "auto",
