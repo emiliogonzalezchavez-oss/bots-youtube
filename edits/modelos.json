@@ -1673,7 +1673,20 @@
    "caredit",
    "shorts"
   ],
-  "nota": "28-dic-2026 (revision-20261228-1456): rin + Pirelli muy reales, pero coche NEGRO muy oscuro en reveal y calaveras/faros = paneles BLANCOS planos (sin rojo) -> faltan mats de luces (dump) antes de usarlo"
+  "nota": "28-dic-2026 (revision-20261228-1456): rin + Pirelli muy reales, pero coche NEGRO muy oscuro en reveal y calaveras/faros = paneles BLANCOS planos (sin rojo) -> faltan mats de luces (dump) antes de usarlo | dump 29-dic: mismo esquema que C8 LB (LightA atlas + red_glass atrás en x+, x+ = atrás) -> mats + girar, probando stills",
+  "mats": {
+   "faro_calavera_tex": [
+    "cChevrolet_CorvetteStingrayTNR2_2020LightA_Material1"
+   ],
+   "mica_roja_on": [
+    "red_glass"
+   ],
+   "fuerza": {
+    "faro_calavera_tex": 1.5,
+    "mica_roja_on": 0.3
+   }
+  },
+  "girar": true
  },
  {
   "frente": "auto",
@@ -1712,9 +1725,101 @@
    "caredit",
    "shorts"
   ],
-  "nota": "28-dic-2026 (revision-20261228-1456): muy real (pintura roja glossy, faro LED con proyector, widebody LB con remaches, rin multi-rayo con labio naranja + Toyo), pero calaveras SALMÓN planas (RearLights1Mtl rojo transparente + atlas Lights1Mtl) -> probando faro_calavera_tex + mica_roja_on 0.2 | 28-dic-2026: LISTO (revision-20261228-1616): calaveras ROJO real con tiras LED (ya no salmón), faro ahumado real pero sin encender -> evitar faro_on (probado plan.py 30/30 OK, gancho calavera_on)",
+  "nota": "28-dic-2026 (revision-20261228-1456): muy real (pintura roja glossy, faro LED con proyector, widebody LB con remaches, rin multi-rayo con labio naranja + Toyo), pero calaveras SALMÓN planas (RearLights1Mtl rojo transparente + atlas Lights1Mtl) -> probando faro_calavera_tex + mica_roja_on 0.2 | 28-dic-2026: LISTO (revision-20261228-1616): calaveras ROJO real con tiras LED (ya no salmón), faro ahumado real pero sin encender -> evitar faro_on (probado plan.py 30/30 OK, gancho calavera_on) | 29-dic-2026: edit 20261229-0103 NO se subió: close-ups 'rueda' enseñan el barril del rin como cilindro NARANJA plano con rayos negros hundidos (se ve falso); retocar 52423016280 cambia 1->frente34, 5->perfil, 13->trasera",
   "evitar": [
    "faro_on"
   ]
+ },
+ {
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "uid": "9ceead2c7b30414590a9d86d6e93d246",
+  "nombre": "Chevrolet Corvette C8 Liberty Walk",
+  "titulo": "2020 Chevrolet Corvette C8 LB★Silhouette WORKS",
+  "autor": "Ddiaz Design",
+  "licencia": "CC BY 4.0",
+  "jdm": false,
+  "tags": [
+   "corvette",
+   "c8",
+   "libertywalk",
+   "lbworks",
+   "caredit",
+   "shorts"
+  ],
+  "girar": true,
+  "revisar_luces": true,
+  "nota": "29-dic-2026 (revision-20261229-0158): MUY real (rojo glossy, rin 5 rayos + Pirelli + caliper rojo, alerón LB), pero el reveal sale por ATRÁS (-> girar) y calaveras = paneles BLANCOS planos (faltan mats de luces: dump revisar_modelos 52429456068) | dump 29-dic: LightA atlas (emis 4) + red_glass en x+1.85..+2.23 z 0.75-0.88 (= mica de calavera atrás; x+ es atrás) -> mats como Aventador LB",
+  "mats": {
+   "faro_calavera_tex": [
+    "cChevrolet_CorvetteStingrayTNR3_2020LightA_Material1"
+   ],
+   "mica_roja_on": [
+    "red_glass"
+   ],
+   "fuerza": {
+    "faro_calavera_tex": 1.5,
+    "mica_roja_on": 0.3
+   }
+  }
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "uid": "396a7f52688544439938a5f2d6ecdb81",
+  "nombre": "Mazda MX-5 Rocket Bunny",
+  "titulo": "Mazda-miata-rocket-bunny",
+  "autor": "lukas.ohmer",
+  "licencia": "CC BY 4.0",
+  "jdm": true,
+  "tags": [
+   "mazda",
+   "miata",
+   "rocketbunny"
+  ],
+  "rechazado": true,
+  "nota": "29-dic-2026 (revision-20261229-0158): RECHAZADO: pintura amarilla facetada low-poly, rin de caricatura gris plano, calaveras grises planas"
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "uid": "3e27164c455646ec8c2ed8039963661c",
+  "nombre": "Nissan GT-R R35 Rocket Bunny",
+  "titulo": "nissan_gt-r35_rocket_bunny",
+  "autor": "Harlan9962",
+  "licencia": "CC BY 4.0",
+  "jdm": true,
+  "tags": [
+   "nissan",
+   "gtr",
+   "r35",
+   "rocketbunny"
+  ],
+  "rechazado": true,
+  "nota": "29-dic-2026 (revision-20261229-0158): RECHAZADO: carrocería gris con facetas/triángulos de sombreado visibles (reveal y trasera), calaveras oscuras; rin TE37 + Brembo sí se ven reales"
  }
 ]
