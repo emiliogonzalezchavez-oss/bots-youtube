@@ -1537,7 +1537,8 @@
   "evitar": [
    "faro_on",
    "faro"
-  ]
+  ],
+  "usado": true
  },
  {
   "frente": "auto",
