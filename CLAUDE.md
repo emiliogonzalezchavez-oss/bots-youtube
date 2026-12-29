@@ -244,7 +244,7 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   Mustang Drift (edits.yml 52297180238) tarda ~5.5 h (91 pedazos). El retoque del Civic (retocar 52298099617, pendiente detrás) lo CANCELA el cron de 18:17 si sigue pendiente:
   si salió cancelado, relanzar retocar.yml base_run 52149718092 cambios {"6": "frente34"} (el montaje ya usa el grade calido automático).
 - Revisión 28-dic-2026 (noche): 20261228-1835 (Mustang GT Drift Spec 0312ea78) pasó todo -> SUBIDO https://youtube.com/shorts/QV77OqFIaV4 ("usado": true). 20261229-0103 (Audi RS5 LB f2bc62d0, edits.yml 52339639628)
-  pasó verificar_edit pero NO se subió: close-ups "rueda" (tomas 1,5,13) = barril del rin como cilindro NARANJA plano con rayos negros hundidos (falso) -> retocar.yml 52430003623 (1->frente34, 5->perfil, 13->trasera).
+  pasó verificar_edit pero NO se subió: close-ups "rueda" (tomas 1,5,13) = barril del rin como cilindro NARANJA plano con rayos negros hundidos (falso) -> retocar.yml 52434728069 (1->frente34, 5->perfil, 13->perfil; el 52430003623 falló en plan: 13->trasera quedaba junto a otra trasera, validar tomas vecinas ANTES de lanzar).
   Retoque Civic relanzado (retocar 52418918371). OJO: el cron de edits.yml dispara con HORAS de retraso (01:57 UTC) y CANCELA el retocar pendiente (pasó con el del Audi 52423016280):
   después de lanzar un retocar, revisar que no salió "cancelled" y relanzarlo (eso cancela el edits.yml pendiente, que sin coches listos iba a fallar igual).
   Stills revision-20261229-0158: Corvette C8 LB 9ceead2c (Ddiaz Design, TNR) muy real pero reveal por atrás (girar) y calaveras blancas -> dump: LightA atlas + red_glass (mica atrás, x+) -> mats como
