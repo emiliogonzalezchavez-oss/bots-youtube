@@ -256,3 +256,11 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   calaveras ya rojas pero sigue bloqueado (negro casi invisible + pieza blanca arrugada en la toma lateral, como 720S). Listos tras esto: Audi RS5 LB (retoque) y C8 LB -> faltan coches (meta >= 4).
   Lanzado edits.yml 52439251251 (C8 LB, pendiente detrás del retoque Audi 52434728069). Stills de candidatos nuevos (busquedas/20261227-1506): Urus SDC Carbone 647849f2, Teal Widebody Drift Coupe 31c0f68f,
   GT-R LB 2019 c13c252f en revisar_modelos 52439298290 (FALTA mirarlos y darlos de alta).
+- Revisión 29-dic-2026 (mañana): 20261229-1030 (Corvette C8 LB 9ceead2c, edits.yml 52439251251) pasó verificar_edit y revisión de cerca (chevrons LED rojos, rin 5 rayos + Pirelli, rojo glossy) -> SUBIDO
+  https://youtube.com/shorts/0KEGa1uCUMw ("usado": true). 20261229-0415-retoque (Audi RS5 LB f2bc62d0) NO se subió: el barril NARANJA plano del rin sale en TODAS las tomas (linea/perfil/frente34), no solo "rueda"
+  -> retocar no sirve; Audi con revisar_luces. Dump: rin + llanta = UNA textura (Meshpart1Mtl) -> rin_acabado pintaría la llanta. Nuevo `mats.rin_tono` {mats, hue [0.02,0.12], sat_min, metal, rough}:
+  solo los pixeles de ese tono se vuelven metal pulido (probado con bpy 4.2 en la sesión: zona naranja cambia, zona blanca igual). OJO: el código de blender_edit.py corre a nivel de MÓDULO:
+  una variable "mx" pisó el bbox global (AttributeError 'ShaderNodeMix' has no 'x') -> en bloques nuevos usar SIEMPRE prefijo (_rt_*). Still del Audi con rin_tono: revisar_modelos 52532218667.
+  E36 Street 13d0a12e LISTO (revision-20261229-1401: rin_acabado plata en BMWE36_felgen+wheel_19a, ojos de ángel; calavera salmón -> evitar calavera_on,calavera; plan.py 30/30, gancho faro_on);
+  renderizando edits.yml 52537198784. Rechazados: Urus SDC (rin facetado), Teal drift (low-poly), GT-R LB 2019 c13c252f (faros paneles blancos), Tacoma Pikes Peak (logos de marcas). Con revisar_luces:
+  GT-R R35 Aimgain dc1e3634 (calaveras blancas, llanta beige) y S15 LB 879d88a3 (stills NEGROS: coche no aparece, W=3.19 = piezas sueltas). Pocos coches listos: solo E36 (+ Audi si rin_tono sale bien).
