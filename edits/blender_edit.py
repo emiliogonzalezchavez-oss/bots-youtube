@@ -957,6 +957,39 @@ for m in bpy.data.materials:
         color_fijo(bsdf(m), _RA.get("color", (0.16, 0.16, 0.17)), _RA.get("metal", 1.0), _RA.get("rough", 0.28)); rines.add(m.name)
         print("RIN acabado:", m.name)
 
+# 29-dic-2026: barril del rin pintado en una textura que comparte con la llanta (Audi RS5 LB: naranja PLANO, sin reflejos).
+# "rin_tono": {"mats": [...], "hue": [min, max], "sat_min": 0.4, "metal": 1.0, "rough": 0.18} -> solo los pixeles de ese tono
+# se vuelven metal pulido (conservan su color); la llanta (negra/blanca, sin saturación) no cambia.
+_RT = OVR.get("rin_tono") or {}
+for m in bpy.data.materials:
+    p_ = bsdf(m) if _RT else None
+    if not (p_ and (m.name in _RT["mats"] or m.name.split(".0")[0] in _RT["mats"]) and p_.inputs["Base Color"].is_linked):
+        continue
+    nt = m.node_tree; L_ = nt.links.new
+    sep = nt.nodes.new("ShaderNodeSeparateColor"); sep.mode = "HSV"
+    L_(p_.inputs["Base Color"].links[0].from_socket, sep.inputs["Color"])
+    h0, h1 = _RT.get("hue", (0.02, 0.12))
+    def _op(op, a, b):
+        n = nt.nodes.new("ShaderNodeMath"); n.operation = op
+        for i, v in enumerate((a, b)):
+            if isinstance(v, (int, float)):
+                n.inputs[i].default_value = v
+            else:
+                L_(v, n.inputs[i])
+        return n.outputs[0]
+    mask = _op("MULTIPLY", _op("MULTIPLY", _op("GREATER_THAN", sep.outputs[0], h0), _op("LESS_THAN", sep.outputs[0], h1)),
+               _op("GREATER_THAN", sep.outputs[1], _RT.get("sat_min", 0.4)))
+    for k_, v_ in (("Metallic", _RT.get("metal", 1.0)), ("Roughness", _RT.get("rough", 0.18))):
+        mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "FLOAT"
+        L_(mask, mx.inputs["Factor"])
+        if p_.inputs[k_].is_linked:
+            src = p_.inputs[k_].links[0].from_socket; nt.links.remove(p_.inputs[k_].links[0]); L_(src, mx.inputs["A"])
+        else:
+            mx.inputs["A"].default_value = p_.inputs[k_].default_value
+        mx.inputs["B"].default_value = v_
+        L_(mx.outputs["Result"], p_.inputs[k_])
+    print("RIN tono:", m.name, (h0, h1))
+
 for o in meshes(objs):
     if any(sl.material and sl.material.name in pintura for sl in o.material_slots):
         for pg in o.data.polygons:
