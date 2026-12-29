@@ -1,0 +1,21 @@
+EXPOSICION {"calavera_on_0": {"mediana": 75.0, "gamma": 1.0, "p95": 206.0, "quemado_pct": 0.072}, "frente34_1": {"mediana": 67.0, "gamma": 1.0, "p95": 189.0, "quemado_pct": 0.03}, "faro_2": {"mediana": 52.0, "gamma": 1.0, "p95": 195.0, "quemado_pct": 0.2}, "linea_3": {"mediana": 70.0, "gamma": 1.0, "p95": 196.0, "quemado_pct": 0.127}, "reveal34_4": {"mediana": 42.0, "gamma": 1.0, "p95": 192.0, "quemado_pct": 0.041}, "perfil_5": {"mediana": 69.0, "gamma": 1.0, "p95": 199.0, "quemado_pct": 0.004}, "orbita90_6": {"mediana": 44.0, "gamma": 1.0, "p95": 176.0, "quemado_pct": 0.037}, "calavera_7": {"mediana": 72.0, "gamma": 1.0, "p95": 198.0, "quemado_pct": 0.147}, "cenital_gira_8": {"mediana": 22.0, "gamma": 1.0, "p95": 188.0, "quemado_pct": 0.037}, "linea_9": {"mediana": 72.0, "gamma": 1.0, "p95": 202.0, "quemado_pct": 0.035}, "frente34_10": {"mediana": 68.0, "gamma": 1.0, "p95": 189.0, "quemado_pct": 0.03}, "faro_11": {"mediana": 135.0, "gamma": 1.0, "p95": 228.0, "quemado_pct": 1.89}, "frente_12": {"mediana": 57.0, "gamma": 1.0, "p95": 200.0, "quemado_pct": 0.158}, "perfil_13": {"mediana": 59.0, "gamma": 1.0, "p95": 191.0, "quemado_pct": 0.062}, "trasera_14": {"mediana": 69.0, "gamma": 1.0, "p95": 204.0, "quemado_pct": 0.35}, "calavera_15": {"mediana": 82.0, "gamma": 1.0, "p95": 235.0, "quemado_pct": 0.13}, "perfil_16": {"mediana": 52.0, "gamma": 1.0, "p95": 186.0, "quemado_pct": 0.051}, "linea_17": {"mediana": 61.0, "gamma": 1.0, "p95": 198.0, "quemado_pct": 0.178}, "calavera_on_18": {"mediana": 77.0, "gamma": 1.0, "p95": 206.0, "quemado_pct": 0.073}}
+AUDIO original: I=-4.49 LUFS TP=2.46 dBTP LRA=3.2
+CHECK OK  duracion 15-20 s: 15.8
+CHECK OK  frame 0 no blanco/negro y con detalle: media 57 std 51 alto 198
+CHECK OK  sin frames blancos fuera del flash: []
+CHECK OK  sin frames negros: []
+CHECK OK  loop: ultimo frame = frame 0: 2.03
+CHECK OK  audio -14 LUFS (+-1): -14.04
+CHECK OK  true peak <= -1 dBTP: -5.98
+CHECK OK  movimiento: frames casi quietos < 25%: 16.9
+CHECK OK  color (no blanco y negro): 0.74
+CHECK OK  toma minima >= 0.4 s: 0.4
+CHECK OK  cortes en beat (+-1 frame): 0.48
+CHECK OK  gancho 0.5-1 s: 0.9
+CHECK OK  flash solo en el drop (<=1): 1
+CHECK OK  drop de la música = corte del reveal (+-0.12 s): -0.107
+CHECK OK  loop de audio parejo (inicio vs final, +-3 dB): -2.4
+CHECK OK  sin fade: final >= drop -4 dB: 3.6
+CHECK OK  tomas con exposicion corregida: {}
+VERIFICACION OK
+LISTO ../out/edit.mp4 (15.79 s, color calido)
