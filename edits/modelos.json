@@ -1726,10 +1726,11 @@
    "caredit",
    "shorts"
   ],
-  "nota": "28-dic-2026 (revision-20261228-1456): muy real (pintura roja glossy, faro LED con proyector, widebody LB con remaches, rin multi-rayo con labio naranja + Toyo), pero calaveras SALMÓN planas (RearLights1Mtl rojo transparente + atlas Lights1Mtl) -> probando faro_calavera_tex + mica_roja_on 0.2 | 28-dic-2026: LISTO (revision-20261228-1616): calaveras ROJO real con tiras LED (ya no salmón), faro ahumado real pero sin encender -> evitar faro_on (probado plan.py 30/30 OK, gancho calavera_on) | 29-dic-2026: edit 20261229-0103 NO se subió: close-ups 'rueda' enseñan el barril del rin como cilindro NARANJA plano con rayos negros hundidos (se ve falso); retocar 52423016280 cambia 1->frente34, 5->perfil, 13->trasera",
+  "nota": "28-dic-2026 (revision-20261228-1456): muy real (pintura roja glossy, faro LED con proyector, widebody LB con remaches, rin multi-rayo con labio naranja + Toyo), pero calaveras SALMÓN planas (RearLights1Mtl rojo transparente + atlas Lights1Mtl) -> probando faro_calavera_tex + mica_roja_on 0.2 | 28-dic-2026: LISTO (revision-20261228-1616): calaveras ROJO real con tiras LED (ya no salmón), faro ahumado real pero sin encender -> evitar faro_on (probado plan.py 30/30 OK, gancho calavera_on) | 29-dic-2026: edit 20261229-0103 NO se subió: close-ups 'rueda' enseñan el barril del rin como cilindro NARANJA plano con rayos negros hundidos (se ve falso); retocar 52423016280 cambia 1->frente34, 5->perfil, 13->trasera | 29-dic-2026: retoque 20261229-0415-retoque NO se subió: el barril NARANJA plano del rin + rayos negros hundidos sale en TODAS las tomas linea/perfil/frente34 (no solo rueda) -> problema del coche: revisar_luces hasta arreglar el rin (dump revisar_modelos 52523126201 -> rin_acabado en el material del barril)",
   "evitar": [
    "faro_on"
-  ]
+  ],
+  "revisar_luces": true
  },
  {
   "frente": "auto",
@@ -1772,7 +1773,8 @@
   },
   "evitar": [
    "faro_on"
-  ]
+  ],
+  "usado": true
  },
  {
   "frente": "auto",
@@ -1824,5 +1826,68 @@
   ],
   "rechazado": true,
   "nota": "29-dic-2026 (revision-20261229-0158): RECHAZADO: carrocería gris con facetas/triángulos de sombreado visibles (reveal y trasera), calaveras oscuras; rin TE37 + Brembo sí se ven reales"
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "licencia": "CC BY 4.0",
+  "rechazado": true,
+  "uid": "31c0f68f6e754cbf915a42ee89df2838",
+  "nombre": "Teal Widebody Drift Coupe",
+  "titulo": "Teal Widebody Drift Coupe",
+  "autor": "Kitso_3d",
+  "jdm": true,
+  "tags": [],
+  "nota": "29-dic-2026 (revision-20261229-0427): RECHAZADO: llanta y labio low-poly facetados, livery de caricatura"
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "licencia": "CC BY 4.0",
+  "rechazado": true,
+  "uid": "c13c252fe1204eb7be06afc703c3e678",
+  "nombre": "Nissan GT-R Liberty Walk 2019",
+  "titulo": "Nissan GTR Liberty Walk 2019",
+  "autor": "David_Holiday",
+  "jdm": true,
+  "tags": [],
+  "nota": "29-dic-2026 (revision-20261229-0427): RECHAZADO: pintura mate tipo plástico, faros = paneles BLANCOS planos, calaveras discos planos"
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "licencia": "CC BY 4.0",
+  "rechazado": true,
+  "uid": "647849f2b10e42a39365a0f572968f5e",
+  "nombre": "Lamborghini Urus SDC Carbone",
+  "titulo": "( FREE ) Lamborghini Urus - SDC Carbone Edition",
+  "autor": "SDC PERFORMANCE™️",
+  "jdm": false,
+  "tags": [],
+  "nota": "29-dic-2026 (revision-20261229-0427): RECHAZADO: rin de placas grises facetadas (low-poly), faros/calaveras blancos planos, coche negro casi invisible"
  }
 ]
