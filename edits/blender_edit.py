@@ -988,7 +988,7 @@ for m in bpy.data.materials:
             _rt_mx.inputs["A"].default_value = _rt_p.inputs[_rt_k].default_value
         _rt_mx.inputs["B"].default_value = _rt_v
         _rt_L(_rt_mx.outputs["Result"], _rt_p.inputs[_rt_k])
-    print("RIN tono:", m.name, (_rt_h0, _rt_h1))
+    print("DEBUGMAT RIN tono:", m.name, (_rt_h0, _rt_h1), "rough", _rt_p.inputs["Roughness"].is_linked)
 
 for o in meshes(objs):
     if any(sl.material and sl.material.name in pintura for sl in o.material_slots):

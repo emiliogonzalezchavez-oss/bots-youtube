@@ -264,3 +264,5 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   E36 Street 13d0a12e LISTO (revision-20261229-1401: rin_acabado plata en BMWE36_felgen+wheel_19a, ojos de ángel; calavera salmón -> evitar calavera_on,calavera; plan.py 30/30, gancho faro_on);
   renderizando edits.yml 52537198784. Rechazados: Urus SDC (rin facetado), Teal drift (low-poly), GT-R LB 2019 c13c252f (faros paneles blancos), Tacoma Pikes Peak (logos de marcas). Con revisar_luces:
   GT-R R35 Aimgain dc1e3634 (calaveras blancas, llanta beige) y S15 LB 879d88a3 (stills NEGROS: coche no aparece, W=3.19 = piezas sueltas). Pocos coches listos: solo E36 (+ Audi si rin_tono sale bien).
+  Audi con rin_tono (Meshpart1Mtl y luego + ChromeAndMetal2Mtl, revision-20261229-1422 / -1447): el barril SIGUE naranja mate -> no se sabe aún si el bloque no se aplica o si otro
+  paso pisa el material después (p. ej. el de "chrome"); el print ahora es "DEBUGMAT RIN tono" para verlo en el log de revisar_modelos. Audi sigue con revisar_luces.
