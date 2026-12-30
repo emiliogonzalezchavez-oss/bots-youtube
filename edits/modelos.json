@@ -2006,5 +2006,68 @@
   "jdm": false,
   "rechazado": true,
   "nota": "29-dic-2026 (revision-20261229-1355): RECHAZADO: livery de logos grandes de marcas reales (Pennzoil, Hot Wheels, SolidWorks), textura pixeleada, faros paneles blancos planos"
+ },
+ {
+  "frente": "auto",
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "licencia": "CC BY 4.0",
+  "tags": [],
+  "aprobado": false,
+  "uid": "be709498733f4624b75a24852fff085a",
+  "nombre": "Nissan GT-R Liberty Walk Silver Blue",
+  "titulo": "Nissan-GT-R Liberty Walk Silver and Blue",
+  "autor": "David_Holiday",
+  "jdm": true,
+  "rechazado": true,
+  "nota": "30-dic-2026 (revision-20261230-0148): RECHAZADO: pintura lila mate tipo arcilla (sin textura ni brillo), calaveras discos rojos planos"
+ },
+ {
+  "frente": "auto",
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "licencia": "CC BY 4.0",
+  "tags": [],
+  "aprobado": false,
+  "uid": "74ace74e4ceb44babf4deedd282fc277",
+  "nombre": "Mazda Autozam AZ-1 LBWK",
+  "titulo": "Mazda Autozam AZ-1 LBWK",
+  "autor": "zhe_kan",
+  "jdm": true,
+  "rechazado": true,
+  "nota": "30-dic-2026 (revision-20261230-0148): RECHAZADO: logos grandes de marcas reales (Toyo Tires, Liberty Walk, Mini GT), faros y calaveras = discos blancos planos, low-poly (51k)"
+ },
+ {
+  "frente": "auto",
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "licencia": "CC BY 4.0",
+  "tags": [],
+  "aprobado": true,
+  "uid": "09ab93d83831456a9607b392e4a5104a",
+  "nombre": "Ford Anglia Rally",
+  "titulo": "Custom Ford Anglia Station Wagon Rally Car",
+  "autor": "BlackDeathSS",
+  "jdm": false,
+  "revisar_luces": true,
+  "nota": "30-dic-2026 (revision-20261230-0148): muy real (cobre glossy, franjas, Pirelli), 616k caras; faro = disco blanco plano, calavera_on oscura sin luz, rueda = rin negro invisible -> falta dump (rin_acabado, mats de luces)"
  }
 ]
