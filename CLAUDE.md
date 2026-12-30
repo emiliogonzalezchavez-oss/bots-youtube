@@ -271,3 +271,8 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   5 -> cenital, 7 -> linea, 11 -> perfil, 13 -> empuje (validado: sin nombres iguales seguidos ni 2 abiertas seguidas, máx 4 por tipo). edits.yml 52547841069/52602439908/52639239511
   fallaron "no quedan coches MODIFICADOS sin usar" (solo E36 listo). Stills: Audi rin_tono con log DEBUGMAT + GT-R LB be709498, Anglia rally 09ab93d8, AZ-1 LBWK 74ace74e (revisar_modelos 52648337254);
   dump GT-R Aimgain (52648403151).
+- Coches 30-dic-2026: Audi RS5 LB: el barril naranja NO estaba en ninguna textura (DEBUGMAT pix: 0-0.3% de pixeles naranjas): es la PINTURA (Paint1Mtl, malla de la carrocería)
+  -> rin_tono no servía; nuevo mats.barril_pintura (caras de pintura dentro del cilindro de cada rueda -> metal; probado con bpy 5.1 sintético). GT-R Aimgain: llanta beige manchada =
+  brake dust (polvo_rin 0.7) sobre un material "Wheel1A" que trae rin+llanta -> mats.polvo_rin 0.08; con girar + faro_calavera_tex las calaveras salen aros rojos reales.
+  rin_acabado/rin_tono: "Material" agarraba también Material.001..006 (split ".0") -> "=Nombre" = material exacto. Anglia rally 09ab93d8 nuevo (muy real; mats de luces y rin en prueba).
+  Rechazados GT-R LB be709498 (pintura lila arcilla) y AZ-1 LBWK 74ace74e (logos reales, luces planas). FETCH_HEAD cambia con cada pull: leer renders con origin/renders.
