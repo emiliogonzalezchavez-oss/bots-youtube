@@ -1951,6 +1951,47 @@ t = SHOT["name"]
 VEL = SHOT.get("vel", 22.0)
 manejo = t.startswith("manejo") or t == "rueda_gira"
 ruedas_reales()
+# 30-dic-2026 (Audi RS5 LB): el barril del rin es parte de la malla de la CARROCERÍA con el material de pintura -> se veía como
+# cilindro naranja mate. "barril_pintura": {"color", "metal", "rough"} pasa a un metal las caras de pintura que quedan DENTRO del
+# cilindro de cada rueda (radio 0.93 R, ancho de la llanta). Cilindros por cuadrante con los vértices de RUEDAS (un objeto puede tener 2 ruedas).
+_BP = OVR.get("barril_pintura")
+if _BP and RUEDAS:
+    import numpy as _bp_np
+    _bp_pts = []
+    for _bp_o in RUEDAS:
+        _bp_n = len(_bp_o.data.vertices); _bp_a = _bp_np.empty(_bp_n * 3); _bp_o.data.vertices.foreach_get("co", _bp_a)
+        _bp_M = _bp_np.array(_bp_o.matrix_world); _bp_pts.append(_bp_a.reshape(-1, 3) @ _bp_M[:3, :3].T + _bp_M[:3, 3])
+    _bp_pts = _bp_np.concatenate(_bp_pts)
+    _bp_cx = float(_bp_np.median(_bp_pts[:, 0]))
+    _bp_cil = []
+    for _bp_sx in (-1, 1):
+        for _bp_sy in (-1, 1):
+            _bp_q = _bp_pts[((_bp_pts[:, 0] - _bp_cx) * _bp_sx > 0) & (_bp_pts[:, 1] * _bp_sy > 0)]
+            if len(_bp_q) < 30:
+                continue
+            _bp_lo, _bp_hi = _bp_np.percentile(_bp_q, 0.5, axis=0), _bp_np.percentile(_bp_q, 99.5, axis=0)
+            _bp_cil.append(((_bp_lo + _bp_hi) / 2, (_bp_hi[2] - _bp_lo[2]) / 2, (_bp_hi[1] - _bp_lo[1]) / 2))
+    _bp_mat = bpy.data.materials.new("Barril_rin"); _bp_mat.use_nodes = True
+    color_fijo(bsdf(_bp_mat), _BP.get("color", (0.75, 0.75, 0.77)), _BP.get("metal", 1.0), _BP.get("rough", 0.12))
+    _bp_tot = 0
+    for _bp_o in meshes(objs):
+        _bp_slots = [i for i, sl in enumerate(_bp_o.material_slots) if sl.material and sl.material.name in pintura]
+        if not _bp_slots or not _bp_o.data.polygons:
+            continue
+        _bp_np_ = len(_bp_o.data.polygons)
+        _bp_c = _bp_np.empty(_bp_np_ * 3); _bp_o.data.polygons.foreach_get("center", _bp_c)
+        _bp_M = _bp_np.array(_bp_o.matrix_world); _bp_c = _bp_c.reshape(-1, 3) @ _bp_M[:3, :3].T + _bp_M[:3, 3]
+        _bp_mi = _bp_np.empty(_bp_np_, dtype=_bp_np.int32); _bp_o.data.polygons.foreach_get("material_index", _bp_mi)
+        _bp_sel = _bp_np.zeros(_bp_np_, dtype=bool)
+        for _bp_cc, _bp_R, _bp_hw in _bp_cil:
+            _bp_sel |= (((_bp_c[:, 0] - _bp_cc[0]) ** 2 + (_bp_c[:, 2] - _bp_cc[2]) ** 2) < (0.93 * _bp_R) ** 2) & (_bp_np.abs(_bp_c[:, 1] - _bp_cc[1]) < _bp_hw + 0.02)
+        _bp_sel &= _bp_np.isin(_bp_mi, _bp_slots)
+        if _bp_sel.any():
+            _bp_o.data.materials.append(_bp_mat)
+            _bp_mi[_bp_sel] = len(_bp_o.data.materials) - 1
+            _bp_o.data.polygons.foreach_set("material_index", _bp_mi); _bp_o.data.update()
+            _bp_tot += int(_bp_sel.sum())
+    print("BARRIL pintura -> metal:", _bp_tot, "caras |", len(_bp_cil), "ruedas", [(tuple(_bp_np.round(c, 2)), round(float(r), 2)) for c, r, _ in _bp_cil])
 RPS = SHOT.get("rueda_rps", 0.0)
 if RPS:
     girar_lento(RPS)            # 0.3-0.5 vueltas/s y SIN motion blur en las ruedas

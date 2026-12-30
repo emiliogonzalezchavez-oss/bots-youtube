@@ -1745,18 +1745,14 @@
     "faro_calavera_tex": 1.5,
     "mica_roja_on": 0.2
    },
-   "rin_tono": {
-    "mats": [
-     "Meshpart1Mtl",
-     "ChromeAndMetal2Mtl"
+   "barril_pintura": {
+    "color": [
+     0.72,
+     0.72,
+     0.74
     ],
-    "hue": [
-     0.02,
-     0.12
-    ],
-    "sat_min": 0.4,
     "metal": 1.0,
-    "rough": 0.18
+    "rough": 0.15
    }
   },
   "tags": [
@@ -1767,7 +1763,7 @@
    "caredit",
    "shorts"
   ],
-  "nota": "28-dic-2026 (revision-20261228-1456): muy real (pintura roja glossy, faro LED con proyector, widebody LB con remaches, rin multi-rayo con labio naranja + Toyo), pero calaveras SALMÓN planas (RearLights1Mtl rojo transparente + atlas Lights1Mtl) -> probando faro_calavera_tex + mica_roja_on 0.2 | 28-dic-2026: LISTO (revision-20261228-1616): calaveras ROJO real con tiras LED (ya no salmón), faro ahumado real pero sin encender -> evitar faro_on (probado plan.py 30/30 OK, gancho calavera_on) | 29-dic-2026: edit 20261229-0103 NO se subió: close-ups 'rueda' enseñan el barril del rin como cilindro NARANJA plano con rayos negros hundidos (se ve falso); retocar 52423016280 cambia 1->frente34, 5->perfil, 13->trasera | 29-dic-2026: retoque 20261229-0415-retoque NO se subió: el barril NARANJA plano del rin + rayos negros hundidos sale en TODAS las tomas linea/perfil/frente34 (no solo rueda) -> problema del coche: revisar_luces hasta arreglar el rin (dump revisar_modelos 52523126201 -> rin_acabado en el material del barril) | dump 29-dic: rin+llanta = Meshpart1Mtl (UNA textura) -> rin_acabado pintaría la llanta; nuevo mats.rin_tono (solo pixeles naranjas -> metal pulido, probado con bpy) (falta still) | 29-dic-2026 (revision-20261229-1422): rin_tono en Meshpart1Mtl NO cambió el barril (sigue naranja mate): el barril es ChromeAndMetal2Mtl (tex, rough 1.0, x -2.29..+2.31 z 0.08..0.62) -> agregado a rin_tono (falta still)",
+  "nota": "28-dic-2026 (revision-20261228-1456): muy real (pintura roja glossy, faro LED con proyector, widebody LB con remaches, rin multi-rayo con labio naranja + Toyo), pero calaveras SALMÓN planas (RearLights1Mtl rojo transparente + atlas Lights1Mtl) -> probando faro_calavera_tex + mica_roja_on 0.2 | 28-dic-2026: LISTO (revision-20261228-1616): calaveras ROJO real con tiras LED (ya no salmón), faro ahumado real pero sin encender -> evitar faro_on (probado plan.py 30/30 OK, gancho calavera_on) | 29-dic-2026: edit 20261229-0103 NO se subió: close-ups 'rueda' enseñan el barril del rin como cilindro NARANJA plano con rayos negros hundidos (se ve falso); retocar 52423016280 cambia 1->frente34, 5->perfil, 13->trasera | 29-dic-2026: retoque 20261229-0415-retoque NO se subió: el barril NARANJA plano del rin + rayos negros hundidos sale en TODAS las tomas linea/perfil/frente34 (no solo rueda) -> problema del coche: revisar_luces hasta arreglar el rin (dump revisar_modelos 52523126201 -> rin_acabado en el material del barril) | dump 29-dic: rin+llanta = Meshpart1Mtl (UNA textura) -> rin_acabado pintaría la llanta; nuevo mats.rin_tono (solo pixeles naranjas -> metal pulido, probado con bpy) (falta still) | 29-dic-2026 (revision-20261229-1422): rin_tono en Meshpart1Mtl NO cambió el barril (sigue naranja mate): el barril es ChromeAndMetal2Mtl (tex, rough 1.0, x -2.29..+2.31 z 0.08..0.62) -> agregado a rin_tono (falta still) | 30-dic-2026: DEBUGMAT pix: Meshpart1Mtl 0.3% y ChromeAndMetal2Mtl 0% de pixeles naranjas -> el barril NO está en esas texturas: es la PINTURA (Paint1Mtl rojo, malla de la carrocería) -> rin_tono quitado; nuevo mats.barril_pintura = caras de pintura dentro del cilindro de cada rueda -> metal pulido (falta still)",
   "evitar": [
    "faro_on"
   ],
