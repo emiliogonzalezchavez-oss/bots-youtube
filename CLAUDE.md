@@ -283,3 +283,4 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   Arreglo: rueda sin lado usa un espejo de TiraIzq en -Y (still revision-20261230-1312: rayos ya visibles, antes negro). retocar.yml 52752188780 re-renderiza la toma 3 con el arreglo.
   Audi RS5 LB: no trae ruedas separadas (RUEDAS=[]) y barril_pintura no hacía nada -> ahora usa "mats_rueda" (Meshpart1Mtl): BARRIL 398 caras, pero el barril SIGUE naranja mate
   (no es Paint1Mtl ni textura detectada) -> sigue con revisar_luces. revisar_modelos con variantes=dump fallaba en guardar (sin jpg = commit vacío): ahora sale OK.
+  -> 20261230-1401-retoque (retocar 52752188780) pasó verificar_edit y revisión de cerca -> SUBIDO https://youtube.com/shorts/WASD5GCtZVE (JDM Legends #11, "usado": true). Ya NO queda ningún coche listo.
