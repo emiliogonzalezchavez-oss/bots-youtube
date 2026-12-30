@@ -266,3 +266,8 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   GT-R R35 Aimgain dc1e3634 (calaveras blancas, llanta beige) y S15 LB 879d88a3 (stills NEGROS: coche no aparece, W=3.19 = piezas sueltas). Pocos coches listos: solo E36 (+ Audi si rin_tono sale bien).
   Audi con rin_tono (Meshpart1Mtl y luego + ChromeAndMetal2Mtl, revision-20261229-1422 / -1447): el barril SIGUE naranja mate -> no se sabe aún si el bloque no se aplica o si otro
   paso pisa el material después (p. ej. el de "chrome"); el print ahora es "DEBUGMAT RIN tono" para verlo en el log de revisar_modelos. Audi sigue con revisar_luces.
+- Revisión 29-dic-2026 (noche): 20261229-1955 (BMW E36 Street 13d0a12e, edits.yml 52537198784) pasó verificar_edit pero NO se subió: gancho faro_on y tomas faro = ojos de ángel como
+  donas blancas planas + mancha color piel dentro del faro; close-ups "rueda" = labio del rin facetado y llanta negra invisible. retocar.yml 52647998653: 0,15 -> frente34, 2,14 -> barrido,
+  5 -> cenital, 7 -> linea, 11 -> perfil, 13 -> empuje (validado: sin nombres iguales seguidos ni 2 abiertas seguidas, máx 4 por tipo). edits.yml 52547841069/52602439908/52639239511
+  fallaron "no quedan coches MODIFICADOS sin usar" (solo E36 listo). Stills: Audi rin_tono con log DEBUGMAT + GT-R LB be709498, Anglia rally 09ab93d8, AZ-1 LBWK 74ace74e (revisar_modelos 52648337254);
+  dump GT-R Aimgain (52648403151).
