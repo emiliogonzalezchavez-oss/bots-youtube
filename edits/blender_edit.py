@@ -1847,8 +1847,13 @@ RUEDA = (F - L * 0.2, -Y, Z * 0.27)
 if ESC == "estudio" and SHOT["name"] in ("rueda", "rueda_lenta", "rueda_gira"):
     # 24-dic-2026: la tira de ese lado queda atrás del coche y la rueda delantera (rin negro) salía negra: Camaro x3, Silvia.
     # Softbox propio, arriba y del lado de la cámara: dibuja el borde de los rayos, el labio y las letras de la llanta.
-    _ly = 1 if SHOT.get("lado") == "der" else -1
-    softbox("RellenoRueda", (RUEDA[0] + 0.5, _ly * (Y + 1.9), 1.7), 1.5, 0.8, 150, (RUEDA[0], _ly * Y, RUEDA[2]))
+    if SHOT.get("lado") == "der":
+        softbox("RellenoRueda", (RUEDA[0] + 0.5, Y + 1.9, 1.7), 1.5, 0.8, 150, (RUEDA[0], Y, RUEDA[2]))
+    else:
+        # 30-dic-2026: la rueda del lado -Y (toma "rueda" sin lado) seguía NEGRA (GT-R Aimgain, frames 84-89) con el relleno de 150:
+        # el rin negro glossy solo se ve por reflejos y la del lado +Y (lado der, sí se ve) la dibuja TiraIzq (adelante, 420).
+        # Espejo de TiraIzq en -Y = misma luz que la rueda que sí sale bien.
+        softbox("RellenoRueda", (L * 0.55, -W * 2.2, 1.6), 0.5, 3.2, 420, (0, 0, 0.7))
 
 
 def lerp(a, b, k):
