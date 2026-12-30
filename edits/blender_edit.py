@@ -989,6 +989,27 @@ for m in bpy.data.materials:
         _rt_mx.inputs["B"].default_value = _rt_v
         _rt_L(_rt_mx.outputs["Result"], _rt_p.inputs[_rt_k])
     print("DEBUGMAT RIN tono:", m.name, (_rt_h0, _rt_h1), "rough", _rt_p.inputs["Roughness"].is_linked)
+    try:   # 30-dic-2026: cuántos pixeles de la textura caen en la máscara (en lineal, como los ve el shader)
+        import numpy as _rt_np
+        _rt_src_n = _rt_sep.inputs["Color"].links[0].from_node
+        _rt_img = getattr(_rt_src_n, "image", None)
+        print("DEBUGMAT RIN tono src:", m.name, _rt_src_n.bl_idname, _rt_img.name if _rt_img else None,
+              _rt_img.colorspace_settings.name if _rt_img else None)
+        if _rt_img is not None and _rt_img.size[0] > 0:
+            _rt_px = _rt_np.empty(len(_rt_img.pixels), dtype=_rt_np.float32); _rt_img.pixels.foreach_get(_rt_px)
+            _rt_px = _rt_px.reshape(-1, 4)[::7, :3]
+            if _rt_img.colorspace_settings.name == "sRGB":
+                _rt_px = _rt_np.where(_rt_px <= 0.04045, _rt_px / 12.92, ((_rt_px + 0.055) / 1.055) ** 2.4)
+            _rt_mxv, _rt_mnv = _rt_px.max(1), _rt_px.min(1); _rt_d = _rt_mxv - _rt_mnv + 1e-9
+            _rt_r, _rt_g, _rt_b = _rt_px[:, 0], _rt_px[:, 1], _rt_px[:, 2]
+            _rt_hh = _rt_np.where(_rt_mxv == _rt_r, ((_rt_g - _rt_b) / _rt_d) % 6, _rt_np.where(_rt_mxv == _rt_g, (_rt_b - _rt_r) / _rt_d + 2, (_rt_r - _rt_g) / _rt_d + 4)) / 6
+            _rt_ss = _rt_np.where(_rt_mxv > 0, _rt_d / (_rt_mxv + 1e-9), 0)
+            _rt_sat = _rt_ss > _RT.get("sat_min", 0.4)
+            _rt_in = _rt_sat & (_rt_hh > _rt_h0) & (_rt_hh < _rt_h1)
+            print("DEBUGMAT RIN tono pix:", m.name, "en mascara %.3f | saturados %.3f | hue saturados p10/50/90 %s" % (
+                _rt_in.mean(), _rt_sat.mean(), _rt_np.round(_rt_np.percentile(_rt_hh[_rt_sat], [10, 50, 90]), 3) if _rt_sat.any() else None))
+    except Exception as _rt_e:
+        print("DEBUGMAT RIN tono pix: error", _rt_e)
 
 for o in meshes(objs):
     if any(sl.material and sl.material.name in pintura for sl in o.material_slots):

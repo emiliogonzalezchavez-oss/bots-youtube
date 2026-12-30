@@ -1971,7 +1971,20 @@
   "autor": "SeatedSofa12345",
   "jdm": true,
   "revisar_luces": true,
-  "nota": "29-dic-2026 (revision-20261229-1355): carrocería negra/dorada con alerón real, pero calaveras = círculos BLANCOS (no rojas), llanta beige manchada (textura), caliper morado; 549k caras. Faltan mats (dump)"
+  "nota": "29-dic-2026 (revision-20261229-1355): carrocería negra/dorada con alerón real, pero calaveras = círculos BLANCOS (no rojas), llanta beige manchada (textura), caliper morado; 549k caras. Faltan mats (dump) | 30-dic-2026: dump (revisar_modelos 52648403151) = TNR como C8 LB: atlas LightE (x -2.06..+2.30) + phong2 rojo oscuro (x+1.84..+2.31 = atrás; motor en x-) -> girar (calavera_on/reveal salían al revés) + faro_calavera_tex 1.5 + mica_roja_on 0.3 (falta still). Llanta beige = textura Wheel1A (rin+llanta, 116 objs) sin arreglar",
+  "girar": true,
+  "mats": {
+   "faro_calavera_tex": [
+    "nNissan_GTRTNR4_2017LightE_Material1"
+   ],
+   "mica_roja_on": [
+    "phong2"
+   ],
+   "fuerza": {
+    "faro_calavera_tex": 1.5,
+    "mica_roja_on": 0.3
+   }
+  }
  },
  {
   "frente": "auto",
