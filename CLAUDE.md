@@ -276,3 +276,5 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   brake dust (polvo_rin 0.7) sobre un material "Wheel1A" que trae rin+llanta -> mats.polvo_rin 0.08; con girar + faro_calavera_tex las calaveras salen aros rojos reales.
   rin_acabado/rin_tono: "Material" agarraba también Material.001..006 (split ".0") -> "=Nombre" = material exacto. Anglia rally 09ab93d8 nuevo (muy real; mats de luces y rin en prueba).
   Rechazados GT-R LB be709498 (pintura lila arcilla) y AZ-1 LBWK 74ace74e (logos reales, luces planas). FETCH_HEAD cambia con cada pull: leer renders con origin/renders.
+- Revisión 30-dic-2026 (madrugada): 20261230-0403-retoque (BMW E36 Street, retocar 52647998653, gancho frente34) pasó verificar_edit y revisión de cerca -> SUBIDO https://youtube.com/shorts/PP5dsBOeKdY ("usado": true).
+  GT-R Aimgain dc1e3634 LISTO pero edits.yml 52676654148 falló "no quedan coches": tenía "aprobado": false (el plan exige modificado + APROBADO + sin revisar_luces) -> al desbloquear un coche poner también "aprobado": true.

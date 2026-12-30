@@ -1436,7 +1436,8 @@
   "evitar": [
    "calavera_on",
    "calavera"
-  ]
+  ],
+  "usado": true
  },
  {
   "frente": "auto",
@@ -1950,7 +1951,7 @@
  },
  {
   "frente": "auto",
-  "aprobado": false,
+  "aprobado": true,
   "modificado": true,
   "estilos": [
    "serie"
