@@ -278,3 +278,8 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   Rechazados GT-R LB be709498 (pintura lila arcilla) y AZ-1 LBWK 74ace74e (logos reales, luces planas). FETCH_HEAD cambia con cada pull: leer renders con origin/renders.
 - Revisión 30-dic-2026 (madrugada): 20261230-0403-retoque (BMW E36 Street, retocar 52647998653, gancho frente34) pasó verificar_edit y revisión de cerca -> SUBIDO https://youtube.com/shorts/PP5dsBOeKdY ("usado": true).
   GT-R Aimgain dc1e3634 LISTO, renderizando edits.yml 52677055297 (el 52676654148 falló "no quedan coches": tenía "aprobado": false (el plan exige modificado + APROBADO + sin revisar_luces) -> al desbloquear un coche poner también "aprobado": true). Pendiente: Audi (still diag BARRIL en revisar_modelos, mirar log) y Anglia (calavera tapada, rin negro). Solo 1 coche listo: faltan >= 3.
+- Revisión 30-dic-2026 (mañana): 20261230-1002 (GT-R Aimgain dc1e3634, edits.yml 52677055297) NO se subió: falló verificar_edit (frames negros 84-89 = toma 3 "rueda" del lado -Y, rin negro invisible;
+  la "rueda" der sí se ve). Causa: la rueda del lado +Y la dibuja TiraIzq (420, adelante) y la del -Y solo tenía RellenoRueda 150 desde arriba (rin glossy negro = solo reflejos).
+  Arreglo: rueda sin lado usa un espejo de TiraIzq en -Y (still revision-20261230-1312: rayos ya visibles, antes negro). retocar.yml 52752188780 re-renderiza la toma 3 con el arreglo.
+  Audi RS5 LB: no trae ruedas separadas (RUEDAS=[]) y barril_pintura no hacía nada -> ahora usa "mats_rueda" (Meshpart1Mtl): BARRIL 398 caras, pero el barril SIGUE naranja mate
+  (no es Paint1Mtl ni textura detectada) -> sigue con revisar_luces. revisar_modelos con variantes=dump fallaba en guardar (sin jpg = commit vacío): ahora sale OK.
