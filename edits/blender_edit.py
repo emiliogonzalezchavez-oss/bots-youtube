@@ -1960,12 +1960,28 @@ ruedas_reales()
 # cilindro naranja mate. "barril_pintura": {"color", "metal", "rough"} pasa a un metal las caras de pintura que quedan DENTRO del
 # cilindro de cada rueda (radio 0.93 R, ancho de la llanta). Cilindros por cuadrante con los vértices de RUEDAS (un objeto puede tener 2 ruedas).
 _BP = OVR.get("barril_pintura")
-if _BP and RUEDAS:
+# 30-dic-2026: el Audi no trae ruedas separadas (RUEDAS = [], "LLANTA: el modelo no tiene llantas separadas") y el bloque no hacía
+# NADA (sin línea BARRIL en el log). Sin RUEDAS, los puntos de las ruedas salen de las caras con los materiales "mats_rueda".
+_bp_fuente = list(RUEDAS)
+if _BP and not _bp_fuente:
+    _bp_mr = set(_BP.get("mats_rueda", []))
+    _bp_fuente = [o for o in meshes(objs) if any(sl.material and sl.material.name in _bp_mr for sl in o.material_slots)]
+    if not _bp_fuente:
+        print("BARRIL sin RUEDAS ni mats_rueda (", sorted(_bp_mr), "): no se aplica")
+if _BP and _bp_fuente:
     import numpy as _bp_np
     _bp_pts = []
-    for _bp_o in RUEDAS:
-        _bp_n = len(_bp_o.data.vertices); _bp_a = _bp_np.empty(_bp_n * 3); _bp_o.data.vertices.foreach_get("co", _bp_a)
-        _bp_M = _bp_np.array(_bp_o.matrix_world); _bp_pts.append(_bp_a.reshape(-1, 3) @ _bp_M[:3, :3].T + _bp_M[:3, 3])
+    for _bp_o in _bp_fuente:
+        _bp_M = _bp_np.array(_bp_o.matrix_world)
+        if _bp_o in RUEDAS:
+            _bp_n = len(_bp_o.data.vertices); _bp_a = _bp_np.empty(_bp_n * 3); _bp_o.data.vertices.foreach_get("co", _bp_a)
+            _bp_pts.append(_bp_a.reshape(-1, 3) @ _bp_M[:3, :3].T + _bp_M[:3, 3])
+        else:   # solo las caras con material de rueda (el objeto puede ser la carrocería entera)
+            _bp_k = [i for i, sl in enumerate(_bp_o.material_slots) if sl.material and sl.material.name in _bp_mr]
+            _bp_np2 = len(_bp_o.data.polygons)
+            _bp_a = _bp_np.empty(_bp_np2 * 3); _bp_o.data.polygons.foreach_get("center", _bp_a)
+            _bp_m2 = _bp_np.empty(_bp_np2, dtype=_bp_np.int32); _bp_o.data.polygons.foreach_get("material_index", _bp_m2)
+            _bp_pts.append(_bp_a.reshape(-1, 3)[_bp_np.isin(_bp_m2, _bp_k)] @ _bp_M[:3, :3].T + _bp_M[:3, 3])
     _bp_pts = _bp_np.concatenate(_bp_pts)
     _bp_cx = float(_bp_np.median(_bp_pts[:, 0]))
     _bp_cil = []

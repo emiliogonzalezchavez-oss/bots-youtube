@@ -1753,7 +1753,10 @@
      0.74
     ],
     "metal": 1.0,
-    "rough": 0.15
+    "rough": 0.15,
+    "mats_rueda": [
+     "Meshpart1Mtl"
+    ]
    }
   },
   "tags": [
