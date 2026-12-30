@@ -284,3 +284,5 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   Audi RS5 LB: no trae ruedas separadas (RUEDAS=[]) y barril_pintura no hacía nada -> ahora usa "mats_rueda" (Meshpart1Mtl): BARRIL 398 caras, pero el barril SIGUE naranja mate
   (no es Paint1Mtl ni textura detectada) -> sigue con revisar_luces. revisar_modelos con variantes=dump fallaba en guardar (sin jpg = commit vacío): ahora sale OK.
   -> 20261230-1401-retoque (retocar 52752188780) pasó verificar_edit y revisión de cerca -> SUBIDO https://youtube.com/shorts/WASD5GCtZVE (JDM Legends #11, "usado": true). Ya NO queda ningún coche listo.
+  Anglia 09ab93d8 (revision-20261230-1448): rin_acabado en Tire_real_Material.072 (dump: 8 objs, color 0 + tex) tampoco pinta el rin -> sigue agujero negro; el rin no es
+  "Material" ni ".072" (probar .071 o DIAG_LLANTAS). Sigue con revisar_luces. Faltan coches listos: 0 (buscar_modelos / desbloquear 720S, C8 Anderson, Senna, E38).
