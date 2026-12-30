@@ -2087,12 +2087,12 @@
    ],
    "rin_acabado": {
     "mats": [
-     "=Material"
+     "=Tire_real_Material.072"
     ],
     "color": [
-     0.18,
-     0.18,
-     0.19
+     0.55,
+     0.55,
+     0.57
     ],
     "metal": 1.0,
     "rough": 0.25
