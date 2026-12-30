@@ -2068,6 +2068,37 @@
   "autor": "BlackDeathSS",
   "jdm": false,
   "revisar_luces": true,
-  "nota": "30-dic-2026 (revision-20261230-0148): muy real (cobre glossy, franjas, Pirelli), 616k caras; faro = disco blanco plano, calavera_on oscura sin luz, rueda = rin negro invisible -> falta dump (rin_acabado, mats de luces)"
+  "nota": "30-dic-2026 (revision-20261230-0148): muy real (cobre glossy, franjas, Pirelli), 616k caras; faro = disco blanco plano, calavera_on oscura sin luz, rueda = rin negro invisible -> falta dump (rin_acabado, mats de luces) | 30-dic-2026: dump (revisar_modelos 52658016445): faro = disco 'Headlights' emisivo plano -> mica (se ve el reflector chrome.007), evitar faro_on; calavera = redglass/redglass.001 TRANSPARENTES + bombillas blancas black.014/.015/.016 -> mica_roja + calavera 3.0; rin = 'Material' gris 0.17 (exacto: '=Material') -> rin_acabado metal satinado (falta still)",
+  "mats": {
+   "mica": [
+    "Headlights"
+   ],
+   "mica_roja": [
+    "Ford_Anglia_Mk3_100E_1953_redglass"
+   ],
+   "calavera": [
+    "Ford_Anglia_Mk3_100E_1953_black.014",
+    "Ford_Anglia_Mk3_100E_1953_black.015",
+    "Ford_Anglia_Mk3_100E_1953_black.016"
+   ],
+   "rin_acabado": {
+    "mats": [
+     "=Material"
+    ],
+    "color": [
+     0.18,
+     0.18,
+     0.19
+    ],
+    "metal": 1.0,
+    "rough": 0.25
+   },
+   "fuerza": {
+    "calavera": 3.0
+   }
+  },
+  "evitar": [
+   "faro_on"
+  ]
  }
 ]

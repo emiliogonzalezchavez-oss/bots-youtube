@@ -952,8 +952,10 @@ for m in bpy.data.materials:
 
 # 25-dic-2026: rin de textura negra sobre fondo negro (R34 GT500, Silvia) = agujero negro. "rin_acabado": {"mats": [...], "color", "metal", "rough"}
 _RA = OVR.get("rin_acabado") or {}
+def _en_mats(nm, lista):   # 30-dic-2026: "=Nombre" = solo ese material exacto ("Material" agarraba también Material.001..006 del Anglia)
+    return nm in lista or "=" + nm in lista or nm.split(".0")[0] in lista
 for m in bpy.data.materials:
-    if _RA and bsdf(m) and (m.name in _RA["mats"] or m.name.split(".0")[0] in _RA["mats"]):
+    if _RA and bsdf(m) and _en_mats(m.name, _RA["mats"]):
         color_fijo(bsdf(m), _RA.get("color", (0.16, 0.16, 0.17)), _RA.get("metal", 1.0), _RA.get("rough", 0.28)); rines.add(m.name)
         print("RIN acabado:", m.name)
 
@@ -963,7 +965,7 @@ for m in bpy.data.materials:
 _RT = OVR.get("rin_tono") or {}
 for m in bpy.data.materials:
     _rt_p = bsdf(m) if _RT else None
-    if not (_rt_p and (m.name in _RT["mats"] or m.name.split(".0")[0] in _RT["mats"]) and _rt_p.inputs["Base Color"].is_linked):
+    if not (_rt_p and _en_mats(m.name, _RT["mats"]) and _rt_p.inputs["Base Color"].is_linked):
         continue
     _rt_nt = m.node_tree; _rt_L = _rt_nt.links.new
     _rt_sep = _rt_nt.nodes.new("ShaderNodeSeparateColor"); _rt_sep.mode = "HSV"
