@@ -2370,8 +2370,10 @@
   "autor": "FCR PERFORMANCE",
   "jdm": true,
   "girar": true,
-  "revisar_luces": true,
-  "nota": "31-dic-2026 (revision-20261231-1403): muy real (azul glossy, kit Varis, rin blanco 5 rayos + caliper amarillo, Pirelli, calavera LED roja), pero frente/atrás al revés en tomas de luces -> girar; faro oscuro con pieza blanca (falta still con girar)"
+  "nota": "31-dic-2026 (revision-20261231-1403): muy real (azul glossy, kit Varis, rin blanco 5 rayos + caliper amarillo, Pirelli, calavera LED roja), pero frente/atrás al revés en tomas de luces -> girar; faro oscuro con pieza blanca (falta still con girar) | 31-dic-2026: LISTO (revision-20261231-1534, girar): calavera LED roja real, reveal de frente, rueda y perfil reales; faro_on = faro oscuro sin luz -> evitar faro_on",
+  "evitar": [
+   "faro_on"
+  ]
  },
  {
   "frente": "auto",
@@ -2392,8 +2394,10 @@
   "autor": "Dave Love SketchFab",
   "jdm": false,
   "girar": true,
-  "revisar_luces": true,
-  "nota": "31-dic-2026 (revision-20261231-1403): muy real (negro con pocas calcas, rin 10 rayos + caliper rojo, Michelin, calaveras LED rojas), frente/atrás al revés -> girar (falta still con girar). OJO: 650S LB 22de601a es el mismo coche: si sale uno, el otro queda usado"
+  "nota": "31-dic-2026 (revision-20261231-1403): muy real (negro con pocas calcas, rin 10 rayos + caliper rojo, Michelin, calaveras LED rojas), frente/atrás al revés -> girar (falta still con girar). OJO: 650S LB 22de601a es el mismo coche: si sale uno, el otro queda usado | 31-dic-2026: LISTO (revision-20261231-1534, girar): calavera LED roja real, reveal de frente, rueda y perfil reales; faro_on = faro oscuro sin luz -> evitar faro_on",
+  "evitar": [
+   "faro_on"
+  ]
  },
  {
   "frente": "auto",
