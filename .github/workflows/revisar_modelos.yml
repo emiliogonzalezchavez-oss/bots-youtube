@@ -49,7 +49,7 @@ jobs:
         env: { SKETCHFAB_TOKEN: "${{ secrets.SKETCHFAB_TOKEN }}" }
         run: echo "CAR=$(bash edits/bajar_modelo.sh ${{ matrix.uid }} m)" >> $GITHUB_ENV
       - name: Stills
-        env: { VARIANTES: "${{ inputs.variantes }}", SKETCHFAB_TOKEN: "${{ secrets.SKETCHFAB_TOKEN }}" }
+        env: { VARIANTES: "${{ inputs.variantes }}", SKETCHFAB_TOKEN: "${{ secrets.SKETCHFAB_TOKEN }}", DIAG_LLANTAS: "${{ inputs.variantes == 'diag' && '1' || '' }}" }
         run: |
           LIV="${{ inputs.livery }}"
           if [ "$LIV" = "variado" ]; then LIV=$(python3 -c "import json;m={x['uid']:x for x in json.load(open('edits/modelos.json'))};print((m.get('${{ matrix.uid }}',{}).get('estilos') or ['gt3_blanco'])[0])"); fi
@@ -71,14 +71,14 @@ jobs:
           if [ "$VARIANTES" = "dump" ]; then
             ~/blender/blender -b -noaudio -P edits/blender_edit.py -- --car "$CAR" --uid "${{ matrix.uid }}" $GIRAR --plan p.json --shot 0 --out out --still --dump 2>&1 | grep -E "^LUZ|^MAT|rror" | sort -u | head -400
             mkdir -p out; echo dump > out/dump.txt
-          elif [ -n "$VARIANTES" ]; then
+          elif [ -n "$VARIANTES" ] && [ "$VARIANTES" != "diag" ]; then
             python3 edits/variantes.py
             for f in v*.json; do
               ~/blender/blender -b -noaudio -P edits/blender_edit.py -- --car "$CAR" --uid "${{ matrix.uid }}" $GIRAR --plan $f --shot 0 --out out --still 2>&1 | grep -E "LISTO|rror|LLANTAS|DIRECCION|VENTANA|DOF|PINTURA|Estudio|DEBUGMAT" | tail -80
             done
           else
             for s in $(python3 -c "import json;print(' '.join(str(i) for i in range(len(json.load(open('p.json'))['shots']))))"); do
-              ~/blender/blender -b -noaudio -P edits/blender_edit.py -- --car "$CAR" --uid "${{ matrix.uid }}" $GIRAR --plan p.json --shot $s --out out --still 2>&1 | grep -E "COCHE|LISTO|Error|rror|PINTURA|APOYO|LUZFIX|LUZOVR|DEBUGMAT|RIN |BARRIL|RUEDAS|LLANTA" | tail -80
+              ~/blender/blender -b -noaudio -P edits/blender_edit.py -- --car "$CAR" --uid "${{ matrix.uid }}" $GIRAR --plan p.json --shot $s --out out --still 2>&1 | grep -E "COCHE|LISTO|Error|rror|PINTURA|APOYO|LUZFIX|LUZOVR|DEBUGMAT|RIN |BARRIL|RUEDAS|LLANTA|DIAG" | tail -150
             done
           fi
           ls -la out
