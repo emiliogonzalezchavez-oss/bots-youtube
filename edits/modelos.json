@@ -2180,7 +2180,8 @@
     "metal": 0.0,
     "rough": 0.8
    }
-  }
+  },
+  "usado": true
  },
  {
   "frente": "auto",
