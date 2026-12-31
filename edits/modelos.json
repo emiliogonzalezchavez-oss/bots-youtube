@@ -2151,7 +2151,7 @@
   "licencia": "CC BY 4.0",
   "jdm": false,
   "tags": [],
-  "nota": "31-dic-2026 (revision-20261231-0156/-0200): widebody drift real (alerón, kit), pero frente/atrás al revés en tomas de luces -> girar; calavera blanca con rayas rojas sin luz; llanta beige ahumada (polvo); falta dump (mats) | dump 31-dic (revisar_modelos 52882594337): calaveras rojas left_rear_light_002 en x+ (sin girar) = confirma girar; luces en atlas lightsbasekspolestarngr_1/2/3/5 -> faro_calavera_tex 1.5 + calavera 2.0; rin+llanta = materiales wheel_* (brake dust 0.7 = llanta beige) -> polvo_rin 0.08 (falta still)",
+  "nota": "31-dic-2026 (revision-20261231-0156/-0200): widebody drift real (alerón, kit), pero frente/atrás al revés en tomas de luces -> girar; calavera blanca con rayas rojas sin luz; llanta beige ahumada (polvo); falta dump (mats) | dump 31-dic (revisar_modelos 52882594337): calaveras rojas left_rear_light_002 en x+ (sin girar) = confirma girar; luces en atlas lightsbasekspolestarngr_1/2/3/5 -> faro_calavera_tex 1.5 + calavera 2.0; rin+llanta = materiales wheel_* (brake dust 0.7 = llanta beige) -> polvo_rin 0.08 (falta still) | 31-dic-2026 (revision-20261231-0254): con mats = calaveras LED rojas reales, faro LED real, reveal de frente, trasera bien; falta: costado de la llanta BLANCO liso (no la cambia el pack) -> wheel_1 a hule negro con rin_acabado (falta still)",
   "girar": true,
   "revisar_luces": true,
   "mats": {
@@ -2168,7 +2168,19 @@
     "faro_calavera_tex": 1.5,
     "calavera": 2.0
    },
-   "polvo_rin": 0.08
+   "polvo_rin": 0.08,
+   "rin_acabado": {
+    "mats": [
+     "=wheel_1"
+    ],
+    "color": [
+     0.025,
+     0.025,
+     0.027
+    ],
+    "metal": 0.0,
+    "rough": 0.8
+   }
   }
  },
  {
