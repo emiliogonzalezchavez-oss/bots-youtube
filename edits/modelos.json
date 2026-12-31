@@ -2124,7 +2124,7 @@
   "licencia": "CC BY 4.0",
   "jdm": false,
   "tags": [],
-  "nota": "31-dic-2026 (revision-20261231-0156/-0200): rat rod muy real (pátina, V8 con supercargador, rines de acero/rayos); reveal34 salía por ATRÁS -> girar; calavera_on/faro_on encuadran motor/caja (sin luces) -> evitar faro_on,calavera_on,calavera (falta still con girar)",
+  "nota": "31-dic-2026 (revision-20261231-0156/-0200): rat rod muy real (pátina, V8 con supercargador, rines de acero/rayos); reveal34 salía por ATRÁS -> girar; calavera_on/faro_on encuadran motor/caja (sin luces) -> evitar faro_on,calavera_on,calavera (falta still con girar) | 31-dic-2026 (revision-20261231-0342): con girar reveal/frente34 ya de frente y muy real, pero vidrios de la cabina = lámina ARRUGADA tipo papel aluminio (perfil y reveal) y la toma rueda/faro encuadran el motor -> sigue con revisar_luces (falta dump: material del vidrio -> mica/vidrio)",
   "girar": true,
   "revisar_luces": true,
   "evitar": [
