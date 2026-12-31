@@ -299,3 +299,5 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   en prueba con girar WRX STI Varis 004ff32b, McLaren 650S GT3 e3e3452c y M3 GTR E46 NFSMW 7deca432 (faro_calavera "light" + mica "lglass"); rechazados 720S GT3 y BRZ GT300 (logos de patrocinadores),
   Charger Hellcat (de serie, llanta de mármol), Gemera LB (paneles blancos), M4 GT3 G82 (negro invisible + piezas blancas). En esta sesión `git fetch origin renders` NO mueve origin/renders:
   usar `git fetch origin +renders:refs/remotes/origin/renders`.
+  Stills con girar (revision-20261231-1534): WRX STI Varis 004ff32b y 650S GT3 e3e3452c LISTOS (calavera LED roja, reveal de frente; faro_on oscuro -> evitar faro_on). Renderizando 650S GT3
+  (edits.yml 52992112066). M3 GTR E46: el pedazo del still murió (runner perdido, log 404) -> relanzado revisar_modelos (calavera_on,faro_on,reveal34,trasera): FALTA mirarlo y quitar revisar_luces.
