@@ -294,3 +294,8 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   Rechazados: M5 F90 (facetas blancas), Allerauto Wolf (low-poly), Puma Rally1 y M4 DTM (logos Red Bull/Castrol/Puma), GR Yaris WRC e i20 WRC vecarz (cámara/escala rotas + logos), Beck F132 (sin texturas).
   Con revisar_luces: Hot Rod Pickup 7b882dc2 (rat rod muy real con girar, pero vidrios = lámina arrugada; falta dump del vidrio) y Hot Rod roadster 2e36cc55 (panel blanco, faro plano). Vecarz rally = cámara rota: no pedir más.
   Un still con 5 tomas tarda 45-90 min; si un modelo se atora, cancelar el run (guardar tiene if: always() y sube los demás).
+- Revisión 31-dic-2026 (mañana): 20261231-0802 (Volvo Polestar 1 Drift b59764e4, edits.yml 52892751612) pasó verificar_edit y revisión de cerca (calaveras LED rojas, faro LED, rin 5 rayos con remaches)
+  -> SUBIDO https://youtube.com/shorts/4FTC-0Ru2Og ("usado": true). Quedaban 0 coches listos -> stills de 8 candidatos (revision-20261231-1403, dump en revisar_modelos 52966751089):
+  en prueba con girar WRX STI Varis 004ff32b, McLaren 650S GT3 e3e3452c y M3 GTR E46 NFSMW 7deca432 (faro_calavera "light" + mica "lglass"); rechazados 720S GT3 y BRZ GT300 (logos de patrocinadores),
+  Charger Hellcat (de serie, llanta de mármol), Gemera LB (paneles blancos), M4 GT3 G82 (negro invisible + piezas blancas). En esta sesión `git fetch origin renders` NO mueve origin/renders:
+  usar `git fetch origin +renders:refs/remotes/origin/renders`.
