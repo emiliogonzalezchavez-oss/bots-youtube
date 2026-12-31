@@ -2135,7 +2135,7 @@
  },
  {
   "frente": "auto",
-  "aprobado": false,
+  "aprobado": true,
   "modificado": true,
   "estilos": [
    "serie"
@@ -2151,9 +2151,8 @@
   "licencia": "CC BY 4.0",
   "jdm": false,
   "tags": [],
-  "nota": "31-dic-2026 (revision-20261231-0156/-0200): widebody drift real (alerón, kit), pero frente/atrás al revés en tomas de luces -> girar; calavera blanca con rayas rojas sin luz; llanta beige ahumada (polvo); falta dump (mats) | dump 31-dic (revisar_modelos 52882594337): calaveras rojas left_rear_light_002 en x+ (sin girar) = confirma girar; luces en atlas lightsbasekspolestarngr_1/2/3/5 -> faro_calavera_tex 1.5 + calavera 2.0; rin+llanta = materiales wheel_* (brake dust 0.7 = llanta beige) -> polvo_rin 0.08 (falta still) | 31-dic-2026 (revision-20261231-0254): con mats = calaveras LED rojas reales, faro LED real, reveal de frente, trasera bien; falta: costado de la llanta BLANCO liso (no la cambia el pack) -> wheel_1 a hule negro con rin_acabado (falta still)",
+  "nota": "31-dic-2026 (revision-20261231-0156/-0200): widebody drift real (alerón, kit), pero frente/atrás al revés en tomas de luces -> girar; calavera blanca con rayas rojas sin luz; llanta beige ahumada (polvo); falta dump (mats) | dump 31-dic (revisar_modelos 52882594337): calaveras rojas left_rear_light_002 en x+ (sin girar) = confirma girar; luces en atlas lightsbasekspolestarngr_1/2/3/5 -> faro_calavera_tex 1.5 + calavera 2.0; rin+llanta = materiales wheel_* (brake dust 0.7 = llanta beige) -> polvo_rin 0.08 (falta still) | 31-dic-2026 (revision-20261231-0254): con mats = calaveras LED rojas reales, faro LED real, reveal de frente, trasera bien; falta: costado de la llanta BLANCO liso (no la cambia el pack) -> wheel_1 a hule negro con rin_acabado (falta still) | 31-dic-2026: LISTO (revision-20261231-0316): llanta negra con dibujo (wheel_1 hule), rin 5 rayos con remaches + disco, calaveras LED rojas, faro LED",
   "girar": true,
-  "revisar_luces": true,
   "mats": {
    "faro_calavera_tex": [
     "lightsbasekspolestarngr_1",
@@ -2307,6 +2306,48 @@
   "jdm": false,
   "tags": [],
   "nota": "31-dic-2026 (revision-20261231-0156/-0200): cámara/escala rotas como el GR Yaris vecarz + logos Shell/Mobis -> rechazado",
+  "rechazado": true
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "uid": "2e36cc55ba934eb4bbab9e4fb84362b5",
+  "nombre": "Ford Hot Rod Roadster",
+  "titulo": "HOT ROD",
+  "autor": "TomasLA",
+  "licencia": "CC BY 4.0",
+  "jdm": false,
+  "tags": [],
+  "nota": "31-dic-2026 (revision-20261231-0316): rojo glossy real, rines de rayos + cara blanca; pero panel lateral BLANCO plano detrás del faro, faro = disco blanco plano y dibujo de llanta de bloques tipo juguete -> revisar_luces (falta dump)",
+  "revisar_luces": true
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "uid": "027abdfa3145468c801fc07fb7b7aadd",
+  "nombre": "Beck Kustoms F132",
+  "titulo": "Beck Kustoms F132",
+  "autor": "Vyacheslav",
+  "licencia": "CC BY 4.0",
+  "jdm": false,
+  "tags": [],
+  "nota": "31-dic-2026 (revision-20261231-0316): sin texturas (todo gris arcilla) -> rechazado",
   "rechazado": true
  }
 ]
