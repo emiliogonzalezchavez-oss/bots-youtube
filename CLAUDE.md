@@ -286,3 +286,11 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   -> 20261230-1401-retoque (retocar 52752188780) pasó verificar_edit y revisión de cerca -> SUBIDO https://youtube.com/shorts/WASD5GCtZVE (JDM Legends #11, "usado": true). Ya NO queda ningún coche listo.
   Anglia 09ab93d8 (revision-20261230-1448): rin_acabado en Tire_real_Material.072 (dump: 8 objs, color 0 + tex) tampoco pinta el rin -> sigue agujero negro; el rin no es
   "Material" ni ".072" (probar .071 o DIAG_LLANTAS). Sigue con revisar_luces. Faltan coches listos: 0 (buscar_modelos / desbloquear 720S, C8 Anderson, Senna, E38).
+- Revisión 30-dic-2026 (noche): sin edits nuevos (edits.yml falló 3 veces "no quedan coches"). DIAG: revisar_modelos.yml con variantes=diag activa DIAG_LLANTAS y ahora lista también
+  piezas que CRUZAN la rueda (rines de 2 ruedas en un objeto). Anglia: Tire_real_* es la llanta del PACK; los rines son Object_76 'Material' (+Y) y Object_77 'Material.001' (-Y, el que ve la toma
+  rueda). Con rin_acabado en ambos (metal y luego pintado) el rin SIGUE negro: no le llega luz (causa sin encontrar: ni pasarruedas ni llanta vieja) -> sigue con revisar_luces.
+  buscar_modelos (busquedas/20261231-0043.json: restomod, hot rod, rally, dtm, super gt...). Stills (revision-20261231-0156/-0200/-0254/-0316): Polestar 1 Drift b59764e4 LISTO (girar +
+  faro_calavera_tex en atlas lightsbasekspolestarngr_* + calavera left_rear_light_002 + polvo_rin 0.08 + rin_acabado "=wheel_1" negro = costado de llanta que salía blanco) -> edits.yml 52892751612.
+  Rechazados: M5 F90 (facetas blancas), Allerauto Wolf (low-poly), Puma Rally1 y M4 DTM (logos Red Bull/Castrol/Puma), GR Yaris WRC e i20 WRC vecarz (cámara/escala rotas + logos), Beck F132 (sin texturas).
+  Con revisar_luces: Hot Rod Pickup 7b882dc2 (rat rod muy real, girar, stills en revisar_modelos 52883041181) y Hot Rod roadster 2e36cc55 (panel blanco, faro plano). Vecarz rally = cámara rota: no pedir más.
+  Un still con 5 tomas tarda 45-90 min; si un modelo se atora, cancelar el run (guardar tiene if: always() y sube los demás).
