@@ -2072,7 +2072,7 @@
   "autor": "BlackDeathSS",
   "jdm": false,
   "revisar_luces": true,
-  "nota": "30-dic-2026 (revision-20261230-0148): muy real (cobre glossy, franjas, Pirelli), 616k caras; faro = disco blanco plano, calavera_on oscura sin luz, rueda = rin negro invisible -> falta dump (rin_acabado, mats de luces) | 30-dic-2026: dump (revisar_modelos 52658016445): faro = disco 'Headlights' emisivo plano -> mica (se ve el reflector chrome.007), evitar faro_on; calavera = redglass/redglass.001 TRANSPARENTES + bombillas blancas black.014/.015/.016 -> mica_roja + calavera 3.0; rin = 'Material' gris 0.17 (exacto: '=Material') -> rin_acabado metal satinado (falta still) | 30-dic-2026 (revision-20261230-0306): calavera 3.0 aplicada pero NO se ve (bombillas tapadas) -> calavera_on oscura; rin_acabado en '=Material' aplicado pero el rin sigue negro (no es el rin); faro con mica = aro cromado con hueco oscuro. Sigue bloqueado",
+  "nota": "30-dic-2026 (revision-20261230-0148): muy real (cobre glossy, franjas, Pirelli), 616k caras; faro = disco blanco plano, calavera_on oscura sin luz, rueda = rin negro invisible -> falta dump (rin_acabado, mats de luces) | 30-dic-2026: dump (revisar_modelos 52658016445): faro = disco 'Headlights' emisivo plano -> mica (se ve el reflector chrome.007), evitar faro_on; calavera = redglass/redglass.001 TRANSPARENTES + bombillas blancas black.014/.015/.016 -> mica_roja + calavera 3.0; rin = 'Material' gris 0.17 (exacto: '=Material') -> rin_acabado metal satinado (falta still) | 30-dic-2026 (revision-20261230-0306): calavera 3.0 aplicada pero NO se ve (bombillas tapadas) -> calavera_on oscura; rin_acabado en '=Material' aplicado pero el rin sigue negro (no es el rin); faro con mica = aro cromado con hueco oscuro. Sigue bloqueado | 31-dic-2026: DIAG (revisar_modelos 52874046765): rines = Object_76 'Material' (lado +Y) y Object_77 'Material.001' (lado -Y, el que ve la toma rueda); Tire_real_* es la llanta del PACK -> rin_acabado en =Material + =Material.001 (falta still)",
   "mats": {
    "mica": [
     "Headlights"
@@ -2087,7 +2087,8 @@
    ],
    "rin_acabado": {
     "mats": [
-     "=Tire_real_Material.072"
+     "=Material",
+     "=Material.001"
     ],
     "color": [
      0.55,
