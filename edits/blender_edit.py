@@ -2029,7 +2029,9 @@ if os.environ.get("DIAG_LLANTAS"):
         if o.type != "MESH" or o.hide_render:
             continue
         a_, b_ = bbox([o]); c = (a_ + b_) / 2
-        if any((c - sum(bbox([ru]), Vector()) / 2).length < 0.45 for ru in RUEDAS):
+        # 31-dic-2026: también piezas que CRUZAN la rueda aunque su centro esté lejos (rines de 2 ruedas en un objeto: Anglia)
+        _dg_cruza = any(all(a_[k] < bbox([ru])[1][k] and b_[k] > bbox([ru])[0][k] for k in range(3)) and (b_ - a_).length < 4.5 for ru in RUEDAS)
+        if _dg_cruza or any((c - sum(bbox([ru]), Vector()) / 2).length < 0.45 for ru in RUEDAS):
             print("DIAG obj", o.name, "| mats", [s.material.name for s in o.material_slots if s.material],
                   "| min", tuple(round(v, 3) for v in a_), "max", tuple(round(v, 3) for v in b_),
                   "| en RUEDAS", o in RUEDAS, "| en _ll", o in _ll, "| padre", o.parent.name if o.parent else None)
