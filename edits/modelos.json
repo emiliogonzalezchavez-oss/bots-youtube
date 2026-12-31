@@ -2105,5 +2105,180 @@
   "evitar": [
    "faro_on"
   ]
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "uid": "7b882dc2d7ed407689f8e851d5f8250f",
+  "nombre": "Hot Rod Pickup",
+  "titulo": "Hot Rod Pickup",
+  "autor": "Fredrik Johansen",
+  "licencia": "CC BY 4.0",
+  "jdm": false,
+  "tags": [],
+  "nota": "31-dic-2026 (revision-20261231-0156/-0200): rat rod muy real (pátina, V8 con supercargador, rines de acero/rayos); reveal34 salía por ATRÁS -> girar; calavera_on/faro_on encuadran motor/caja (sin luces) -> evitar faro_on,calavera_on,calavera (falta still con girar)",
+  "girar": true,
+  "revisar_luces": true,
+  "evitar": [
+   "faro_on",
+   "calavera_on",
+   "calavera"
+  ]
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "uid": "b59764e454d54f73a6b745408f56cd3f",
+  "nombre": "Volvo Polestar 1 Drift",
+  "titulo": "Volvo Polestar One K.S edition",
+  "autor": "3D Cars Studio",
+  "licencia": "CC BY 4.0",
+  "jdm": false,
+  "tags": [],
+  "nota": "31-dic-2026 (revision-20261231-0156/-0200): widebody drift real (alerón, kit), pero frente/atrás al revés en tomas de luces -> girar; calavera blanca con rayas rojas sin luz; llanta beige ahumada (polvo); falta dump (mats)",
+  "girar": true,
+  "revisar_luces": true
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "uid": "5478e978bd634337adc8e3dc413fbfa3",
+  "nombre": "BMW M5 F90",
+  "titulo": "2018 Bmw M5 F90",
+  "autor": "Res1n",
+  "licencia": "CC BY 4.0",
+  "jdm": false,
+  "tags": [],
+  "nota": "31-dic-2026 (revision-20261231-0156/-0200): BBS + calipers rojos bien, pero salpicaderas/defensas con facetas BLANCAS de polígonos (camuflaje facetado) -> rechazado",
+  "rechazado": true
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "uid": "841cc3f6f2ed474087889c7c7b81bda7",
+  "nombre": "Allerauto Wolf",
+  "titulo": "1999 Allerauto Wolf Tunig",
+  "autor": "TheGermanCharizard",
+  "licencia": "CC BY 4.0",
+  "jdm": false,
+  "tags": [],
+  "nota": "31-dic-2026 (revision-20261231-0156/-0200): low-poly de juguete -> rechazado",
+  "rechazado": true
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "uid": "b66d0653ceec4a9dbe9e51ef6e0153ce",
+  "nombre": "Ford Puma Rally1",
+  "titulo": "2021 | Ford Puma Rally1",
+  "autor": "kevin (ケビン)",
+  "licencia": "CC BY 4.0",
+  "jdm": false,
+  "tags": [],
+  "nota": "31-dic-2026 (revision-20261231-0156/-0200): muy real pero livery con logos grandes de marcas reales (Red Bull, Castrol, Ford) y rin blanco plano -> rechazado (como E38/Tacoma)",
+  "rechazado": true
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "uid": "5e50f23e5c0b42b3b8b2f8d5232dbf83",
+  "nombre": "BMW M4 DTM",
+  "titulo": "BMW M4 DTM",
+  "autor": "toddeppe",
+  "licencia": "CC BY 4.0",
+  "jdm": false,
+  "tags": [],
+  "nota": "31-dic-2026 (revision-20261231-0156/-0200): muy real pero livery Red Bull/Puma/Mahle a pantalla completa (marcas reales) -> rechazado",
+  "rechazado": true
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "uid": "1c2ce5ff548f4ab49d72183d1e0f2afe",
+  "nombre": "Toyota GR Yaris Rally WRC",
+  "titulo": "Toyota GR Yaris Rally WRC | www.vecarz.com",
+  "autor": "vecarz",
+  "licencia": "CC BY 4.0",
+  "jdm": false,
+  "tags": [],
+  "nota": "31-dic-2026 (revision-20261231-0156/-0200): cámara/escala rotas: el coche sale gigante fuera de cuadro (solo bajos) + logos de marcas (Denso, Pirelli) -> rechazado",
+  "rechazado": true
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "tokio",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "uid": "264b618c43594d72967e53d9c61a3452",
+  "nombre": "Hyundai i20 WRC",
+  "titulo": "Hyundai i20 Wrc | www.vecarz.com",
+  "autor": "vecarz",
+  "licencia": "CC BY 4.0",
+  "jdm": false,
+  "tags": [],
+  "nota": "31-dic-2026 (revision-20261231-0156/-0200): cámara/escala rotas como el GR Yaris vecarz + logos Shell/Mobis -> rechazado",
+  "rechazado": true
  }
 ]
