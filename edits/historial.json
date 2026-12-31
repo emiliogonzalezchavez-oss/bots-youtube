@@ -1001,5 +1001,36 @@
   "escenario": "estudio",
   "formato": "normal",
   "lugar": null
+ },
+ {
+  "fecha": "2026-12-31 08:02",
+  "modelo": "b59764e454d54f73a6b745408f56cd3f",
+  "livery": "serie",
+  "color": "serie",
+  "cancion": "NXGHT!, SH3RWIN, Scythermane - DANÇA DO VERÃO",
+  "gancho": "faro_on",
+  "tomas": [
+   "faro_on",
+   "linea",
+   "rueda",
+   "calavera",
+   "reveal34",
+   "faro",
+   "cenital_gira",
+   "linea",
+   "orbita90",
+   "rueda",
+   "trasera",
+   "calavera",
+   "frente34",
+   "faro",
+   "perfil",
+   "linea",
+   "frente",
+   "faro_on"
+  ],
+  "escenario": "estudio",
+  "formato": "normal",
+  "lugar": null
  }
 ]
