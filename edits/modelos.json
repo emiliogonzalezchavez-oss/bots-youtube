@@ -2350,5 +2350,184 @@
   "tags": [],
   "nota": "31-dic-2026 (revision-20261231-0316): sin texturas (todo gris arcilla) -> rechazado",
   "rechazado": true
+ },
+ {
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "licencia": "CC BY 4.0",
+  "tags": [],
+  "uid": "004ff32b66f540b99214060aac79d49b",
+  "nombre": "Subaru WRX STI Varis Widebody",
+  "titulo": "'18 SUBARU WRX STI VARIS WIDEBODY",
+  "autor": "FCR PERFORMANCE",
+  "jdm": true,
+  "girar": true,
+  "revisar_luces": true,
+  "nota": "31-dic-2026 (revision-20261231-1403): muy real (azul glossy, kit Varis, rin blanco 5 rayos + caliper amarillo, Pirelli, calavera LED roja), pero frente/atrás al revés en tomas de luces -> girar; faro oscuro con pieza blanca (falta still con girar)"
+ },
+ {
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "licencia": "CC BY 4.0",
+  "tags": [],
+  "uid": "e3e3452c86d74f6aa74a1ba60cfdf19b",
+  "nombre": "McLaren 650S GT3",
+  "titulo": "2015 McLaren 650S GT3",
+  "autor": "Dave Love SketchFab",
+  "jdm": false,
+  "girar": true,
+  "revisar_luces": true,
+  "nota": "31-dic-2026 (revision-20261231-1403): muy real (negro con pocas calcas, rin 10 rayos + caliper rojo, Michelin, calaveras LED rojas), frente/atrás al revés -> girar (falta still con girar). OJO: 650S LB 22de601a es el mismo coche: si sale uno, el otro queda usado"
+ },
+ {
+  "frente": "auto",
+  "aprobado": true,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "licencia": "CC BY 4.0",
+  "tags": [],
+  "uid": "7deca432dbda4298893988813528b9c8",
+  "nombre": "BMW M3 GTR E46",
+  "titulo": "2001 | BMW M3 GTR (E46) | NFSMW",
+  "autor": "kevin (ケビン)",
+  "jdm": false,
+  "girar": true,
+  "revisar_luces": true,
+  "mats": {
+   "faro_calavera": [
+    "light"
+   ],
+   "mica": [
+    "lglass"
+   ]
+  },
+  "nota": "31-dic-2026 (revision-20261231-1403): livery NFS Most Wanted, BBS + Pirelli muy reales; faro = disco blanco plano y calavera = panel blanco plano (material 'light' emis 4 adelante y atrás, mica 'lglass' rough 0.79) -> faro_calavera + mica; frente/atrás al revés -> girar (falta still)"
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "licencia": "CC BY 4.0",
+  "tags": [],
+  "uid": "c368cc22dcb8480e9e942e57fb63c635",
+  "nombre": "McLaren 720S GT3",
+  "titulo": "2020 McLaren 720S GT3",
+  "autor": "Dave Love SketchFab",
+  "jdm": false,
+  "rechazado": true,
+  "nota": "31-dic-2026 (revision-20261231-1403): muy real pero livery llena de logos de patrocinadores reales (Motul, Pirelli, Blancpain, Helios) -> rechazado"
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "licencia": "CC BY 4.0",
+  "tags": [],
+  "uid": "eec8907a9bc241a997d87554da8e1202",
+  "nombre": "Subaru BRZ GT300",
+  "titulo": "2012 Subaru BRZ GT300",
+  "autor": "Dave Love SketchFab",
+  "jdm": true,
+  "rechazado": true,
+  "nota": "31-dic-2026 (revision-20261231-1403): logos de patrocinadores grandes (Dunlop, Motul, Denso), calavera = panel blanco/rosa plano, rin con textura oxidada -> rechazado"
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": false,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "licencia": "CC BY 4.0",
+  "tags": [],
+  "uid": "b222b6cb1d2c485293546b4157f48ecf",
+  "nombre": "Dodge Charger SRT Hellcat",
+  "titulo": "Dodge Charger SRT Hellcat | High Quality",
+  "autor": "takeover",
+  "jdm": false,
+  "rechazado": true,
+  "nota": "31-dic-2026 (revision-20261231-1403): de serie (no widebody), llanta con textura de mármol/camuflaje, facetas blancas arrugadas atrás, faro = disco blanco -> rechazado"
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "licencia": "CC BY 4.0",
+  "tags": [],
+  "uid": "08e982b173164030905ebdef94e1436b",
+  "nombre": "Koenigsegg Gemera LB",
+  "titulo": "Koenigsegg Gemera LB silhouette",
+  "autor": "gg7747boyz",
+  "jdm": false,
+  "rechazado": true,
+  "nota": "31-dic-2026 (revision-20261231-1403): paneles blancos planos enormes (costado/cola), casi negro, se ve de juguete -> rechazado"
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "licencia": "CC BY 4.0",
+  "tags": [],
+  "uid": "9b44e0f0cc234328a9381d889b61f890",
+  "nombre": "BMW M4 GT3 G82",
+  "titulo": "2022 Full Carbon BMW M4 GT3 G82",
+  "autor": "Dave Love SketchFab",
+  "jdm": false,
+  "rechazado": true,
+  "nota": "31-dic-2026 (revision-20261231-1403): negro casi invisible y piezas blancas planas (ventana/costado), M4 ya en la lista -> rechazado"
  }
 ]
