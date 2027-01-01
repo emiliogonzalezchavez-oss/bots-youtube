@@ -2535,5 +2535,76 @@
   "jdm": false,
   "rechazado": true,
   "nota": "31-dic-2026 (revision-20261231-1403): negro casi invisible y piezas blancas planas (ventana/costado), M4 ya en la lista -> rechazado"
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "licencia": "CC BY 4.0",
+  "tags": [],
+  "uid": "539b2257cb504e53969a8c38c1a686cc",
+  "nombre": "Nissan Cefiro A31",
+  "titulo": "Nissan Cefiro A31",
+  "autor": "Asadawut.Kaewma",
+  "jdm": true,
+  "girar": true,
+  "evitar": [
+   "faro_on",
+   "calavera_on",
+   "calavera"
+  ],
+  "revisar_luces": true,
+  "nota": "1-ene-2027 (revision-20270101-0125): muy real (blanco glossy, bajo, rines tipo TE37 + Advan), pero frente/atrás al revés -> girar; calavera_on = direccional ámbar encendida, faro_on = faro oscuro -> evitar faro_on,calavera_on,calavera; falta still de rueda con girar (203k caras)"
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "licencia": "CC BY 4.0",
+  "tags": [],
+  "uid": "6df98cc48f5a4c3192950e5a91e74b96",
+  "nombre": "Nissan Skyline GT-R R33",
+  "titulo": "Nissan Skyline GTR r33",
+  "autor": "Black Snow",
+  "jdm": true,
+  "evitar": [
+   "faro_on"
+  ],
+  "revisar_luces": true,
+  "nota": "1-ene-2027 (revision-20270101-0125): muy real (azul glossy, alerón, rines aftermarket), orientación bien; calavera_on = aros rojos reales; faro_on = faro oscuro con reflejos -> evitar faro_on; falta still de rueda (286k caras)"
+ },
+ {
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "licencia": "",
+  "tags": [],
+  "uid": "b37cea6e8a864a2aa602934ddb0e6ff0",
+  "nombre": "Nissan 180SX drift (livery)",
+  "titulo": "180sx",
+  "jdm": true,
+  "rechazado": true,
+  "nota": "1-ene-2027 (revision-20270101-0125): RECHAZADO: livery con logos de marcas reales (HKS, Work) y calaveras = panel salmón plano"
  }
 ]
