@@ -256,6 +256,13 @@ jobs:
       - uses: actions/checkout@v5
         with: { ref: "${{ needs.plan.outputs.sha }}" }
       - uses: actions/download-artifact@v4
+        id: dltoma1
+        continue-on-error: true  # ECONNRESET transitorio (1-ene-2027): se reintenta abajo
+        with: { path: arte, pattern: "toma-*", merge-multiple: true }
+      - if: ${{ steps.dltoma1.outcome == 'failure' }}
+        run: sleep 30
+      - uses: actions/download-artifact@v4
+        if: ${{ steps.dltoma1.outcome == 'failure' }}
         with: { path: arte, pattern: "toma-*", merge-multiple: true }
       - uses: actions/download-artifact@v4
         with: { path: arte, name: plan }

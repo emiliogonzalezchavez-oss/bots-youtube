@@ -701,6 +701,7 @@
  },
  {
   "uid": "22de601a2b5c41d58f7ec39a122e6bca",
+  "usado": true,
   "nombre": "McLaren 650S Liberty Walk",
   "titulo": "2015 McLaren 650S LB★PERFORMANCE Body Kit",
   "autor": "Ddiaz Design",
@@ -2389,6 +2390,7 @@
   "licencia": "CC BY 4.0",
   "tags": [],
   "uid": "e3e3452c86d74f6aa74a1ba60cfdf19b",
+  "usado": true,
   "nombre": "McLaren 650S GT3",
   "titulo": "2015 McLaren 650S GT3",
   "autor": "Dave Love SketchFab",

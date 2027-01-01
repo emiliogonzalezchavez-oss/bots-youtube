@@ -14,11 +14,25 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
+        id: dltoma4
+        continue-on-error: true  # ECONNRESET transitorio (1-ene-2027): se reintenta abajo
+        with: { path: base, pattern: "toma-*", merge-multiple: true, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
+      - if: ${{ steps.dltoma4.outcome == 'failure' }}
+        run: sleep 30
+      - uses: actions/download-artifact@v4
+        if: ${{ steps.dltoma4.outcome == 'failure' }}
         with: { path: base, pattern: "toma-*", merge-multiple: true, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
       - uses: actions/download-artifact@v4
         with: { path: arte, name: plan, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
       - uses: actions/download-artifact@v4
+        id: dltoma5
+        continue-on-error: true  # ECONNRESET transitorio (1-ene-2027): se reintenta abajo
         if: ${{ inputs.retoque != '' }}
+        with: { path: nuevo, pattern: "toma-*", merge-multiple: true, run-id: "${{ inputs.retoque }}", github-token: "${{ github.token }}" }
+      - if: ${{ steps.dltoma5.outcome == 'failure' }}
+        run: sleep 30
+      - uses: actions/download-artifact@v4
+        if: ${{ steps.dltoma5.outcome == 'failure' }}
         with: { path: nuevo, pattern: "toma-*", merge-multiple: true, run-id: "${{ inputs.retoque }}", github-token: "${{ github.token }}" }
       - uses: actions/download-artifact@v4
         if: ${{ inputs.retoque != '' }}

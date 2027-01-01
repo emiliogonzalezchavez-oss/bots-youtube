@@ -88,9 +88,23 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
+        id: dltoma2
+        continue-on-error: true  # ECONNRESET transitorio (1-ene-2027): se reintenta abajo
+        with: { path: base, pattern: "toma-*", merge-multiple: true, run-id: "${{ inputs.base_run }}", github-token: "${{ github.token }}" }
+      - if: ${{ steps.dltoma2.outcome == 'failure' }}
+        run: sleep 30
+      - uses: actions/download-artifact@v4
+        if: ${{ steps.dltoma2.outcome == 'failure' }}
         with: { path: base, pattern: "toma-*", merge-multiple: true, run-id: "${{ inputs.base_run }}", github-token: "${{ github.token }}" }
       - uses: actions/download-artifact@v4
+        id: dltoma3
+        continue-on-error: true  # ECONNRESET transitorio (1-ene-2027): se reintenta abajo
         if: ${{ needs.render.result == 'success' }}
+        with: { path: nuevo, pattern: "toma-*", merge-multiple: true }
+      - if: ${{ steps.dltoma3.outcome == 'failure' }}
+        run: sleep 30
+      - uses: actions/download-artifact@v4
+        if: ${{ steps.dltoma3.outcome == 'failure' }}
         with: { path: nuevo, pattern: "toma-*", merge-multiple: true }
       - uses: actions/download-artifact@v4
         with: { path: arte, name: plan }
