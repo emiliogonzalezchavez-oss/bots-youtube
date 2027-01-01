@@ -301,3 +301,7 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   usar `git fetch origin +renders:refs/remotes/origin/renders`.
   Stills con girar (revision-20261231-1534): WRX STI Varis 004ff32b y 650S GT3 e3e3452c LISTOS (calavera LED roja, reveal de frente; faro_on oscuro -> evitar faro_on). Renderizando 650S GT3
   (edits.yml 52992112066). M3 GTR E46: el pedazo del still murió (runner perdido, log 404) -> relanzado revisar_modelos (calavera_on,faro_on,reveal34,trasera): FALTA mirarlo y quitar revisar_luces.
+- Revisión 1-ene-2027 (madrugada, 31-dic MX): 20261231-2126 (McLaren 650S GT3 e3e3452c, edits.yml 52992112066) pasó verificar_edit pero NO se subió: toma 6 "cenital_gira" = disco blanco quemado plano
+  (reflejo redondo) sobre el parabrisas/cabina. Resto real (calaveras LED rojas, rin 10 rayos + caliper rojo, Michelin). retocar.yml 53063817731 (6 -> perfil), en cola detrás del render del WRX
+  (edits.yml 53028914033). M3 GTR E46 7deca432 (revision-20261231-1637): calavera salmón plana y faro blanco plano -> sigue con revisar_luces. Listos después del WRX y el 650S: 0 ->
+  stills de Cefiro A31 539b2257, Skyline R33 6df98cc4 y 180sx b37cea6e en revisar_modelos 53063990508 (FALTA mirarlos; ver si vienen modificados).
