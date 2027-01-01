@@ -2371,7 +2371,7 @@
   "autor": "FCR PERFORMANCE",
   "jdm": true,
   "girar": true,
-  "nota": "31-dic-2026 (revision-20261231-1403): muy real (azul glossy, kit Varis, rin blanco 5 rayos + caliper amarillo, Pirelli, calavera LED roja), pero frente/atrás al revés en tomas de luces -> girar; faro oscuro con pieza blanca (falta still con girar) | 31-dic-2026: LISTO (revision-20261231-1534, girar): calavera LED roja real, reveal de frente, rueda y perfil reales; faro_on = faro oscuro sin luz -> evitar faro_on",
+  "nota": "31-dic-2026 (revision-20261231-1403): muy real (azul glossy, kit Varis, rin blanco 5 rayos + caliper amarillo, Pirelli, calavera LED roja), pero frente/atrás al revés en tomas de luces -> girar; faro oscuro con pieza blanca (falta still con girar) | 31-dic-2026: LISTO (revision-20261231-1534, girar): calavera LED roja real, reveal de frente, rueda y perfil reales; faro_on = faro oscuro sin luz -> evitar faro_on | 1-ene-2027 (edit 20270101-1244): close-ups rueda = labio del rin FACETADO (low-poly) + etiqueta blanca junto al caliper -> retocar sin tomas rueda (1,15->linea, 7->calavera)",
   "evitar": [
    "faro_on"
   ]
@@ -2561,7 +2561,7 @@
    "calavera"
   ],
   "revisar_luces": true,
-  "nota": "1-ene-2027 (revision-20270101-0125): muy real (blanco glossy, bajo, rines tipo TE37 + Advan), pero frente/atrás al revés -> girar; calavera_on = direccional ámbar encendida, faro_on = faro oscuro -> evitar faro_on,calavera_on,calavera; falta still de rueda con girar (203k caras)"
+  "nota": "1-ene-2027 (revision-20270101-0125): muy real (blanco glossy, bajo, rines tipo TE37 + Advan), pero frente/atrás al revés -> girar; calavera_on = direccional ámbar encendida, faro_on = faro oscuro -> evitar faro_on,calavera_on,calavera; falta still de rueda con girar (203k caras) | 1-ene-2027 (revision-20270101-1348, girar): reveal de frente y perfil reales, rin TE37 real, PERO la calca VOLK RACING del rayo sale en ESPEJO (letras al revés) en la toma rueda y la llanta del pack se ve gris/café -> sigue bloqueado (falta quitar/ocultar la calca o voltear su UV)"
  },
  {
   "frente": "auto",
@@ -2585,7 +2585,7 @@
    "faro_on"
   ],
   "revisar_luces": true,
-  "nota": "1-ene-2027 (revision-20270101-0125): muy real (azul glossy, alerón, rines aftermarket), orientación bien; calavera_on = aros rojos reales; faro_on = faro oscuro con reflejos -> evitar faro_on; falta still de rueda (286k caras)"
+  "nota": "1-ene-2027 (revision-20270101-0125): muy real (azul glossy, alerón, rines aftermarket), orientación bien; calavera_on = aros rojos reales; faro_on = faro oscuro con reflejos -> evitar faro_on; falta still de rueda (286k caras) | 1-ene-2027 (revision-20270101-1348): reveal y perfil reales, calavera roja real, PERO en la toma rueda la llanta es un hueco negro (log: 'el modelo no tiene llantas separadas' -> no se cambia por la del pack). Dump: llantas = Object_4.00x material 'Scene_-_Root' (negro, sin textura, rough 1.0) + tire33.00x 'gray.001'; falta que cambiar_llantas las detecte o darles hule con rin_acabado"
  },
  {
   "frente": "auto",

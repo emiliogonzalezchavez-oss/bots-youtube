@@ -305,3 +305,8 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   (reflejo redondo) sobre el parabrisas/cabina. Resto real (calaveras LED rojas, rin 10 rayos + caliper rojo, Michelin). retocar.yml 53063817731 (6 -> perfil), en cola detrás del render del WRX
   (edits.yml 53028914033). M3 GTR E46 7deca432 (revision-20261231-1637): calavera salmón plana y faro blanco plano -> sigue con revisar_luces. Listos después del WRX y el 650S: 0 ->
   stills de Cefiro A31 539b2257, Skyline R33 6df98cc4 y 180sx b37cea6e en revisar_modelos 53063990508 (FALTA mirarlos; ver si vienen modificados).
+- Revisión 1-ene-2027 (mañana): 20270101-0448-retoque (McLaren 650S GT3, cenital -> perfil) pasó todo -> SUBIDO https://youtube.com/shorts/iYuwa2sozmU ("usado": true, también el 650S LB 22de601a = mismo coche).
+  edits.yml 53028914033 (WRX) falló en montar: download-artifact de las 90 tomas murió por ECONNRESET (transitorio) -> rerun-failed-jobs = 20270101-1244. Arreglo: las descargas "toma-*" de edits/retocar/remontar
+  tienen id + continue-on-error y una 2a descarga tras 30 s si falló (actionlint OK). 20270101-1244 pasó verificar_edit pero NO se subió: close-ups rueda = labio del rin facetado + etiqueta blanca -> retocar 53140503171
+  (1,15 -> linea, 7 -> calavera). Stills revision-20270101-0125/-1348: Cefiro A31 539b2257 (girar; calca Volk en espejo en rueda) y Skyline R33 6df98cc4 (llanta = hueco negro: no se cambia por la del pack) con revisar_luces;
+  180SX livery b37cea6e rechazado (logos HKS/Work, calavera salmón). Tras el WRX quedan 0 coches listos: arreglar llanta del R33 (Object_4 'Scene_-_Root') o buscar más.
