@@ -310,3 +310,5 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   tienen id + continue-on-error y una 2a descarga tras 30 s si falló (actionlint OK). 20270101-1244 pasó verificar_edit pero NO se subió: close-ups rueda = labio del rin facetado + etiqueta blanca -> retocar 53140503171
   (1,15 -> linea, 7 -> calavera). Stills revision-20270101-0125/-1348: Cefiro A31 539b2257 (girar; calca Volk en espejo en rueda) y Skyline R33 6df98cc4 (llanta = hueco negro: no se cambia por la del pack) con revisar_luces;
   180SX livery b37cea6e rechazado (logos HKS/Work, calavera salmón). Tras el WRX quedan 0 coches listos: arreglar llanta del R33 (Object_4 'Scene_-_Root') o buscar más.
+  20270101-1427-retoque (WRX, retocar 53140503171) pasó verificar_edit pero NO se subió: la calavera nueva (toma 7, vista de lado) enseña el interior como panel BLANCO plano -> retocar 53152076952
+  (base 53028914033: 1,15 -> linea, 7 -> faro; validado sin nombres iguales seguidos, máx 4 por tipo). Lo revisa/sube la siguiente corrida (carpeta *-retoque nueva).
