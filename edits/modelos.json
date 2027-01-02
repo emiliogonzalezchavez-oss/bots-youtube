@@ -2566,7 +2566,8 @@
    "ocultar": [
     "Material_25"
    ]
-  }
+  },
+  "usado": true
  },
  {
   "frente": "auto",
@@ -2618,5 +2619,23 @@
   "jdm": true,
   "rechazado": true,
   "nota": "1-ene-2027 (revision-20270101-0125): RECHAZADO: livery con logos de marcas reales (HKS, Work) y calaveras = panel salmón plano"
+ },
+ {
+  "uid": "6fa8f1948f954e3b980b5e96f203815a",
+  "nombre": "Nissan Silvia S13 bagged",
+  "aprobado": false,
+  "modificado": true,
+  "jdm": true,
+  "rechazado": true,
+  "nota": "2-ene-2027 (revision-20270102-0144): RECHAZADO: rin de tapón facetado low-poly, llanta sale de la salpicadera, calavera salmón plana"
+ },
+ {
+  "uid": "3f31920c10a546b3955ba311b9c6ded6",
+  "nombre": "Nissan 350Z Rachel NFS U2",
+  "aprobado": false,
+  "modificado": true,
+  "jdm": true,
+  "rechazado": true,
+  "nota": "2-ene-2027 (revision-20270102-0144): RECHAZADO: low-poly facetado, vinil NFS, coche negro invisible con luz verde, faros = discos blancos"
  }
 ]

@@ -318,3 +318,6 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   Object_4 y deja fuera tire33, WRX igual que antes). Still R33 + dump Cefiro (calca Volk en espejo) en revisar_modelos (FALTA mirarlos).
   Stills revision-20270102-0126/-0128: R33 con mats.llanta = Pirelli + rin visible, apoyado bien -> LISTO; Cefiro con nuevo mats.ocultar (Material_25 = calca Volk en espejo; piezas con TODOS sus materiales
   en la lista se esconden, probado con bpy sintético) -> LISTO. Lanzado edits.yml. Stills de Silvia S13 bagged 6fa8f194 y Rachel's 350z NFS U2 3f31920c en revisar_modelos 53225509130 (FALTA mirarlos).
+- Revisión 2-ene-2027 (mañana): 20270102-0753 (Nissan Cefiro A31 539b2257, edits.yml 53229889161) pasó verificar_edit y revisión de cerca (TE37 + Pirelli, blanco glossy, calavera roja) -> SUBIDO
+  https://youtube.com/shorts/yXH-XAgwxeU (JDM Legends #13, "usado": true). Stills revision-20270102-0144: Silvia S13 bagged 6fa8f194 y 350Z NFS 3f31920c -> "rechazado" (low-poly/facetas).
+  Lanzado edits.yml con el R33 6df98cc4 (último coche listo) y buscar_modelos con 30 consultas nuevas (rwb, s2000, gr86, jzx100, lfa...): FALTA revisar sus stills y dar de alta >= 4 coches.
