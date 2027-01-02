@@ -2585,7 +2585,15 @@
    "faro_on"
   ],
   "revisar_luces": true,
-  "nota": "1-ene-2027 (revision-20270101-0125): muy real (azul glossy, alerón, rines aftermarket), orientación bien; calavera_on = aros rojos reales; faro_on = faro oscuro con reflejos -> evitar faro_on; falta still de rueda (286k caras) | 1-ene-2027 (revision-20270101-1348): reveal y perfil reales, calavera roja real, PERO en la toma rueda la llanta es un hueco negro (log: 'el modelo no tiene llantas separadas' -> no se cambia por la del pack). Dump: llantas = Object_4.00x material 'Scene_-_Root' (negro, sin textura, rough 1.0) + tire33.00x 'gray.001'; falta que cambiar_llantas las detecte o darles hule con rin_acabado"
+  "nota": "1-ene-2027 (revision-20270101-0125): muy real (azul glossy, alerón, rines aftermarket), orientación bien; calavera_on = aros rojos reales; faro_on = faro oscuro con reflejos -> evitar faro_on; falta still de rueda (286k caras) | 1-ene-2027 (revision-20270101-1348): reveal y perfil reales, calavera roja real, PERO en la toma rueda la llanta es un hueco negro (log: 'el modelo no tiene llantas separadas' -> no se cambia por la del pack). Dump: llantas = Object_4.00x material 'Scene_-_Root' (negro, sin textura, rough 1.0) + tire33.00x 'gray.001'; falta que cambiar_llantas las detecte o darles hule con rin_acabado",
+  "mats": {
+   "llanta": [
+    "Scene_-_Root"
+   ],
+   "no_llanta": [
+    "gray.001"
+   ]
+  }
  },
  {
   "frente": "auto",

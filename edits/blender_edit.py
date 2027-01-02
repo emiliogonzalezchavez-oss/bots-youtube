@@ -144,8 +144,24 @@ bpy.context.view_layer.update()
 mn, mx = bbox_robusto(objs)
 # Llantas apoyadas en el piso: se usa lo más bajo de las LLANTAS (no de cualquier pieza que cuelgue)
 # y se hunden 1.2 cm para que se aplaste el contacto como en una llanta real.
-_ll = [o for o in meshes(objs) if any(k in (o.name + " " + " ".join(s.material.name for s in o.material_slots if s.material)).lower()
-                                      for k in ("tire", "tyre", "rubber", "llanta", "neum", "reifen", "wheel"))]
+# 2-ene-2027 (Skyline R33): la llanta trae material "Scene_-_Root" (sin "tire") y los RINES se llaman tire33 -> el coche se apoyaba en
+# los rines (llantas 9 cm bajo el piso) y la llanta no se cambiaba por la del pack (hueco negro). "mats.llanta" = materiales que SON
+# llanta; "mats.no_llanta" = materiales de piezas que NO lo son aunque su nombre diga tire (nombres exactos del dump).
+try:
+    _MATS0 = next((x.get("mats", {}) for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "modelos.json"))) if x["uid"] == A.uid), {})
+except Exception:
+    _MATS0 = {}
+_LL_SI, _LL_NO = set(_MATS0.get("llanta", [])), set(_MATS0.get("no_llanta", []))
+def _mats_o(o):
+    return {s.material.name for s in o.material_slots if s.material}
+def es_ll_ovr(o):
+    ms = _mats_o(o); return bool(_LL_SI) and bool(ms) and ms <= _LL_SI
+def no_ll_ovr(o):
+    ms = _mats_o(o); return bool(_LL_NO) and bool(ms) and ms <= _LL_NO
+_ll = [o for o in meshes(objs) if (es_ll_ovr(o) or any(k in (o.name + " " + " ".join(s.material.name for s in o.material_slots if s.material)).lower()
+                                      for k in ("tire", "tyre", "rubber", "llanta", "neum", "reifen", "wheel"))) and not no_ll_ovr(o)]
+if _LL_SI or _LL_NO:
+    print(f"LLANTA_OVR si={sorted(_LL_SI)} no={sorted(_LL_NO)} -> _ll={len(_ll)}", sorted(o.name for o in _ll)[:8])
 _zl = min((o.matrix_world @ v.co).z for o in _ll for v in o.data.vertices) if _ll else bbox(objs)[0].z
 car.location.z -= _zl + 0.015   # 1.5 cm de aplastado en el contacto
 print(f"APOYO llantas={len(_ll)} z_llanta={_zl:.3f} z_min_total={bbox(objs)[0].z:.3f}")
@@ -158,7 +174,7 @@ def aplastar_llantas():
     n = 0
     for o in _ll:
         nm = txt_(o)
-        if not any(k in nm for k in ("tire", "tyre", "rubber", "llanta", "neum", "reifen")):
+        if not (es_ll_ovr(o) or any(k in nm for k in ("tire", "tyre", "rubber", "llanta", "neum", "reifen"))):
             continue
         if o.data.users > 1:
             o.data = o.data.copy()
@@ -196,7 +212,7 @@ def cambiar_llantas():
     def es_llanta(o):
         d = o.dimensions * 0
         a_, b_ = bbox([o]); d = b_ - a_
-        return (o.material_slots and all(sl.material and any(k in sl.material.name.lower() for k in KL) for sl in o.material_slots)
+        return (o.material_slots and (es_ll_ovr(o) or all(sl.material and any(k in sl.material.name.lower() for k in KL) for sl in o.material_slots))
                 and 0.35 < d.z < 1.0 and abs(d.x - d.z) < 0.25 * d.z and d.y < 0.6 * d.z)
     viejas = [o for o in _ll if es_llanta(o)]
     if not viejas:
