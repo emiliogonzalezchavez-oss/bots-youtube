@@ -1,0 +1,104 @@
+{
+ "frente34_0": {
+  "mediana": 59.0,
+  "gamma": 1.0,
+  "p95": 226.0,
+  "quemado_pct": 0.411
+ },
+ "faro_1": {
+  "mediana": 82.0,
+  "gamma": 1.0,
+  "p95": 235.0,
+  "quemado_pct": 0.417
+ },
+ "linea_2": {
+  "mediana": 114.0,
+  "gamma": 1.0,
+  "p95": 178.0,
+  "quemado_pct": 0.168
+ },
+ "rueda_3": {
+  "mediana": 85.0,
+  "gamma": 1.0,
+  "p95": 211.0,
+  "quemado_pct": 0.264
+ },
+ "reveal34_4": {
+  "mediana": 86.0,
+  "gamma": 1.0,
+  "p95": 215.0,
+  "quemado_pct": 0.12
+ },
+ "linea_5": {
+  "mediana": 117.0,
+  "gamma": 1.0,
+  "p95": 182.0,
+  "quemado_pct": 0.051
+ },
+ "cenital_gira_6": {
+  "mediana": 20.0,
+  "gamma": 1.0,
+  "p95": 169.0,
+  "quemado_pct": 0.004
+ },
+ "faro_7": {
+  "mediana": 128.0,
+  "gamma": 1.0,
+  "p95": 189.0,
+  "quemado_pct": 0.637
+ },
+ "orbita90_8": {
+  "mediana": 42.0,
+  "gamma": 1.0,
+  "p95": 167.0,
+  "quemado_pct": 0.037
+ },
+ "rueda_9": {
+  "mediana": 80.0,
+  "gamma": 1.0,
+  "p95": 213.0,
+  "quemado_pct": 0.536
+ },
+ "trasera_10": {
+  "mediana": 96.0,
+  "gamma": 1.0,
+  "p95": 207.0,
+  "quemado_pct": 0.134
+ },
+ "linea_11": {
+  "mediana": 109.0,
+  "gamma": 1.0,
+  "p95": 180.0,
+  "quemado_pct": 0.221
+ },
+ "frente34_12": {
+  "mediana": 101.0,
+  "gamma": 1.0,
+  "p95": 205.0,
+  "quemado_pct": 0.163
+ },
+ "faro_13": {
+  "mediana": 83.0,
+  "gamma": 1.0,
+  "p95": 232.0,
+  "quemado_pct": 0.366
+ },
+ "perfil_14": {
+  "mediana": 61.0,
+  "gamma": 1.0,
+  "p95": 162.0,
+  "quemado_pct": 0.17
+ },
+ "rueda_15": {
+  "mediana": 92.0,
+  "gamma": 1.0,
+  "p95": 209.0,
+  "quemado_pct": 0.162
+ },
+ "frente34_16": {
+  "mediana": 59.0,
+  "gamma": 1.0,
+  "p95": 226.0,
+  "quemado_pct": 0.413
+ }
+}
