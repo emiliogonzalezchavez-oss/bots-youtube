@@ -312,3 +312,7 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   180SX livery b37cea6e rechazado (logos HKS/Work, calavera salmón). Tras el WRX quedan 0 coches listos: arreglar llanta del R33 (Object_4 'Scene_-_Root') o buscar más.
   20270101-1427-retoque (WRX, retocar 53140503171) pasó verificar_edit pero NO se subió: la calavera nueva (toma 7, vista de lado) enseña el interior como panel BLANCO plano -> retocar 53152076952
   (base 53028914033: 1,15 -> linea, 7 -> faro; validado sin nombres iguales seguidos, máx 4 por tipo). Lo revisa/sube la siguiente corrida (carpeta *-retoque nueva).
+- Revisión 2-ene-2027 (1-ene noche MX): 20270101-1610-retoque (WRX STI Varis 004ff32b, retocar 53152076952) pasó verificar_edit y revisión de cerca (calaveras LED rojas, faros ahumados, reveal real) -> SUBIDO
+  https://youtube.com/shorts/PifDfVNcSvg (JDM Legends #12, "usado": true). Quedan 0 coches listos (edits.yml falla "no quedan coches"). R33 6df98cc4: el coche se apoyaba en los RINES (objetos tire33, material gray.001)
+  y la llanta real (Object_4 'Scene_-_Root', sin "tire") quedaba 9 cm bajo el piso sin cambiarse por la del pack -> nuevo mats.llanta / mats.no_llanta (nombres exactos; probado con bpy 5.3 sintético: R33 toma
+  Object_4 y deja fuera tire33, WRX igual que antes). Still R33 + dump Cefiro (calca Volk en espejo) en revisar_modelos (FALTA mirarlos).
