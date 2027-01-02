@@ -323,4 +323,4 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   Lanzado edits.yml con el R33 6df98cc4 (último coche listo) y buscar_modelos con 30 consultas nuevas (rwb, s2000, gr86, jzx100, lfa...): FALTA revisar sus stills y dar de alta >= 4 coches.
   Stills revision-20270102-1413 (de esa búsqueda, busquedas/20270102-1244.json): BMW M2 Widebody Drift a5e6243a (disco de freno lila brillante, calavera de plástico blanco) y Nissan Z VeilSide ea6b43a3
   (negro casi invisible, alerón con texto VeilSide repetido) con revisar_luces; LFA VX Custom 6dd7a297 rechazado (plástico naranja, paneles blancos). Sin coches listos tras el R33: siguen candidatos
-  sin probar 240SX all bodykit 9c78e89e y Silvia S15 Custom 4455420f (no usar: RWB 993 = 911, Mustang RTR = Mustang, Camaro NASCAR = Camaro).
+  240SX all bodykit 9c78e89e y Silvia S15 Custom 4455420f: stills en revisar_modelos 53309060805 (FALTA mirarlos) (no usar: RWB 993 = 911, Mustang RTR = Mustang, Camaro NASCAR = Camaro).
