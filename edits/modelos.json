@@ -2562,7 +2562,12 @@
    "calavera"
   ],
   "revisar_luces": true,
-  "nota": "1-ene-2027 (revision-20270101-0125): muy real (blanco glossy, bajo, rines tipo TE37 + Advan), pero frente/atrás al revés -> girar; calavera_on = direccional ámbar encendida, faro_on = faro oscuro -> evitar faro_on,calavera_on,calavera; falta still de rueda con girar (203k caras) | 1-ene-2027 (revision-20270101-1348, girar): reveal de frente y perfil reales, rin TE37 real, PERO la calca VOLK RACING del rayo sale en ESPEJO (letras al revés) en la toma rueda y la llanta del pack se ve gris/café -> sigue bloqueado (falta quitar/ocultar la calca o voltear su UV)"
+  "nota": "1-ene-2027 (revision-20270101-0125): muy real (blanco glossy, bajo, rines tipo TE37 + Advan), pero frente/atrás al revés -> girar; calavera_on = direccional ámbar encendida, faro_on = faro oscuro -> evitar faro_on,calavera_on,calavera; falta still de rueda con girar (203k caras) | 1-ene-2027 (revision-20270101-1348, girar): reveal de frente y perfil reales, rin TE37 real, PERO la calca VOLK RACING del rayo sale en ESPEJO (letras al revés) en la toma rueda y la llanta del pack se ve gris/café -> sigue bloqueado (falta quitar/ocultar la calca o voltear su UV)",
+  "mats": {
+   "ocultar": [
+    "Material_25"
+   ]
+  }
  },
  {
   "frente": "auto",

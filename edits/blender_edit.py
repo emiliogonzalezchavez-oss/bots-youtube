@@ -573,6 +573,16 @@ try:
     OVR = next((x.get("mats", {}) for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "modelos.json"))) if x["uid"] == A.uid), {})
 except Exception as e:
     print("sin overrides", e)
+# 2-ene-2027 (Cefiro A31): la calca "VOLK RACING" del rayo (Material_25) sale en ESPEJO en la toma rueda -> "mats.ocultar" = materiales
+# cuyas piezas se esconden (solo objetos con TODOS sus materiales en la lista; nombres exactos del dump).
+_OC = set(OVR.get("ocultar", []))
+if _OC:
+    _oc_n = 0
+    for _oc_o in list(meshes(objs)):
+        _oc_m = {s_.material.name for s_ in _oc_o.material_slots if s_.material}
+        if _oc_m and _oc_m <= _OC:
+            _oc_o.hide_render = True; _oc_o.hide_viewport = True; objs.remove(_oc_o); _oc_n += 1
+    print("OCULTAR", sorted(_OC), "piezas:", _oc_n)
 
 # 14-dic-2026: luces configuradas a mano en modelos.json -> "mats": {"faro": [...], "drl": [...], "calavera": [...],
 # "mica": [...], "mica_roja": [...], "mica_roja_on": [...], "calavera_tex"/"faro_tex"/"faro_calavera_tex": [...], "apagar": [...]} (nombres de material tal cual del dump; ".001" etc. también cuentan).
