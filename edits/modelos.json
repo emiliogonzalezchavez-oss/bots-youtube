@@ -2637,5 +2637,68 @@
   "jdm": true,
   "rechazado": true,
   "nota": "2-ene-2027 (revision-20270102-0144): RECHAZADO: low-poly facetado, vinil NFS, coche negro invisible con luz verde, faros = discos blancos"
+ },
+ {
+  "uid": "a5e6243a91e8411d9083082da8879aff",
+  "nombre": "BMW M2 Widebody Drift",
+  "titulo": "BMW M2 WIDEBODY DRIFT CAR",
+  "autor": "Drifter Models✨",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "tags": [],
+  "jdm": false,
+  "nota": "2-ene-2027 (revision-20270102-1413): wrap gris mate + camuflaje, faro LED real, Nitto; PERO disco de freno lila/azul brillante (falso), calavera = carcasa blanca plástica con tira salmón, camuflaje facetado -> revisar_luces (falta mats de disco/calavera)",
+  "revisar_luces": true
+ },
+ {
+  "uid": "ea6b43a3fcf348fb8623cf698725a17b",
+  "nombre": "Nissan Z VeilSide HAN'S",
+  "titulo": "Veil Side HAN’S Nissan Z",
+  "autor": "VTDAT23",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "tags": [],
+  "jdm": true,
+  "nota": "2-ene-2027 (revision-20270102-1413): negro glossy con reflejos reales y rin VeilSide + Potenza real; PERO coche negro casi invisible, toma calavera_on encuadra el alerón con texto VeilSide repetido a pantalla completa, faro oscuro -> revisar_luces (evitar calavera_on/calavera/faro_on y probar color más claro)",
+  "revisar_luces": true
+ },
+ {
+  "uid": "6dd7a2973a0e4d598321c0fddd938592",
+  "nombre": "Lexus LFA VX Custom",
+  "titulo": "Lexus LFA VX Custom (finished)",
+  "autor": "'ᴄʜᴀꜱᴇʀ-ꜰᴀɴ'",
+  "licencia": "CC BY 4.0",
+  "frente": "auto",
+  "aprobado": false,
+  "modificado": true,
+  "estilos": [
+   "serie"
+  ],
+  "estilos_fuente": "viene modificado de fábrica (kit/livery del modelo)",
+  "locacion": "touge",
+  "prioridad": 1,
+  "escenario": "estudio",
+  "tags": [],
+  "jdm": true,
+  "nota": "2-ene-2027 (revision-20270102-1413): RECHAZADO: pintura naranja tipo plástico, faros/calaveras = paneles blancos planos, caliper verde plano, rin gris mate",
+  "rechazado": true
  }
 ]

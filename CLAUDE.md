@@ -321,3 +321,6 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
 - Revisión 2-ene-2027 (mañana): 20270102-0753 (Nissan Cefiro A31 539b2257, edits.yml 53229889161) pasó verificar_edit y revisión de cerca (TE37 + Pirelli, blanco glossy, calavera roja) -> SUBIDO
   https://youtube.com/shorts/yXH-XAgwxeU (JDM Legends #13, "usado": true). Stills revision-20270102-0144: Silvia S13 bagged 6fa8f194 y 350Z NFS 3f31920c -> "rechazado" (low-poly/facetas).
   Lanzado edits.yml con el R33 6df98cc4 (último coche listo) y buscar_modelos con 30 consultas nuevas (rwb, s2000, gr86, jzx100, lfa...): FALTA revisar sus stills y dar de alta >= 4 coches.
+  Stills revision-20270102-1413 (de esa búsqueda, busquedas/20270102-1244.json): BMW M2 Widebody Drift a5e6243a (disco de freno lila brillante, calavera de plástico blanco) y Nissan Z VeilSide ea6b43a3
+  (negro casi invisible, alerón con texto VeilSide repetido) con revisar_luces; LFA VX Custom 6dd7a297 rechazado (plástico naranja, paneles blancos). Sin coches listos tras el R33: siguen candidatos
+  sin probar 240SX all bodykit 9c78e89e y Silvia S15 Custom 4455420f (no usar: RWB 993 = 911, Mustang RTR = Mustang, Camaro NASCAR = Camaro).
