@@ -2539,7 +2539,7 @@
  },
  {
   "frente": "auto",
-  "aprobado": false,
+  "aprobado": true,
   "modificado": true,
   "estilos": [
    "serie"
@@ -2561,8 +2561,7 @@
    "calavera_on",
    "calavera"
   ],
-  "revisar_luces": true,
-  "nota": "1-ene-2027 (revision-20270101-0125): muy real (blanco glossy, bajo, rines tipo TE37 + Advan), pero frente/atrás al revés -> girar; calavera_on = direccional ámbar encendida, faro_on = faro oscuro -> evitar faro_on,calavera_on,calavera; falta still de rueda con girar (203k caras) | 1-ene-2027 (revision-20270101-1348, girar): reveal de frente y perfil reales, rin TE37 real, PERO la calca VOLK RACING del rayo sale en ESPEJO (letras al revés) en la toma rueda y la llanta del pack se ve gris/café -> sigue bloqueado (falta quitar/ocultar la calca o voltear su UV)",
+  "nota": "1-ene-2027 (revision-20270101-0125): muy real (blanco glossy, bajo, rines tipo TE37 + Advan), pero frente/atrás al revés -> girar; calavera_on = direccional ámbar encendida, faro_on = faro oscuro -> evitar faro_on,calavera_on,calavera; falta still de rueda con girar (203k caras) | 1-ene-2027 (revision-20270101-1348, girar): reveal de frente y perfil reales, rin TE37 real, PERO la calca VOLK RACING del rayo sale en ESPEJO (letras al revés) en la toma rueda y la llanta del pack se ve gris/café -> sigue bloqueado (falta quitar/ocultar la calca o voltear su UV) | 2-ene-2027 (revision-20270102-0128): con mats.ocultar Material_25 ya no sale la calca en espejo; TE37 + Pirelli reales -> LISTO",
   "mats": {
    "ocultar": [
     "Material_25"
@@ -2571,7 +2570,7 @@
  },
  {
   "frente": "auto",
-  "aprobado": false,
+  "aprobado": true,
   "modificado": true,
   "estilos": [
    "serie"
@@ -2590,8 +2589,7 @@
   "evitar": [
    "faro_on"
   ],
-  "revisar_luces": true,
-  "nota": "1-ene-2027 (revision-20270101-0125): muy real (azul glossy, alerón, rines aftermarket), orientación bien; calavera_on = aros rojos reales; faro_on = faro oscuro con reflejos -> evitar faro_on; falta still de rueda (286k caras) | 1-ene-2027 (revision-20270101-1348): reveal y perfil reales, calavera roja real, PERO en la toma rueda la llanta es un hueco negro (log: 'el modelo no tiene llantas separadas' -> no se cambia por la del pack). Dump: llantas = Object_4.00x material 'Scene_-_Root' (negro, sin textura, rough 1.0) + tire33.00x 'gray.001'; falta que cambiar_llantas las detecte o darles hule con rin_acabado",
+  "nota": "1-ene-2027 (revision-20270101-0125): muy real (azul glossy, alerón, rines aftermarket), orientación bien; calavera_on = aros rojos reales; faro_on = faro oscuro con reflejos -> evitar faro_on; falta still de rueda (286k caras) | 1-ene-2027 (revision-20270101-1348): reveal y perfil reales, calavera roja real, PERO en la toma rueda la llanta es un hueco negro (log: 'el modelo no tiene llantas separadas' -> no se cambia por la del pack). Dump: llantas = Object_4.00x material 'Scene_-_Root' (negro, sin textura, rough 1.0) + tire33.00x 'gray.001'; falta que cambiar_llantas las detecte o darles hule con rin_acabado | 2-ene-2027 (revision-20270102-0126): con mats.llanta/no_llanta la llanta del pack ya se cambia (Pirelli, rin visible, apoyado en la llanta) -> LISTO",
   "mats": {
    "llanta": [
     "Scene_-_Root"

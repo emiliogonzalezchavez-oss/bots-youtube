@@ -316,3 +316,5 @@ Crédito CC BY de cada modelo en la descripción de cada video. Las llantas real
   https://youtube.com/shorts/PifDfVNcSvg (JDM Legends #12, "usado": true). Quedan 0 coches listos (edits.yml falla "no quedan coches"). R33 6df98cc4: el coche se apoyaba en los RINES (objetos tire33, material gray.001)
   y la llanta real (Object_4 'Scene_-_Root', sin "tire") quedaba 9 cm bajo el piso sin cambiarse por la del pack -> nuevo mats.llanta / mats.no_llanta (nombres exactos; probado con bpy 5.3 sintético: R33 toma
   Object_4 y deja fuera tire33, WRX igual que antes). Still R33 + dump Cefiro (calca Volk en espejo) en revisar_modelos (FALTA mirarlos).
+  Stills revision-20270102-0126/-0128: R33 con mats.llanta = Pirelli + rin visible, apoyado bien -> LISTO; Cefiro con nuevo mats.ocultar (Material_25 = calca Volk en espejo; piezas con TODOS sus materiales
+  en la lista se esconden, probado con bpy sintético) -> LISTO. Lanzado edits.yml. Stills de Silvia S13 bagged 6fa8f194 y Rachel's 350z NFS U2 3f31920c en revisar_modelos 53225509130 (FALTA mirarlos).
